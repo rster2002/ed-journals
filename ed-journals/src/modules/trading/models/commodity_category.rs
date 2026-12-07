@@ -69,6 +69,8 @@ impl From<Commodity> for CommodityCategory {
         match value {
             Commodity::AgronomicTreatment
             | Commodity::Explosives
+            | Commodity::Helium
+            | Commodity::Helium3
             | Commodity::HydrogenFuel
             | Commodity::HydrogenPeroxide
             | Commodity::LiquidOxygen
@@ -156,6 +158,7 @@ impl From<Commodity> for CommodityCategory {
             | Commodity::Gold
             | Commodity::Hafnium178
             | Commodity::Indium
+            | Commodity::Iridium
             | Commodity::Lanthanum
             | Commodity::Lithium
             | Commodity::Osmium
@@ -172,12 +175,15 @@ impl From<Commodity> for CommodityCategory {
             | Commodity::Uranium => CommodityCategory::Metals,
 
             Commodity::Alexandrite
+            | Commodity::Bastnasite
             | Commodity::Bauxite
             | Commodity::Benitoite
             | Commodity::Bertrandite
             | Commodity::Bromellite
             | Commodity::Coltan
             | Commodity::Cryolite
+            | Commodity::Deuterium
+            | Commodity::Diamond
             | Commodity::Gallite
             | Commodity::Goslarite
             | Commodity::Grandidierite
@@ -187,17 +193,24 @@ impl From<Commodity> for CommodityCategory {
             | Commodity::Lepidolite
             | Commodity::LithiumHydroxide
             | Commodity::LowTemperatureDiamonds
+            | Commodity::Magnesite
             | Commodity::MethaneClathrate
             | Commodity::MethanolMonohydrateCrystals
             | Commodity::Moissanite
             | Commodity::Monazite
             | Commodity::Musgravite
+            | Commodity::Olivine
             | Commodity::Painite
+            | Commodity::PericlaseDunite
             | Commodity::Pyrophyllite
+            | Commodity::QuartzPyroxenite
             | Commodity::Rhodplumsite
+            | Commodity::Ruby
             | Commodity::Rutile
+            | Commodity::Sapphire
             | Commodity::Serendibite
             | Commodity::Taaffeite
+            | Commodity::Thortveitite
             | Commodity::Uraninite
             | Commodity::VoidOpal => CommodityCategory::Minerals,
 

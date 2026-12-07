@@ -14,6 +14,8 @@ pub enum Commodity {
     // Chemicals
     AgronomicTreatment,
     Explosives,
+    Helium,
+    Helium3,
     HydrogenFuel,
     HydrogenPeroxide,
     LiquidOxygen,
@@ -108,6 +110,7 @@ pub enum Commodity {
     Gold,
     Hafnium178,
     Indium,
+    Iridium,
     Lanthanum,
     Lithium,
     Osmium,
@@ -125,12 +128,15 @@ pub enum Commodity {
 
     // Minerals
     Alexandrite,
+    Bastnasite,
     Bauxite,
     Benitoite,
     Bertrandite,
     Bromellite,
     Coltan,
     Cryolite,
+    Deuterium,
+    Diamond,
     Gallite,
     Goslarite,
     Grandidierite,
@@ -140,17 +146,24 @@ pub enum Commodity {
     Lepidolite,
     LithiumHydroxide,
     LowTemperatureDiamonds,
+    Magnesite,
     MethaneClathrate,
     MethanolMonohydrateCrystals,
     Moissanite,
     Monazite,
     Musgravite,
+    Olivine,
     Painite,
+    PericlaseDunite,
     Pyrophyllite,
+    QuartzPyroxenite,
     Rhodplumsite,
+    Ruby,
     Rutile,
+    Sapphire,
     Serendibite,
     Taaffeite,
+    Thortveitite,
     Uraninite,
     VoidOpal,
 
@@ -480,8 +493,11 @@ impl Commodity {
         let lower_case: &str = &name.to_ascii_lowercase();
 
         Ok(match lower_case {
+            // Chemicals
             "agronomictreatment" => Commodity::AgronomicTreatment,
             "explosives" => Commodity::Explosives,
+            "helium" => Commodity::Helium,
+            "helium3" => Commodity::Helium3,
             "hydrogenfuel" => Commodity::HydrogenFuel,
             "hydrogenperoxide" => Commodity::HydrogenPeroxide,
             "liquidoxygen" => Commodity::LiquidOxygen,
@@ -493,11 +509,15 @@ impl Commodity {
             "syntheticreagents" => Commodity::SyntheticReagents,
             "tritium" => Commodity::Tritium,
             "water" => Commodity::Water,
+
+            // Consumer items
             "clothing" => Commodity::Clothing,
             "consumertechnology" => Commodity::ConsumerTechnology,
             "domesticappliances" => Commodity::DomesticAppliances,
             "evacuationshelter" => Commodity::EvacuationShelter,
             "survivalequipment" => Commodity::SurvivalEquipment,
+
+            // Legal drugs
             "beer" => Commodity::Beer,
             "bootlegliquor" => Commodity::BootlegLiquor,
             "liquor" => Commodity::Liquor,
@@ -505,6 +525,8 @@ impl Commodity {
             "onionheadc" => Commodity::OnionheadGammaStrain,
             "tobacco" => Commodity::Tobacco,
             "wine" => Commodity::Wine,
+
+            // Foods
             "algae" => Commodity::Algae,
             "animalmeat" => Commodity::AnimalMeat,
             "coffee" => Commodity::Coffee,
@@ -514,6 +536,8 @@ impl Commodity {
             "grain" => Commodity::Grain,
             "syntheticmeat" => Commodity::SyntheticMeat,
             "tea" => Commodity::Tea,
+
+            // Industrial items
             "ceramiccomposites" => Commodity::CeramicComposites,
             "cmmcomposite" => Commodity::CMMComposite,
             "insulatingmembrane" => Commodity::InsulatingMembrane,
@@ -523,6 +547,8 @@ impl Commodity {
             "polymers" => Commodity::Polymers,
             "semiconductors" => Commodity::Semiconductors,
             "superconductors" => Commodity::Superconductors,
+
+            // Machinery
             "articulationmotors" => Commodity::ArticulationMotors,
             "atmosphericextractors" => Commodity::AtmosphericProcessors,
             "buildingfabricators" => Commodity::BuildingFabricators,
@@ -547,12 +573,16 @@ impl Commodity {
             "skimercomponents" => Commodity::SkimerComponents,
             "thermalcoolingunits" => Commodity::ThermalCoolingUnits,
             "waterpurifiers" => Commodity::WaterPurifiers,
+
+            // Medicines
             "advancedmedicines" => Commodity::AdvancedMedicines,
             "agriculturalmedicines" => Commodity::AgriMedicines,
             "basicmedicines" => Commodity::BasicMedicines,
             "combatstabilisers" => Commodity::CombatStabilisers,
             "performanceenhancers" => Commodity::PerformanceEnhancers,
             "progenitorcells" => Commodity::ProgenitorCells,
+
+            // Metals
             "aluminium" => Commodity::Aluminium,
             "beryllium" => Commodity::Beryllium,
             "bismuth" => Commodity::Bismuth,
@@ -562,6 +592,7 @@ impl Commodity {
             "gold" => Commodity::Gold,
             "hafnium178" => Commodity::Hafnium178,
             "indium" => Commodity::Indium,
+            "iridium" => Commodity::Iridium,
             "lanthanum" => Commodity::Lanthanum,
             "lithium" => Commodity::Lithium,
             "osmium" => Commodity::Osmium,
@@ -576,13 +607,18 @@ impl Commodity {
             "thorium" => Commodity::Thorium,
             "titanium" => Commodity::Titanium,
             "uranium" => Commodity::Uranium,
+
+            // Minerals
             "alexandrite" => Commodity::Alexandrite,
+            "bastnasite" => Commodity::Bastnasite,
             "bauxite" => Commodity::Bauxite,
             "benitoite" => Commodity::Benitoite,
             "bertrandite" => Commodity::Bertrandite,
             "bromellite" => Commodity::Bromellite,
             "coltan" => Commodity::Coltan,
             "cryolite" => Commodity::Cryolite,
+            "deuterium" => Commodity::Deuterium,
+            "diamond" => Commodity::Diamond,
             "gallite" => Commodity::Gallite,
             "goslarite" => Commodity::Goslarite,
             "grandidierite" => Commodity::Grandidierite,
@@ -592,19 +628,28 @@ impl Commodity {
             "lepidolite" => Commodity::Lepidolite,
             "lithiumhydroxide" => Commodity::LithiumHydroxide,
             "lowtemperaturediamond" => Commodity::LowTemperatureDiamonds,
+            "magnesite" => Commodity::Magnesite,
             "methaneclathrate" => Commodity::MethaneClathrate,
             "methanolmonohydratecrystals" => Commodity::MethanolMonohydrateCrystals,
             "moissanite" => Commodity::Moissanite,
             "monazite" => Commodity::Monazite,
             "musgravite" => Commodity::Musgravite,
+            "olivine" => Commodity::Olivine,
             "painite" => Commodity::Painite,
+            "periclasedunite" => Commodity::PericlaseDunite,
             "pyrophyllite" => Commodity::Pyrophyllite,
+            "quartzpyroxenite" => Commodity::QuartzPyroxenite,
             "rhodplumsite" => Commodity::Rhodplumsite,
+            "ruby" => Commodity::Ruby,
             "rutile" => Commodity::Rutile,
+            "sapphire" => Commodity::Sapphire,
             "serendibite" => Commodity::Serendibite,
             "taaffeite" => Commodity::Taaffeite,
+            "thortveitite" => Commodity::Thortveitite,
             "uraninite" => Commodity::Uraninite,
             "opal" => Commodity::VoidOpal,
+
+            // Salvage
             "airelics" => Commodity::AIRelics,
             "ancientartefact" => Commodity::AncientArtefact,
             "ancientkey" => Commodity::AncientKey,
@@ -703,8 +748,12 @@ impl Commodity {
             "unocuppiedescapepod" => Commodity::UnoccupiedEscapePod,
             "unstabledatacore" => Commodity::UnstableDataCore,
             "wreckagecomponents" => Commodity::WreckageComponents,
+
+            // Slaves
             "imperialslaves" => Commodity::ImperialSlaves,
             "slaves" => Commodity::Slaves,
+
+            // Technology
             "advancedcatalysers" => Commodity::AdvancedCatalysers,
             "animalmonitors" => Commodity::AnimalMonitors,
             "aquaponicsystems" => Commodity::AquaponicSystems,
@@ -722,20 +771,24 @@ impl Commodity {
             "robotics" => Commodity::Robotics,
             "structuralregulators" => Commodity::StructuralRegulators,
             "telemetrysuite" => Commodity::TelemetrySuite,
+            // Textiles
             "conductivefabrics" => Commodity::ConductiveFabrics,
             "leather" => Commodity::Leather,
             "militarygradefabrics" => Commodity::MilitaryGradeFabrics,
             "naturalfabrics" => Commodity::NaturalFabrics,
             "syntheticfabrics" => Commodity::SyntheticFabrics,
+            // Waste
             "biowaste" => Commodity::Biowaste,
             "chemicalwaste" => Commodity::ChemicalWaste,
             "scrap" => Commodity::Scrap,
             "toxicwaste" => Commodity::ToxicWaste,
+            // Weapons
             "battleweapons" => Commodity::BattleWeapons,
             "landmines" => Commodity::Landmines,
             "nonlethalweapons" => Commodity::NonLethalWeapons,
             "personalweapons" => Commodity::PersonalWeapons,
             "reactivearmour" => Commodity::ReactiveArmour,
+            // Rare
             "jaquesquinentianstill" => Commodity::JaquesQuinentianStill,
             "kinagoinstruments" => Commodity::KinagoViolins,
             "apavietii" => Commodity::ApaVietii,
@@ -878,8 +931,8 @@ impl Commodity {
             "volkhabbeedrones" => Commodity::VolkhabBeeDrones,
             "buckyballbeermats" => Commodity::BuckyballBeerMats,
             "classifiedexperimentalequipment" => Commodity::ClassifiedExperimentalEquipment,
-            "drones" => Commodity::Limpet,
 
+            // Powerplay
             "lavignygarisonsupplies" => Commodity::LavignyGarrisonSupplies,
             "lavignyfieldsupplies" => Commodity::LavignyFieldSupplies,
             "lavignycorruptiondossiers" => Commodity::LavignyCorruptionDossiers,
@@ -902,6 +955,9 @@ impl Commodity {
             "alliancetradeagreements" => Commodity::AllianceTradeAgreements,
             "federaltradecontracts" => Commodity::FederalTradeContracts,
             "patreusgarisonsupplies" => Commodity::PatreusGarrisonSupplies,
+
+            // None
+            "drones" => Commodity::Limpet,
 
             #[cfg(feature = "allow-unknown")]
             _ => Commodity::Unknown(name.to_string()),
@@ -945,6 +1001,8 @@ impl Display for Commodity {
                 // Chemicals
                 Commodity::AgronomicTreatment => "Argonomic Treatment",
                 Commodity::Explosives => "Explosives",
+                Commodity::Helium => "Helium",
+                Commodity::Helium3 => "Helium-3",
                 Commodity::HydrogenFuel => "Hydrogen Fuel",
                 Commodity::HydrogenPeroxide => "Hydrogen Peroxide",
                 Commodity::LiquidOxygen => "Liquid Oxygen",
@@ -1039,6 +1097,7 @@ impl Display for Commodity {
                 Commodity::Gold => "Gold",
                 Commodity::Hafnium178 => "Hafnium 178",
                 Commodity::Indium => "Indium",
+                Commodity::Iridium => "Iridium",
                 Commodity::Lanthanum => "Lanthanum",
                 Commodity::Lithium => "Lithium",
                 Commodity::Osmium => "Osmium",
@@ -1056,12 +1115,15 @@ impl Display for Commodity {
 
                 // Minerals
                 Commodity::Alexandrite => "Alexandrite",
+                Commodity::Bastnasite => "Bastnasite",
                 Commodity::Bauxite => "Bauxite",
                 Commodity::Benitoite => "Benitoite",
                 Commodity::Bertrandite => "Bertrandite",
                 Commodity::Bromellite => "Bromellite",
                 Commodity::Coltan => "Coltan",
                 Commodity::Cryolite => "Cryolite",
+                Commodity::Deuterium => "Deuterium",
+                Commodity::Diamond => "Diamond",
                 Commodity::Gallite => "Gallite",
                 Commodity::Goslarite => "Goslarite",
                 Commodity::Grandidierite => "Grandidierite",
@@ -1071,17 +1133,24 @@ impl Display for Commodity {
                 Commodity::Lepidolite => "Lepidolite",
                 Commodity::LithiumHydroxide => "Lithium Hydroxide",
                 Commodity::LowTemperatureDiamonds => "Low Temperature Diamonds",
+                Commodity::Magnesite => "Magnesite",
                 Commodity::MethaneClathrate => "Methane Clathrate",
                 Commodity::MethanolMonohydrateCrystals => "Methanol Monohydrate Crystals",
                 Commodity::Moissanite => "Moissanite",
                 Commodity::Monazite => "Monazite",
                 Commodity::Musgravite => "Musgravite",
+                Commodity::Olivine => "Olivine",
                 Commodity::Painite => "Painite",
+                Commodity::PericlaseDunite => "PericlaseDunite",
                 Commodity::Pyrophyllite => "Pyrophyllite",
+                Commodity::QuartzPyroxenite => "Quartz Pyroxenite",
                 Commodity::Rhodplumsite => "Rhodplumsite",
+                Commodity::Ruby => "Ruby",
                 Commodity::Rutile => "Rutile",
+                Commodity::Sapphire => "Sapphire",
                 Commodity::Serendibite => "Serendibite",
                 Commodity::Taaffeite => "Taaffeite",
+                Commodity::Thortveitite => "Thortveitite",
                 Commodity::Uraninite => "Uraninite",
                 Commodity::VoidOpal => "VoidOpal",
 
@@ -1371,7 +1440,6 @@ impl Display for Commodity {
                 Commodity::VolkhabBeeDrones => "Volkhab Bee Drones",
                 Commodity::BuckyballBeerMats => "Buckyball Beer Mats",
                 Commodity::ClassifiedExperimentalEquipment => "Classified Experimental Equipment",
-                Commodity::Limpet => "Limpet",
 
                 // Powerplay
                 Commodity::LavignyGarrisonSupplies => "Lavigny Garrison Supplies",
@@ -1396,6 +1464,9 @@ impl Display for Commodity {
                 Commodity::AllianceTradeAgreements => "Alliance Trade Agreements",
                 Commodity::FederalTradeContracts => "Federal Trade Contracts",
                 Commodity::PatreusGarrisonSupplies => "Patreus Garrison Supplies",
+
+                // None
+                Commodity::Limpet => "Limpet",
 
                 #[cfg(feature = "allow-unknown")]
                 Commodity::Unknown(unknown) => unknown,
