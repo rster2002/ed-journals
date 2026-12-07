@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::backpack::models::backpack_entry::BackpackEntry;
 
-#[derive(Debug, Serialize, Deserialize, PartialEq, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct Backpack {
     #[serde(rename = "timestamp")]

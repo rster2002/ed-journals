@@ -6,15 +6,16 @@ use thiserror::Error;
 
 use crate::from_str_deserialize_impl;
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum CoreSlot {
+    // TODO rename to Armor to follow naming convention
     Armour,
     PowerPlant,
-    MainEngines,
+    MainEngines, // Thrusters
     PowerDistributor,
-    Sensors,
-    LifeSupport,
     FrameShiftDrive,
+    LifeSupport,
+    Sensors,
     FuelTank,
     PlanetaryApproachSuite,
 }

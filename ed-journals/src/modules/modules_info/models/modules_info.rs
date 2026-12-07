@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules_info::models::modules_info_entry::ModulesInfoEntry;
 
-#[derive(Debug, Serialize, Deserialize, PartialEq, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct ModulesInfo {
     #[serde(rename = "timestamp")]

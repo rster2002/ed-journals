@@ -8,7 +8,7 @@ use crate::modules::ship::{ArmorModule, InternalType};
 use crate::ship::ModuleClass;
 
 /// The kind of internal module.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[cfg_attr(not(feature = "allow-unknown"), non_exhaustive)]
 pub enum InternalModule {
     #[serde(rename = "hyperdrive")]

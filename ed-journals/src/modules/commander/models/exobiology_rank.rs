@@ -5,7 +5,7 @@ use thiserror::Error;
 
 use crate::try_from_deserialize_impl;
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum ExobiologyRank {
     Directionless,
     MostlyDirectionless,
@@ -90,5 +90,27 @@ impl Display for ExobiologyRank {
                     return write!(f, "Unknown exobiology rank nr: {unknown}"),
             }
         )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::commander::ExobiologyRank;
+
+    #[test]
+    fn exobiology_rank_orders_where_elite_v_is_greatest() {
+        assert!(ExobiologyRank::Directionless < ExobiologyRank::MostlyDirectionless);
+        assert!(ExobiologyRank::MostlyDirectionless < ExobiologyRank::Compiler);
+        assert!(ExobiologyRank::Compiler < ExobiologyRank::Collector);
+        assert!(ExobiologyRank::Collector < ExobiologyRank::Cataloguer);
+        assert!(ExobiologyRank::Cataloguer < ExobiologyRank::Taxonomist);
+        assert!(ExobiologyRank::Taxonomist < ExobiologyRank::Ecologist);
+        assert!(ExobiologyRank::Ecologist < ExobiologyRank::Geneticist);
+        assert!(ExobiologyRank::Geneticist < ExobiologyRank::Elite);
+        assert!(ExobiologyRank::Elite < ExobiologyRank::EliteI);
+        assert!(ExobiologyRank::EliteI < ExobiologyRank::EliteII);
+        assert!(ExobiologyRank::EliteII < ExobiologyRank::EliteIII);
+        assert!(ExobiologyRank::EliteIII < ExobiologyRank::EliteIV);
+        assert!(ExobiologyRank::EliteIV < ExobiologyRank::EliteV);
     }
 }

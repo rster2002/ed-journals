@@ -8,7 +8,7 @@ use thiserror::Error;
 
 use crate::from_str_deserialize_impl;
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[cfg_attr(not(feature = "allow-unknown"), non_exhaustive)]
 pub enum Commodity {
     // Chemicals

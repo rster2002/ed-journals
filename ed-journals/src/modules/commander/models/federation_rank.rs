@@ -5,7 +5,7 @@ use thiserror::Error;
 
 use crate::try_from_deserialize_impl;
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum FederationRank {
     None,
     Recruit,
@@ -93,5 +93,28 @@ impl Display for FederationRank {
                     return write!(f, "Unknown federation rank nr: {unknown}"),
             }
         )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::commander::FederationRank;
+
+    #[test]
+    fn federation_rank_orders_where_admiral_is_greatest() {
+        assert!(FederationRank::None < FederationRank::Recruit);
+        assert!(FederationRank::Recruit < FederationRank::Cadet);
+        assert!(FederationRank::Cadet < FederationRank::Midshipman);
+        assert!(FederationRank::Midshipman < FederationRank::PettyOfficer);
+        assert!(FederationRank::PettyOfficer < FederationRank::ChiefPettyOfficer);
+        assert!(FederationRank::ChiefPettyOfficer < FederationRank::WarrantOfficer);
+        assert!(FederationRank::WarrantOfficer < FederationRank::Ensign);
+        assert!(FederationRank::Ensign < FederationRank::Lieutenant);
+        assert!(FederationRank::Lieutenant < FederationRank::LieutenantCommander);
+        assert!(FederationRank::LieutenantCommander < FederationRank::PostCommander);
+        assert!(FederationRank::PostCommander < FederationRank::PostCaptain);
+        assert!(FederationRank::PostCaptain < FederationRank::RearAdmiral);
+        assert!(FederationRank::RearAdmiral < FederationRank::ViceAdmiral);
+        assert!(FederationRank::ViceAdmiral < FederationRank::Admiral);
     }
 }

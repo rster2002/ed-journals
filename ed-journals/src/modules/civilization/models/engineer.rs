@@ -4,7 +4,7 @@ use std::fmt::{Display, Formatter};
 use thiserror::Error;
 
 /// Names of the engineers that are available in the game.
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Engineer {
     DidiVatermann,
     BillTurner,

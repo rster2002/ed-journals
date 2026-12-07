@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::shipyard::models::shipyard_entry::ShipyardEntry;
 
-#[derive(Debug, Serialize, Deserialize, PartialEq, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct Shipyard {
     #[serde(rename = "timestamp")]

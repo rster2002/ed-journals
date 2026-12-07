@@ -4,7 +4,7 @@ use crate::from_str_deserialize_impl;
 use serde::Serialize;
 use thiserror::Error;
 
-#[derive(Debug, Serialize, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum AtmosphereType {
     None,
     Ammonia,

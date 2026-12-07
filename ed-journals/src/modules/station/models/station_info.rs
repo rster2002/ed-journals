@@ -4,10 +4,10 @@ use crate::modules::civilization::{Economy, FactionState, Government};
 use crate::modules::station::StationService;
 
 /// Information about the station or 'market'. This includes information about locations where the
-/// player can dock and can access various services. Note however that while the game uses the term
-/// 'station' in the fields, the actual location doesn't always have to be an actual space station
-/// and this model can also be set at settlements and fleet carriers.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+/// player can dock and can access various services. Note, however, that while the game uses the
+/// term 'station' in the fields, the actual location doesn't always have to be an actual space
+/// station and this model can also be set at settlements and fleet carriers.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct StationInfo {
     /// The id of the market. This is what the game uses behind the scenes instead of the actual
@@ -40,7 +40,7 @@ pub struct StationInfo {
 }
 
 /// Information about a faction for the market.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct StationInfoFaction {
     /// The name of the faction.
@@ -51,7 +51,7 @@ pub struct StationInfoFaction {
 }
 
 /// Information about an economy.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct StationInfoEconomy {
     /// The type of economy.

@@ -3,7 +3,7 @@ use std::fmt::{Display, Formatter};
 use crate::galaxy::GalacticDistance;
 use strum::{EnumIter, IntoEnumIterator};
 
-#[derive(Debug, EnumIter)]
+#[derive(Debug, Clone, EnumIter, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Nebula {
     AquilaDarkRegion,
     B133,

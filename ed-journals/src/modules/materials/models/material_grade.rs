@@ -1,17 +1,16 @@
 use serde::Serialize;
-
 use crate::modules::materials::Material;
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum MaterialGrade {
+    /// Used for odyssey materials
+    None,
+
     Grade1,
     Grade2,
     Grade3,
     Grade4,
     Grade5,
-
-    /// Used for odyssey materials
-    None,
 
     #[cfg(feature = "allow-unknown")]
     #[cfg_attr(docsrs, doc(cfg(feature = "allow-unknown")))]
@@ -230,5 +229,19 @@ impl From<&Material> for MaterialGrade {
             #[cfg(feature = "allow-unknown")]
             Material::Unknown(_) => MaterialGrade::Unknown,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::materials::MaterialGrade;
+
+    #[test]
+    fn higher_grades_are_greater() {
+        assert!(MaterialGrade::Grade5 > MaterialGrade::Grade4);
+        assert!(MaterialGrade::Grade4 > MaterialGrade::Grade3);
+        assert!(MaterialGrade::Grade3 > MaterialGrade::Grade2);
+        assert!(MaterialGrade::Grade2 > MaterialGrade::Grade1);
+        assert!(MaterialGrade::Grade1 > MaterialGrade::None);
     }
 }

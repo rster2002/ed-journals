@@ -1,9 +1,10 @@
 use crate::modules::state::{EventSink, SinkResult};
 use crate::system::models::planet_organic::{PlanetOrganic, PlanetOrganicScan};
 use crate::system::models::signal_counts::SignalCounts;
+use chrono::{DateTime, Utc};
 use ed_journals::exobiology::Genus;
 use ed_journals::exploration::{
-    CodexEntry, PlanetarySignalType, calculate_estimated_planet_worth, calculate_estimated_worth,
+    CodexEntry, PlanetarySignalType, calculate_estimated_planet_worth,
 };
 use ed_journals::logs::saa_scan_complete_event::SAAScanCompleteEvent;
 use ed_journals::logs::saa_signals_found_event::SAASignalsFoundEventSignal;
@@ -14,14 +15,13 @@ use ed_journals::logs::{LogEvent, LogEventContent};
 use ed_journals::status::{PlanetStatus, Status};
 use ed_journals::trading::Commodity;
 use std::collections::{HashMap, HashSet};
-use chrono::{DateTime, Utc};
 
 cfg_select! {
     feature = "exobiology" => {
-        use ed_exobiology::{SpawnSource, TargetSystem, TargetPlanet};
+        use crate::system::{PlanetSpeciesEntry, WillSpawn};
+        use ed_exobiology::{SpawnSource, TargetPlanet, TargetSystem};
         use ed_journals::galaxy::LocalDistance;
         use ed_journals::logs::scan_event::ScanEventKind;
-        use crate::system::{PlanetSpeciesEntry, WillSpawn};
     }
     _ => {}
 }

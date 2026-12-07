@@ -7,17 +7,17 @@ use thiserror::Error;
 use crate::modules::ship::{ArmorGrade, ArmorModule};
 
 /// The class of a module. Not all classes are available for every module.
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum ModuleClass {
-    A,
-    B,
-    C,
-    D,
-    E,
-    F,
-    G,
-    H,
     I,
+    H,
+    G,
+    F,
+    E,
+    D,
+    C,
+    B,
+    A,
 
     #[cfg(feature = "allow-unknown")]
     #[cfg_attr(docsrs, doc(cfg(feature = "allow-unknown")))]
@@ -133,5 +133,22 @@ impl From<&ArmorModule> for ModuleClass {
 impl From<ArmorModule> for ModuleClass {
     fn from(value: ArmorModule) -> Self {
         value.grade.into()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::ship::ModuleClass;
+
+    #[test]
+    fn module_class_sorts_correctly() {
+        assert!(ModuleClass::A > ModuleClass::B);
+        assert!(ModuleClass::B > ModuleClass::C);
+        assert!(ModuleClass::C > ModuleClass::D);
+        assert!(ModuleClass::D > ModuleClass::E);
+        assert!(ModuleClass::E > ModuleClass::F);
+        assert!(ModuleClass::F > ModuleClass::G);
+        assert!(ModuleClass::G > ModuleClass::H);
+        assert!(ModuleClass::H > ModuleClass::I);
     }
 }

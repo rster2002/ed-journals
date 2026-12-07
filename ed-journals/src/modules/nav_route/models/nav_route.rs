@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::nav_route::models::nav_route_entry::NavRouteEntry;
 
-#[derive(Debug, Serialize, Deserialize, PartialEq, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct NavRoute {
     #[serde(rename = "timestamp")]

@@ -7,7 +7,7 @@ use thiserror::Error;
 
 use crate::from_str_deserialize_impl;
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ShipDecal {
     pub name: String,
 }

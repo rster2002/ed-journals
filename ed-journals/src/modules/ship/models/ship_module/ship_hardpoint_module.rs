@@ -21,7 +21,7 @@ pub mod hardpoint_type;
 /// Contains all the data related to hardpoints. This model is used for both full-sized hardpoint
 /// modules and utility modules. Utility modules use [HardpointSize::Tiny] and full-sized modules
 /// use the other sizes.
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ShipHardpointModule {
     /// The kind internal module, which can both be full-sized hardpoints and utility modules.
     pub module: HardpointModule,

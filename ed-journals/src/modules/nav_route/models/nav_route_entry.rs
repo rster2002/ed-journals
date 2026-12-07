@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::galaxy::StarClass;
 
-#[derive(Debug, Serialize, Deserialize, PartialEq, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct NavRouteEntry {
     pub star_system: String,

@@ -5,7 +5,7 @@ use thiserror::Error;
 
 use crate::try_from_deserialize_impl;
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum EmpireRank {
     None,
     Outsider,
@@ -93,5 +93,28 @@ impl Display for EmpireRank {
                     return write!(f, "Unknown empire rank nr: {unknown}"),
             }
         )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::commander::EmpireRank;
+
+    #[test]
+    fn empire_rank_orders_where_king_is_greatest() {
+        assert!(EmpireRank::None < EmpireRank::Outsider);
+        assert!(EmpireRank::Outsider < EmpireRank::Serf);
+        assert!(EmpireRank::Serf < EmpireRank::Master);
+        assert!(EmpireRank::Master < EmpireRank::Squire);
+        assert!(EmpireRank::Squire < EmpireRank::Knight);
+        assert!(EmpireRank::Knight < EmpireRank::Lord);
+        assert!(EmpireRank::Lord < EmpireRank::Baron);
+        assert!(EmpireRank::Baron < EmpireRank::Viscount);
+        assert!(EmpireRank::Viscount < EmpireRank::Count);
+        assert!(EmpireRank::Count < EmpireRank::Earl);
+        assert!(EmpireRank::Earl < EmpireRank::Marquis);
+        assert!(EmpireRank::Marquis < EmpireRank::Duke);
+        assert!(EmpireRank::Duke < EmpireRank::Prince);
+        assert!(EmpireRank::Prince < EmpireRank::King);
     }
 }

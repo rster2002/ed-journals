@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::ship::{ShipModule, ShipSlot};
 
-#[derive(Debug, Serialize, Deserialize, PartialEq, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct ModulesInfoEntry {
     pub slot: ShipSlot,

@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 
 /// The state a faction can be in. The primary faction for a system also dictates the state of the
 /// system as a whole.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum FactionState {
     Blight,
     Boom,

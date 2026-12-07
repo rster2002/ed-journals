@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 /// When applying blueprint to modules, modifiers are applied to the modules which are the things
 /// that actually change the stats of the module.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum BlueprintModifier {
     Size,
     Class,

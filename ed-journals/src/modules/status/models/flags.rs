@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 /// The current flags for the player. These flags are mostly for things that are related to
 /// the player's ship.
-#[derive(Debug, Serialize, Deserialize, PartialEq, Eq, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Flags(u64);
 
 impl Flags {

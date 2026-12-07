@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 /// A mod applied to a suit.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[serde(rename_all = "PascalCase")]
 pub enum SuitMod {
     /// Reduces the battery consumption of the suit's utility tool.

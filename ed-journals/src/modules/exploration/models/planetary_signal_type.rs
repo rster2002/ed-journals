@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::trading::Commodity;
 
 /// A type of planetary signal that can be present on a planet.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum PlanetarySignalType {
     /// Human signals indicate settlements and outposts.
     #[serde(rename = "$SAA_SignalType_Human;")]

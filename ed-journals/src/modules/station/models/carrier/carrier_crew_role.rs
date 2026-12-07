@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 /// The given service the event is for.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum CarrierCrewRole {
     Captain,
     CarrierFuel,

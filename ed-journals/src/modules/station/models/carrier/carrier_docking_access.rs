@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 /// Docking access for a fleet carrier. This, along with the 'allow notorious' option, determines
 /// who can and who cannot dock at the given fleet carrier.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum CarrierDockingAccess {
     /// All commanders can dock.
     #[serde(rename = "all")]

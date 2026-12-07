@@ -4,22 +4,22 @@ use serde::{Deserialize, Serialize};
 
 /// The level of security present in a system which controls how much security force is present in
 /// the system.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum SystemSecurity {
-    #[serde(rename = "$SYSTEM_SECURITY_high;")]
-    High,
-
-    #[serde(rename = "$SYSTEM_SECURITY_medium;")]
-    Medium,
-
-    #[serde(rename = "$SYSTEM_SECURITY_low;")]
-    Low,
+    #[serde(rename = "$GALAXY_MAP_INFO_state_lawless;")]
+    Lawless,
 
     #[serde(rename = "$GAlAXY_MAP_INFO_state_anarchy;")]
     Anarchy,
 
-    #[serde(rename = "$GALAXY_MAP_INFO_state_lawless;")]
-    Lawless,
+    #[serde(rename = "$SYSTEM_SECURITY_low;")]
+    Low,
+
+    #[serde(rename = "$SYSTEM_SECURITY_medium;")]
+    Medium,
+
+    #[serde(rename = "$SYSTEM_SECURITY_high;")]
+    High,
 
     #[cfg(feature = "allow-unknown")]
     #[cfg_attr(docsrs, doc(cfg(feature = "allow-unknown")))]
@@ -44,5 +44,18 @@ impl Display for SystemSecurity {
                     return write!(f, "Unknown system security: {unknown}"),
             }
         )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::civilization::SystemSecurity;
+
+    #[test]
+    fn system_security_orders_where_high_security_is_greater() {
+        assert!(SystemSecurity::High > SystemSecurity::Medium);
+        assert!(SystemSecurity::Medium > SystemSecurity::Low);
+        assert!(SystemSecurity::Low > SystemSecurity::Anarchy);
+        assert!(SystemSecurity::Anarchy > SystemSecurity::Lawless);
     }
 }

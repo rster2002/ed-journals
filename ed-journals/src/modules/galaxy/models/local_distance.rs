@@ -2,14 +2,14 @@ use serde::{Deserialize, Serialize};
 use std::fmt::Debug;
 
 /// Model for working with local (system) distances. Expects the value to be in LS.
-#[derive(Serialize, Deserialize, Clone, PartialEq, PartialOrd, Default)]
+#[derive(Serialize, Clone, Default, Deserialize, PartialEq, PartialOrd)]
 pub struct LocalDistance(pub f32);
 
 pub const LS_IN_M: f32 = 299792458.0;
 pub const LS_IN_AU: f32 = 500.0;
 
 impl LocalDistance {
-    /// Creates a new distance from the given amount of meters.
+    /// Creates a new distance from the given number of meters.
     pub fn from_m(m: f32) -> Self {
         LocalDistance(m / LS_IN_M)
     }
@@ -19,7 +19,7 @@ impl LocalDistance {
         self.0 * LS_IN_M
     }
 
-    /// Creates a new distance from the given amount of light seconds.
+    /// Creates a new distance from the given number of light seconds.
     pub fn from_ls(ls: f32) -> Self {
         LocalDistance(ls)
     }
@@ -29,7 +29,7 @@ impl LocalDistance {
         self.0
     }
 
-    /// Creates a new distance from the given amount of astronomical units.
+    /// Creates a new distance from the given number of astronomical units.
     pub fn from_au(au: f32) -> Self {
         LocalDistance(au * LS_IN_AU)
     }

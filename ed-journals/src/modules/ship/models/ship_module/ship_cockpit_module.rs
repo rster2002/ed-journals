@@ -9,7 +9,7 @@ use crate::from_str_deserialize_impl;
 use crate::modules::ship::ShipType;
 
 /// Represents the cockpit module, which is different per ship type.
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ShipCockpitModule(pub ShipType);
 
 #[derive(Debug, Error)]

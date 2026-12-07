@@ -8,7 +8,7 @@ use crate::from_str_deserialize_impl;
 use crate::materials::MaterialGrade;
 use crate::modules::materials::MaterialCategory;
 
-#[derive(Debug, Serialize, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[cfg_attr(not(feature = "allow-unknown"), non_exhaustive)]
 pub enum Material {
     // Raw

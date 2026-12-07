@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Part of the status that includes information about the planet that the player is close to.
-#[derive(Debug, Serialize, Deserialize, PartialEq, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct PlanetStatus {
     /// The current latitude position of the player for the nearest planet.

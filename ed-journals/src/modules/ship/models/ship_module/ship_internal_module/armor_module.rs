@@ -13,7 +13,7 @@ use crate::modules::ship::{
 };
 
 /// Armor module for a specific ship.
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ArmorModule {
     pub ship: ShipType,
     pub grade: ArmorGrade,

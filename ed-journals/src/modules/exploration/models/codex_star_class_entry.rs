@@ -7,7 +7,7 @@ use serde::Serialize;
 use thiserror::Error;
 
 /// Codex entries related to star class.
-#[derive(Debug, Serialize, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[cfg_attr(not(feature = "allow-unknown"), non_exhaustive)]
 pub enum CodexStarClassEntry {
     ATypes,

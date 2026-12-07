@@ -6,7 +6,7 @@ use crate::modules::civilization::{
 use crate::modules::galaxy::BodyType;
 
 /// Shared model for information about a given location.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct LocationInfo {
     /// The name of the star system that is displayed to the player.

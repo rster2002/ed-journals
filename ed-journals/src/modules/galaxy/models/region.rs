@@ -2,7 +2,7 @@ use crate::galaxy::r#static::region_boundaries::{REGIONS, REGION_BOUNDARIES};
 use serde::{Deserialize, Serialize};
 use std::fmt::{Display, Formatter};
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Region {
     #[serde(rename = "$Codex_RegionName_1;")]
     GalacticCenter,

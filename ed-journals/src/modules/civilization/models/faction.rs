@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::civilization::{FactionHappiness, FactionState, Government, Superpower};
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct Faction {
     pub name: String,
@@ -35,7 +35,7 @@ pub struct Faction {
     pub home_system: bool,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[serde(rename_all = "PascalCase")]
 pub struct FactionActiveState {
     pub state: FactionState,

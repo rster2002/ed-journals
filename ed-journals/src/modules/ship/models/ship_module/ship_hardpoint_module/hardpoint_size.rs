@@ -6,7 +6,7 @@ use thiserror::Error;
 
 /// The sizes that hardpoints can have. [HardpointSize::Tiny] is used for utility mounts and the
 /// other sizes are used for full-sized modules.
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum HardpointSize {
     Tiny,
     Small,

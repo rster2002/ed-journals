@@ -2,7 +2,7 @@ use crate::modules::odyssey::Item;
 use serde::{Deserialize, Serialize};
 
 /// Type of category for a given Odyssey item.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum ItemCategory {
     #[serde(alias = "Data", alias = "$MICRORESOURCE_CATEGORY_Data;")]
     Data,

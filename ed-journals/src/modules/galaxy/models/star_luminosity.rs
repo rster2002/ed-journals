@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use std::fmt::{Display, Formatter};
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Ord, Hash, PartialOrd, Eq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Ord, Hash, PartialOrd, Eq)]
 pub enum StarLuminosity {
     O = 25,
     I = 24,

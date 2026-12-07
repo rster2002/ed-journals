@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use crate::logs::cargo_event::CargoEventVessel;
 use crate::modules::cargo::models::cargo_entry::CargoEntry;
 
-#[derive(Debug, Serialize, Deserialize, PartialEq, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct Cargo {
     #[serde(rename = "timestamp")]

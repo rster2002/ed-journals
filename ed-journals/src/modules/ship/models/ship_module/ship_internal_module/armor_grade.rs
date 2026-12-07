@@ -4,7 +4,7 @@ use std::str::FromStr;
 use serde::Serialize;
 use thiserror::Error;
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum ArmorGrade {
     LightweightAlloy,
     ReinforcedAlloy,
@@ -91,5 +91,20 @@ impl Display for ArmorGrade {
                 ArmorGrade::UnknownString(_) => "Unknown composite",
             }
         )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::ship::ArmorGrade;
+
+    #[test]
+    fn armor_is_ordered_where_hull_boost_is_greater() {
+        assert!(ArmorGrade::MilitaryGradeComposite > ArmorGrade::ReinforcedAlloy);
+        assert!(ArmorGrade::ReinforcedAlloy > ArmorGrade::LightweightAlloy);
+
+        // Eq hull boost is then sorted by credit cost.
+        assert!(ArmorGrade::ReactiveSurfaceComposite > ArmorGrade::MirroredSurfaceComposite);
+        assert!(ArmorGrade::MirroredSurfaceComposite > ArmorGrade::MilitaryGradeComposite);
     }
 }

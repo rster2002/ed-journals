@@ -13,14 +13,14 @@ use crate::modules::ship::{HardpointSize, HardpointSizeError};
 
 pub mod core_slot;
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ShipSlot {
-    pub slot_nr: u8,
     pub kind: ShipSlotKind,
+    pub slot_nr: u8,
 }
 
 // TODO kinda want to refactor this to use untagged variants
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum ShipSlotKind {
     /// Special "slot" reserved for the ship's cockpit.
     ShipCockpit,

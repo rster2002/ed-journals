@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::ship_locker::ShipLockerEntry;
 
-#[derive(Debug, Serialize, Deserialize, PartialEq, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ShipLocker {
     #[serde(rename = "timestamp")]

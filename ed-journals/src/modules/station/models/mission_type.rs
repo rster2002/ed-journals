@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 mod sightseeing_mission;
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct MissionType(pub String);
 
 // #[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]

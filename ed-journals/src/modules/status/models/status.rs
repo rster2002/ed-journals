@@ -10,8 +10,8 @@ use crate::modules::status::models::planet_status::PlanetStatus;
 use crate::status::Flags;
 
 /// Struct representing the live status of the player. Sometimes the file does exist, but might
-/// not contain any data (for example when just starting the game.)
-#[derive(Debug, Serialize, Deserialize, PartialEq, Clone)]
+/// not contain any data (for example, when just starting the game.)
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct Status {
     /// The timestamp when the status was updated.
@@ -30,7 +30,7 @@ pub struct Status {
 /// The actual contents of the status file, containing flags for the different states part of the
 /// ship can be in and might also contain information about the planet the player is currently close
 /// to.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct StatusContents {
     /// The current flags for the player. These flags are mostly for things that are related to
@@ -58,7 +58,7 @@ pub struct StatusContents {
 }
 
 /// The different sets of additional fields which are dependent on the current state of the player.
-#[derive(Debug, Serialize, Deserialize, PartialEq, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum StatusKind {
     /// Variant containing the fields for when the player is piloting a ship.
@@ -137,7 +137,7 @@ impl ShipStatus {
 }
 
 /// This model contains the fields which are included when the player is on-foot.
-#[derive(Debug, Serialize, Deserialize, PartialEq, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct OnFootStatus {
     /// The percentage of oxygen the player currently has left.

@@ -17,7 +17,7 @@ pub struct CargoEvent {
 }
 
 /// The type of vessel the player is currently piloting.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[serde(rename_all = "PascalCase")]
 pub enum CargoEventVessel {
     /// The player has collected the cargo using their ship.

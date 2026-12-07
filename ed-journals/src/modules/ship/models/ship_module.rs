@@ -29,14 +29,14 @@ pub mod ship_voicepack;
 pub mod ship_weapon_color;
 
 /// Any ship module, covering all the different kinds of modules: hardpoints, utility modules,
-/// core internals and optional internals. This also covers cosmetic items like paint job, decals,
-/// engine colors etc.
+/// core internals, and optional internals. This also covers cosmetic items like paint job, decals,
+/// engine colors, etc.
 ///
 /// The game considers full-sized hardpoints and utility modules both use [ShipHardpointModule],
 /// where utility modules have a hardpoint size of [HardpointSize::Tiny].
 ///
 /// The same is true for core internals and optional internals which both use [ShipInternalModule].
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum ShipModule {
     /// Special case for the cargo bay door.
     CargoBayDoor,

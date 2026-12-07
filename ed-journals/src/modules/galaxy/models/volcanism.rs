@@ -8,13 +8,13 @@ use thiserror::Error;
 use crate::from_str_deserialize_impl;
 use crate::modules::galaxy::VolcanismType;
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash)]
 pub struct Volcanism {
     pub kind: VolcanismType,
     pub classification: VolcanismClassification,
 }
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum VolcanismClassification {
     Minor,
     Normal,
@@ -116,5 +116,11 @@ mod tests {
             assert!(result.is_ok());
             assert_eq!(result.unwrap(), expected);
         }
+    }
+
+    #[test]
+    fn volcanism_classification_orders_where_major_is_greatest() {
+        assert!(VolcanismClassification::Major > VolcanismClassification::Normal);
+        assert!(VolcanismClassification::Normal > VolcanismClassification::Minor);
     }
 }

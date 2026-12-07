@@ -6,7 +6,7 @@ use thiserror::Error;
 
 use crate::from_str_deserialize_impl;
 
-#[derive(Debug, Serialize, Clone, PartialEq, Hash, Eq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum StarClass {
     // Main sequence
     O,

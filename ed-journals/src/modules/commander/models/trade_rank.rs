@@ -5,7 +5,7 @@ use thiserror::Error;
 
 use crate::try_from_deserialize_impl;
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum TradeRank {
     Penniless,
     MostlyPenniless,
@@ -90,5 +90,27 @@ impl Display for TradeRank {
                     return write!(f, "Unknown trade rank nr: {unknown}"),
             }
         )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::commander::TradeRank;
+
+    #[test]
+    fn trade_rank_orders_where_elite_v_is_greatest() {
+        assert!(TradeRank::Penniless < TradeRank::MostlyPenniless);
+        assert!(TradeRank::MostlyPenniless < TradeRank::Peddler);
+        assert!(TradeRank::Peddler < TradeRank::Dealer);
+        assert!(TradeRank::Dealer < TradeRank::Merchant);
+        assert!(TradeRank::Merchant < TradeRank::Broker);
+        assert!(TradeRank::Broker < TradeRank::Entrepreneur);
+        assert!(TradeRank::Entrepreneur < TradeRank::Tycoon);
+        assert!(TradeRank::Tycoon < TradeRank::Elite);
+        assert!(TradeRank::Elite < TradeRank::EliteI);
+        assert!(TradeRank::EliteI < TradeRank::EliteII);
+        assert!(TradeRank::EliteII < TradeRank::EliteIII);
+        assert!(TradeRank::EliteIII < TradeRank::EliteIV);
+        assert!(TradeRank::EliteIV < TradeRank::EliteV);
     }
 }

@@ -9,7 +9,7 @@ use thiserror::Error;
 use crate::from_str_deserialize_impl;
 use crate::modules::ship::{ShipType, ShipTypeError};
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ShipKitModule {
     pub ship: ShipType,
     pub name: String,

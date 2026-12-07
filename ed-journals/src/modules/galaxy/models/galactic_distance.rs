@@ -1,8 +1,7 @@
 use serde::{Deserialize, Serialize};
-use std::cmp::Ordering;
 
 /// A distance in light-years between two objects in the galaxy, usually between two systems.
-#[derive(Debug, Default, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, PartialOrd)]
 pub struct GalacticDistance(f32);
 
 impl GalacticDistance {
@@ -20,11 +19,5 @@ impl GalacticDistance {
         let z = a[2] - b[2];
 
         GalacticDistance((x * x + y * y + z * z).sqrt())
-    }
-}
-
-impl PartialOrd for GalacticDistance {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.0.partial_cmp(&other.0)
     }
 }

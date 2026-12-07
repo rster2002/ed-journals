@@ -4,7 +4,7 @@ use thiserror::Error;
 
 use crate::deserialize_in_order_impl;
 
-#[derive(Debug, Serialize, PartialEq, Eq, Clone)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum GuiFocus {
     NoFocus,
     InternalPanel,

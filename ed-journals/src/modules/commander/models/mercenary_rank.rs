@@ -5,7 +5,7 @@ use thiserror::Error;
 
 use crate::try_from_deserialize_impl;
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum MercenaryRank {
     Defenceless,
     MostlyDefenceless,
@@ -90,5 +90,27 @@ impl Display for MercenaryRank {
                     return write!(f, "Unknown mercenary rank nr: {unknown}"),
             }
         )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::commander::MercenaryRank;
+
+    #[test]
+    fn mercenary_rank_orders_where_elite_v_is_greatest() {
+        assert!(MercenaryRank::Defenceless < MercenaryRank::MostlyDefenceless);
+        assert!(MercenaryRank::MostlyDefenceless < MercenaryRank::Rookie);
+        assert!(MercenaryRank::Rookie < MercenaryRank::Soldier);
+        assert!(MercenaryRank::Soldier < MercenaryRank::Gunslinger);
+        assert!(MercenaryRank::Gunslinger < MercenaryRank::Warrior);
+        assert!(MercenaryRank::Warrior < MercenaryRank::Gladiator);
+        assert!(MercenaryRank::Gladiator < MercenaryRank::Deadeye);
+        assert!(MercenaryRank::Deadeye < MercenaryRank::Elite);
+        assert!(MercenaryRank::Elite < MercenaryRank::EliteI);
+        assert!(MercenaryRank::EliteI < MercenaryRank::EliteII);
+        assert!(MercenaryRank::EliteII < MercenaryRank::EliteIII);
+        assert!(MercenaryRank::EliteIII < MercenaryRank::EliteIV);
+        assert!(MercenaryRank::EliteIV < MercenaryRank::EliteV);
     }
 }

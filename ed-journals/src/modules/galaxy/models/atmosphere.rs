@@ -9,18 +9,18 @@ use crate::from_str_deserialize_impl;
 use crate::galaxy::models::atmosphere_type::AtmosphereTypeError;
 use crate::modules::galaxy::AtmosphereType;
 
-#[derive(Debug, Serialize, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash)]
 pub struct Atmosphere {
     pub hot: bool,
     pub density: AtmosphereDensity,
     pub kind: AtmosphereType,
 }
 
-#[derive(Debug, Serialize, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum AtmosphereDensity {
-    Thick,
-    Normal,
     Thin,
+    Normal,
+    Thick,
 }
 
 #[derive(Debug, Error)]
@@ -79,7 +79,7 @@ from_str_deserialize_impl!(Atmosphere);
 
 #[cfg(test)]
 mod tests {
-    use crate::galaxy::Atmosphere;
+    use crate::galaxy::{Atmosphere, AtmosphereDensity};
     use std::str::FromStr;
 
     #[test]
@@ -99,5 +99,11 @@ mod tests {
             dbg!(&result);
             assert!(result.is_ok());
         }
+    }
+
+    #[test]
+    fn atmosphere_density_orders_where_thick_is_greatest() {
+        assert!(AtmosphereDensity::Thick > AtmosphereDensity::Normal);
+        assert!(AtmosphereDensity::Normal > AtmosphereDensity::Thin);
     }
 }

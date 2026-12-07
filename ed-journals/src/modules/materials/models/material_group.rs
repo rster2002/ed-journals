@@ -5,7 +5,8 @@ use strum::EnumIter;
 
 use crate::modules::materials::Material;
 
-#[derive(Debug, Serialize, EnumIter)]
+// TODO decide what to do with EnumIter
+#[derive(Debug, EnumIter, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum MaterialGroup {
     // Raw
     RawMaterials1,

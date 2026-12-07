@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
-/// A second flags field which includes flags for the on-foot status of the player.
-#[derive(Debug, Serialize, Deserialize, PartialEq, Eq, Clone)]
+/// A second flags field that includes flags for the on-foot status of the player.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Flags2(u64);
 
 impl Flags2 {

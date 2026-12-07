@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 /// A mod applied to an Odyssey weapon.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[serde(rename_all = "PascalCase")]
 pub enum WeaponMod {
     #[serde(rename = "weapon_handling")]

@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::materials::Material;
 
 /// The type of material, either Raw, Manufactured, or Encoded.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[serde(rename_all = "PascalCase")]
 pub enum MaterialCategory {
     #[serde(

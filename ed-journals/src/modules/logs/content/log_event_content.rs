@@ -512,12 +512,12 @@ pub mod wing_add_event;
 pub mod wing_invite_event;
 pub mod wing_join_event;
 pub mod won_a_trophy_for_squadron_event;
+pub mod game_mode_change_event;
 
 #[cfg(feature = "legacy")]
 #[cfg_attr(docsrs, doc(cfg(feature = "legacy")))]
 pub mod legacy_liftoff_event;
 
-pub mod game_mode_change_event;
 #[cfg(feature = "legacy")]
 #[cfg_attr(docsrs, doc(cfg(feature = "legacy")))]
 pub mod legacy_touchdown_event;

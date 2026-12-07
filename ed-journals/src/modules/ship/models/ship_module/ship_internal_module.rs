@@ -18,7 +18,7 @@ pub mod internal_module;
 pub mod internal_type;
 
 /// Model for internal modules, this includes both core internals and optional internals.
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ShipInternalModule {
     /// The kind internal module, which can both be core- and optional internals.
     pub module: InternalModule,

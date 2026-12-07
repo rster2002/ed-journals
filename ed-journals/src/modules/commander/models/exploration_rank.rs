@@ -5,7 +5,7 @@ use thiserror::Error;
 
 use crate::try_from_deserialize_impl;
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum ExplorationRank {
     Aimless,
     MostlyAimless,
@@ -90,5 +90,27 @@ impl Display for ExplorationRank {
                     return write!(f, "Unknown exploration rank nr: {unknown}"),
             }
         )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::commander::ExplorationRank;
+
+    #[test]
+    fn exploration_rank_orders_where_elite_v_is_greatest() {
+        assert!(ExplorationRank::Aimless < ExplorationRank::MostlyAimless);
+        assert!(ExplorationRank::MostlyAimless < ExplorationRank::Scout);
+        assert!(ExplorationRank::Scout < ExplorationRank::Surveyor);
+        assert!(ExplorationRank::Surveyor < ExplorationRank::Trailblazer);
+        assert!(ExplorationRank::Trailblazer < ExplorationRank::Pathfinder);
+        assert!(ExplorationRank::Pathfinder < ExplorationRank::Ranger);
+        assert!(ExplorationRank::Ranger < ExplorationRank::Pioneer);
+        assert!(ExplorationRank::Pioneer < ExplorationRank::Elite);
+        assert!(ExplorationRank::Elite < ExplorationRank::EliteI);
+        assert!(ExplorationRank::EliteI < ExplorationRank::EliteII);
+        assert!(ExplorationRank::EliteII < ExplorationRank::EliteIII);
+        assert!(ExplorationRank::EliteIII < ExplorationRank::EliteIV);
+        assert!(ExplorationRank::EliteIV < ExplorationRank::EliteV);
     }
 }

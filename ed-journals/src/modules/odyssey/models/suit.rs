@@ -9,7 +9,7 @@ use thiserror::Error;
 use crate::from_str_deserialize_impl;
 use crate::modules::odyssey::{SuitType, SuitTypeError};
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash)]
 pub struct Suit {
     pub class: u8,
     pub kind: SuitType,

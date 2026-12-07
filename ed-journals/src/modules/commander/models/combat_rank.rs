@@ -5,7 +5,7 @@ use crate::deserialize_in_order_impl;
 use serde::Serialize;
 use thiserror::Error;
 
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum CombatRank {
     Harmless,
     MostlyHarmless,
@@ -107,31 +107,6 @@ deserialize_in_order_impl!(
         B # String,
 );
 
-// #[derive(Deserialize)]
-// #[serde(untagged)]
-// enum CombatInput {
-//     U8(u8),
-//     String(String),
-// }
-//
-// impl<'de> serde::Deserialize<'de> for CombatRank {
-//     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-//     where
-//         D: Deserializer<'de>,
-//     {
-//         let input = CombatInput::deserialize(deserializer)?;
-//
-//         match input {
-//             CombatInput::U8(value) => Ok(CombatRank::try_from(value).map_err(|_| {
-//                 serde::de::Error::custom(format!("Failed to deserialize u8: got '{}'", value))
-//             })?),
-//             CombatInput::String(value) => Ok(CombatRank::from_str(&value).map_err(|_| {
-//                 serde::de::Error::custom(format!("Failed to deserialize string: got '{}'", value))
-//             })?),
-//         }
-//     }
-// }
-
 impl Display for CombatRank {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         write!(
@@ -162,5 +137,27 @@ impl Display for CombatRank {
                     return write!(f, "Unknown combat rank: {unknown}"),
             }
         )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::commander::CombatRank;
+
+    #[test]
+    fn combat_rank_orders_where_elite_v_is_greatest() {
+        assert!(CombatRank::Harmless < CombatRank::MostlyHarmless);
+        assert!(CombatRank::MostlyHarmless < CombatRank::Novice);
+        assert!(CombatRank::Novice < CombatRank::Competent);
+        assert!(CombatRank::Competent < CombatRank::Expert);
+        assert!(CombatRank::Expert < CombatRank::Master);
+        assert!(CombatRank::Master < CombatRank::Dangerous);
+        assert!(CombatRank::Dangerous < CombatRank::Deadly);
+        assert!(CombatRank::Deadly < CombatRank::Elite);
+        assert!(CombatRank::Elite < CombatRank::EliteI);
+        assert!(CombatRank::EliteI < CombatRank::EliteII);
+        assert!(CombatRank::EliteII < CombatRank::EliteIII);
+        assert!(CombatRank::EliteIII < CombatRank::EliteIV);
+        assert!(CombatRank::EliteIV < CombatRank::EliteV);
     }
 }

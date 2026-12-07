@@ -4,16 +4,16 @@ use std::str::FromStr;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum HardpointMounting {
-    #[serde(rename = "Fixed", alias = "fixed")]
-    Fixed,
+    #[serde(rename = "Turret", alias = "turret", alias = "Turreted")]
+    Turreted,
 
     #[serde(rename = "Gimbal", alias = "gimbal", alias = "Gimballed")]
     Gimballed,
 
-    #[serde(rename = "Turret", alias = "turret", alias = "Turreted")]
-    Turreted,
+    #[serde(rename = "Fixed", alias = "fixed")]
+    Fixed,
 }
 
 impl FromStr for HardpointMounting {
@@ -35,5 +35,16 @@ impl Display for HardpointMounting {
                 HardpointMounting::Turreted => "Turreted",
             }
         )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::ship::HardpointMounting;
+
+    #[test]
+    fn hardpoint_mounting_sorts_where_stronger_is_greater() {
+        assert!(HardpointMounting::Fixed > HardpointMounting::Gimballed);
+        assert!(HardpointMounting::Gimballed > HardpointMounting::Turreted);
     }
 }
