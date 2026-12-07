@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::station::StationType;
 
 /// Fired when the player requested docking permission, but was denied.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct DockingDeniedEvent {
     /// The name of the station or settlement the player was denied docking for.
@@ -23,7 +23,7 @@ pub struct DockingDeniedEvent {
 }
 
 /// The reason why the player was denied docking access.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[serde(rename_all = "PascalCase")]
 pub enum DockingDeniedReason {
     /// There are currently no landing pads available for the player to land on.

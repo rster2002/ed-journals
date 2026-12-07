@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::station::{StationInfo, StationType};
 
 /// Fired when the player docks at a station or settlement.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct DockedEvent {
     /// The name of the station or settlement.

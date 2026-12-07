@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::odyssey::{Suit, SuitMod, SuitModule};
 
 /// Fired when the player creates a new suit load-out.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct CreateSuitLoadoutEvent {
     /// The id of the base suit used for the load-out.

@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired when the player buys a new fleet carrier.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct CarrierBuyEvent {
     /// The id of the fleet carrier bought. This is functionally the same as the market id.

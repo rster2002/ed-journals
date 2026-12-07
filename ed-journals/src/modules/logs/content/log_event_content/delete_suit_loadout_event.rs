@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::odyssey::Suit;
 
 /// Fired when deleting a suit load-out.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct DeleteSuitLoadoutEvent {
     /// The id of the suit that was used for the load-out.

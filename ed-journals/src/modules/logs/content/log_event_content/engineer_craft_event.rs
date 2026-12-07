@@ -7,7 +7,7 @@ use crate::modules::materials::Material;
 use crate::modules::ship::{Blueprint, BlueprintModifier, ShipModule, ShipSlot};
 
 /// Fired when the player applies an engineering modification to one of their ship's modules.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct EngineerCraftEvent {
     /// The slot of the module being modified.
@@ -46,7 +46,7 @@ pub struct EngineerCraftEvent {
 }
 
 /// A material requirement for a modification.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct EngineerCraftEventIngredient {
     /// The material required.
@@ -57,7 +57,7 @@ pub struct EngineerCraftEventIngredient {
 }
 
 /// An applied modifier to the module.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct EngineerCraftEventModifier {
     /// The name of the modified applied.
@@ -69,7 +69,7 @@ pub struct EngineerCraftEventModifier {
 }
 
 /// The kind of applied modifier/
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum EngineerCraftEventModifierKind {
     /// A change in a numeric value.
@@ -80,7 +80,7 @@ pub enum EngineerCraftEventModifierKind {
 }
 
 /// A change in a numeric value.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct EngineerCraftEventValueChange {
     /// The new value of the target modifier.
@@ -94,7 +94,7 @@ pub struct EngineerCraftEventValueChange {
 }
 
 /// Replacement of a certain string.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct EngineerCraftEventStringChange {
     /// New value of the string for the given modifier.

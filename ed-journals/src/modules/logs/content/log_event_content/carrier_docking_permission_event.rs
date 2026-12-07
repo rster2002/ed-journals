@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::station::CarrierDockingAccess;
 
 /// Fired when the fleet carrier owner changes the docking permissions for their fleet carrier.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct CarrierDockingPermissionEvent {
     /// The id of the carrier that the player deposited fuel to. This is functionally the same as

@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired when the player scans a datapoint and extracts a message from it.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct DatalinkScanEvent {
     /// Message extracted from the datapoint.

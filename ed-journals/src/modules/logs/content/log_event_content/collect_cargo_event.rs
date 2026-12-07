@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::trading::Commodity;
 
 /// Fired when the player collects a commodity.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct CollectCargoEvent {
     /// The commodify the player has collected.

@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::station::StationInfo;
 
 /// Fired when the player approaches a planetary settlement.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct ApproachSettlementEvent {
     /// The name of the settlement the player is currently approaching.
@@ -36,7 +36,7 @@ pub struct ApproachSettlementEvent {
     pub location: Option<ApproachSettlementEventLocation>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct ApproachSettlementEventLocation {
     /// The latitude of the settlement on the planet.

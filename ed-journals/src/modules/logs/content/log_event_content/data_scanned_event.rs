@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired when scanning data while in a ship or SRV.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct DataScannedEvent {
     /// The type of datapoint scanned.
@@ -12,7 +12,7 @@ pub struct DataScannedEvent {
 }
 
 /// The type of datapoint scanned.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum DataScannedEventType {
     #[serde(rename = "$Datascan_AbandonedDataLog;")]
     AbandonedDataLog,

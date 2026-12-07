@@ -6,7 +6,7 @@ use crate::mixed::MixedCommodity;
 
 /// Fired when managing a fleet carrier trade order. This is fired for trade orders for both ship commodities and
 /// odyssey items.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct CarrierTradeOrderEvent {
     /// The id of the carrier that the player deposited fuel to. This is functionally the same as
@@ -36,7 +36,7 @@ pub struct CarrierTradeOrderEvent {
 }
 
 /// The type of action for a given trade order.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum CarrierTradeOrderEventOrder {
     /// For when the fleet carrier is buying commodities from other commanders, with the specified
     /// number of commodities to buy.

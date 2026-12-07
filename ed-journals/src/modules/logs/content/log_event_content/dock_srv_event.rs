@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::ship::SRVType;
 
 /// Fired when the player docks their SRV to their ship.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct DockSRVEvent {
     /// The type of SRV the player was driving.

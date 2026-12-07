@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::trading::Commodity;
 
 /// Fired when the player delivers or collects commodities for a given mission.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct CargoDepotEvent {
     /// The id of the mission this event applies to.
@@ -43,7 +43,7 @@ pub struct CargoDepotEvent {
 }
 
 /// The kind of action the player performed for the given mission.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum CargoDepotEventUpdateType {
     /// The player collected commodities for the mission.
     Collect,

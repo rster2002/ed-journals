@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::station::StationType;
 
 /// Fired when the player did not dock within the given time window.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct DockingTimeoutEvent {
     /// The name of the station the player had requested to dock at.

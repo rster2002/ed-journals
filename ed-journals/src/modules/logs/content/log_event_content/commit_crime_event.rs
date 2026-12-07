@@ -4,7 +4,7 @@ use crate::civilization::Crime;
 use serde::{Deserialize, Serialize};
 
 /// Fired when the player commits a crime.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct CommitCrimeEvent {
     /// The kind of crime the player committed.

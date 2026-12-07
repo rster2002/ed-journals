@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::ship::ShipType;
 
 /// Fired when the player clears their ship after being arrested while on-foot.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ClearImpoundEvent {
     /// The ship type of the impounded ship.

@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::ship::ShipModule;
 
 /// Fired whenever the player uses an AFMU to repair another module in their ship.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct AFMURepairsEvent {
     /// The module that is being repaired by the AFMU.

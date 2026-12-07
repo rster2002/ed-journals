@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired when another player in a multi-crew session launches a fighter.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct CrewLaunchFighterEvent {
     #[serde(rename = "ID")]

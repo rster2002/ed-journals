@@ -4,7 +4,7 @@ use crate::trading::Commodity;
 use serde::{Deserialize, Serialize};
 
 /// Fired when the player contributes commodities to a Construction Depot.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ColonisationContributionEvent {
     /// The market id of the contribution target.
@@ -16,7 +16,7 @@ pub struct ColonisationContributionEvent {
     pub contributions: Vec<ColonisationCommodityContribution>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ColonisationCommodityContribution {
     /// Internal name of the contribution

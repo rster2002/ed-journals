@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::odyssey::{Item, ItemCategory};
 
 /// Fired when performing a trade with Odyssey bartenders.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(untagged)]
 pub enum BuyMicroResourceEvent {
     /// When making a single trade.
@@ -16,7 +16,7 @@ pub enum BuyMicroResourceEvent {
 }
 
 /// When making a single trade.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct BuyMicroResourceEventSingle {
     /// The item that was bought.
@@ -41,7 +41,7 @@ pub struct BuyMicroResourceEventSingle {
 }
 
 /// When making multiple trades at once.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct BuyMicroResourceEventMultiple {
     /// The total amount of resources traded.
@@ -59,7 +59,7 @@ pub struct BuyMicroResourceEventMultiple {
 }
 
 /// Entry for an item the player has bought.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct BuyMicroResourceEventResource {
     /// The item that was bought.

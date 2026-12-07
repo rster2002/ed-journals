@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::station::StationType;
 
 /// Fired when the player has been given permission to dock at a given station.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct DockingGrantedEvent {
     /// The station the player has been given permission to dock at.

@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired when a carrier's location is updated.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct CarrierLocationEvent {
     /// The id of the carrier that the player deposited fuel to. This is functionally the same as

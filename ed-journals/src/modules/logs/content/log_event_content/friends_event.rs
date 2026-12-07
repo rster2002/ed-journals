@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired for events related to friends.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct FriendsEvent {
     /// The name of the friend.
@@ -12,7 +12,7 @@ pub struct FriendsEvent {
 }
 
 /// The status of the event related to the friend.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[serde(rename_all = "PascalCase")]
 pub enum FriendsEventStatus {
     /// The friend has gone offline.

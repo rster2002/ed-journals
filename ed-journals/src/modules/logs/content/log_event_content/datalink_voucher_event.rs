@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired when a faction has paid for scanning a datapoint.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct DatalinkVoucherEvent {
     /// Number of credits awarded.

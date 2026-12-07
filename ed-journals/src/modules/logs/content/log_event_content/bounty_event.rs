@@ -6,7 +6,7 @@ use crate::modules::odyssey::Citizen;
 use crate::modules::ship::ShipType;
 
 /// Fired when the player takes on a bounty.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase", untagged)]
 pub enum BountyEvent {
     /// For when the player takes on a normal (ship) target.
@@ -17,7 +17,7 @@ pub enum BountyEvent {
 }
 
 /// Details about the normal bounty.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct BountyEventNormal {
     /// A list of rewards which are rewarded when the player hands in the bounty.
@@ -45,7 +45,7 @@ pub struct BountyEventNormal {
 }
 
 /// The type of target for the bounty.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum BountyEventTarget {
     /// For Skimmer drone targets.
     #[serde(rename = "skimmerdrone")]
@@ -65,7 +65,7 @@ pub enum BountyEventTarget {
 }
 
 /// Details about the reward for the bounty.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct BountyEventNormalReward {
     /// The name of the faction that contributed to the reward.
@@ -76,7 +76,7 @@ pub struct BountyEventNormalReward {
 }
 
 /// Details about a Skimmer bounty.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct BountyEventSkimmer {
     /// The name of the faction that placed the bounty.

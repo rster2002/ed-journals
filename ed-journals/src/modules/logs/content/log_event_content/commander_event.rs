@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired as part of the startup process of the game.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct CommanderEvent {
     /// The Frontier id associated with the player.
     #[serde(rename = "FID")]

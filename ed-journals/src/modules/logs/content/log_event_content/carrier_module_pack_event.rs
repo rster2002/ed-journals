@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired when managing module packs on a fleet carrier.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct CarrierModulePackEvent {
     /// The id of the carrier that the player deposited fuel to. This is functionally the same as
@@ -30,7 +30,7 @@ pub struct CarrierModulePackEvent {
 }
 
 /// The kind of operation performed for the given module pack.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum CarrierModulePackEventOperation {
     /// For when buying a new module pack.
     BuyPack,

@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 // TODO
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct CapShipBondEvent {
     pub awarding_faction: String,

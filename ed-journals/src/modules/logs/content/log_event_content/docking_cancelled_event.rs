@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::station::StationType;
 
 /// Fired when the player cancels the docking procedure.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct DockingCancelled {
     /// The name of the station or settlement the player cancelled the docking procedure for.

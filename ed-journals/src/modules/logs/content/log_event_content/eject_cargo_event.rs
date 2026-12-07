@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::trading::Commodity;
 
 /// Fired when ejecting cargo out of the player's ship.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct EjectCargoEvent {
     /// The commodity the player ejected.
