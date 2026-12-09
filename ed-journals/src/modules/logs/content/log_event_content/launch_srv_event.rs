@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::ship::SRVType;
 
 /// Fired when launching an SRV while landed on a planet.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct LaunchSRVEvent {
     // The default is necessary because when SRVs were released, there was only

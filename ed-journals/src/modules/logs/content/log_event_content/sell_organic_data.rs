@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::exobiology::{Genus, Species, Variant};
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct SellOrganicDataEvent {
     #[serde(rename = "MarketID")]
@@ -10,7 +10,7 @@ pub struct SellOrganicDataEvent {
     pub bio_data: Vec<SellOrganicDataEventBioData>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct SellOrganicDataEventBioData {
     pub genus: Genus,

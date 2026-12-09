@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::commander::CombatRank;
 
 /// Fired when the player completes an interdiction.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct InterdictionEvent {
     /// Whether the interdiction was successful.

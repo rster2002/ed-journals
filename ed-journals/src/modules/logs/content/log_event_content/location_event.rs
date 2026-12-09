@@ -9,7 +9,7 @@ use crate::modules::civilization::LocationInfo;
 /// Fired at times when the game loads in a location, usually when just starting the game or when
 /// the player is moven between locations for example by using a fleet carrier escape pod or when
 /// the player died.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct LocationEvent {
     // TODO check when this is filled

@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::ship::ShipType;
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ShipyardSellEvent {
     pub ship_type: ShipType,

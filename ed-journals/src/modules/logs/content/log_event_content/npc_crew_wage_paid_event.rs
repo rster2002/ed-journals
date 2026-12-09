@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired when the player paid the wage of an NPC, which happens automatically.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct NPCCrewWagePaidEvent {
     /// The name of the NPC that was paid.

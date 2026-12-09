@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired when lifting off from a planet.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct LiftoffEvent {
     /// The coordinates where the player has lifted off when on a planet.
@@ -42,7 +42,7 @@ pub struct LiftoffEvent {
     pub player_controlled: bool,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct LiftoffEventPosition {
     pub latitude: f32,

@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::odyssey::{Weapon, WeaponMod};
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct SellWeaponEvent {
     pub name: Weapon,

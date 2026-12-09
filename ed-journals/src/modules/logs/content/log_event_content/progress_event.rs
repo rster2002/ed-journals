@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Includes information about the current progress of the player to the next rank.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ProgressEvent {
     /// Progress of the combat rank between 0-100.

@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::ship::{ShipModule, ShipSlot, ShipType};
 
 /// Fired when storing a module.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ModuleStoreEvent {
     /// The market id the module is now stored at.

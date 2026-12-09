@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::galaxy::StarClass;
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct StartJumpEvent {
     #[serde(flatten)]
@@ -12,7 +12,7 @@ pub struct StartJumpEvent {
     pub taxi: bool,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase", tag = "JumpType")]
 pub enum StartJumpType {
     #[serde(rename_all = "PascalCase")]

@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::station::MissionType;
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct MissionsEvent {
     pub active: Vec<MissionEventEntry>,
@@ -10,7 +10,7 @@ pub struct MissionsEvent {
     pub complete: Vec<MissionEventEntry>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct MissionEventEntry {
     #[serde(rename = "MissionID")]

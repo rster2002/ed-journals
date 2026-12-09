@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::materials::Material;
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct SynthesisEvent {
     // TODO replace with enum
@@ -10,7 +10,7 @@ pub struct SynthesisEvent {
     pub materials: Vec<SynthesisEventMaterial>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct SynthesisEventMaterial {
     pub name: Material,

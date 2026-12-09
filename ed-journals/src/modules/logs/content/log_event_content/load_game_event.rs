@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::ship::ShipType;
 
 /// Fired when loading into the game.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct LoadGameEvent {
     /// The name of the player.
@@ -37,7 +37,7 @@ pub struct LoadGameEvent {
 }
 
 /// Information about the current active ship of the player.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct LoadGameEventShipInfo {
     /// The kind of ship currently active.
@@ -61,7 +61,7 @@ pub struct LoadGameEventShipInfo {
 }
 
 /// The gamemode the player loaded into.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum LoadGameEventGameMode {
     Open,
     Solo,

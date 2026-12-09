@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired when the player boosts their FSD using a jet cone.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct JetConeBoostEvent {
     /// The factor the FSD range was boosted.

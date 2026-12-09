@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::station::MissionType;
 
 /// Fired when the player abandons a mission.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct MissionAbandonedEvent {
     /// The kind of mission the player abandoned.

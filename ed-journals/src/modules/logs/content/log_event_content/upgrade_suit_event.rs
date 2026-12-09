@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::odyssey::{Item, Suit};
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct UpgradeSuitEvent {
     #[serde(rename = "SuitID")]
@@ -16,7 +16,7 @@ pub struct UpgradeSuitEvent {
     pub resources: Vec<UpgradeSuitEventResource>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct UpgradeSuitEventResource {
     pub name: Item,

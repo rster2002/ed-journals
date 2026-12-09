@@ -4,7 +4,7 @@ use crate::modules::mixed::{MixedMaterial, MixedMaterialCategory};
 use crate::modules::station::MissionType;
 use crate::modules::trading::Commodity;
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct MissionCompletedEvent {
     pub faction: String,
@@ -40,7 +40,7 @@ pub struct MissionCompletedEvent {
     pub faction_effects: Vec<MissionCompletedEventFactionEffect>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct MissionCompletedEventFactionEffect {
     pub faction: String,
@@ -53,7 +53,7 @@ pub struct MissionCompletedEventFactionEffect {
 }
 
 // Ah yes, the FactionEffectEffect
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct MissionCompletedEventFactionEffectEffect {
     pub effect: MissionCompletedEventFactionEffectEffectEffect,
@@ -61,7 +61,7 @@ pub struct MissionCompletedEventFactionEffectEffect {
 }
 
 // Well, I, uh. Leave me alone alright!
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[serde(rename_all = "PascalCase")]
 pub enum MissionCompletedEventFactionEffectEffectEffect {
     #[serde(rename = "$MISSIONUTIL_Interaction_Summary_EP_up;")]
@@ -88,7 +88,7 @@ pub enum MissionCompletedEventFactionEffectEffectEffect {
     Unknown(String),
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[serde(rename_all = "PascalCase")]
 pub enum MissionCompletedEventTrend {
     UpGood,
@@ -102,7 +102,7 @@ pub enum MissionCompletedEventTrend {
     Unknown(String),
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct MissionCompletedEventFactionEffectInfluence {
     pub system_address: u64,
@@ -112,14 +112,14 @@ pub struct MissionCompletedEventFactionEffectInfluence {
     pub influence: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct MissionCompletedEventCommodityReward {
     pub name: Commodity,
     pub count: u16,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct MissionCompletedEventMaterialsReward {
     pub name: MixedMaterial,

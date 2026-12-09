@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::exobiology::Genus;
 use crate::modules::exploration::PlanetarySignalType;
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct SAASignalsFoundEvent {
     pub body_name: String,
@@ -19,7 +19,7 @@ pub struct SAASignalsFoundEvent {
     pub genuses: Vec<SAASignalsFoundEventGenus>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct SAASignalsFoundEventSignal {
     #[serde(rename = "Type")]
@@ -30,7 +30,7 @@ pub struct SAASignalsFoundEventSignal {
     pub count: u8,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct SAASignalsFoundEventGenus {
     pub genus: Genus,

@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired when there is a change to the player's passenger manifest.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct PassengersEvent {
     /// List of passengers that are on board.
@@ -11,7 +11,7 @@ pub struct PassengersEvent {
 }
 
 /// An entry for passengers that are on board.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct PassengersManifestEntry {
     /// The id of the mission this entry is a part of.

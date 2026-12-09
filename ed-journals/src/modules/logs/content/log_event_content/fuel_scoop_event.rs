@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired when the player is fuel scooping.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct FuelScoopEvent {
     /// The number of tonnes scooped.

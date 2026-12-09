@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired when redeeming any kind of voucher.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct RedeemVoucherEvent {
     /// The type of voucher redeemed.
@@ -25,7 +25,7 @@ pub struct RedeemVoucherEvent {
     pub broker_percentage: Option<f32>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[serde(rename_all = "PascalCase")]
 pub enum RedeemVoucherEventType {
     CombatBond,
@@ -46,7 +46,7 @@ pub enum RedeemVoucherEventType {
     Codex,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct RedeemVoucherEventFaction {
     pub faction: String,

@@ -6,7 +6,7 @@ use crate::modules::mixed::MixedCommodity;
 use crate::modules::station::MissionType;
 
 /// Fired when the player takes on a new mission.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct MissionAcceptedEvent {
     /// The kind of mission that was accepted.

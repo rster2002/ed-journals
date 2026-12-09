@@ -7,7 +7,7 @@ use crate::modules::ship::{ShipSlot, ShipType};
 use crate::ship::ShipModule;
 
 /// Fired when swapping a module from one slot to another.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ModuleSwapEvent {
     /// The market id the player is performing the action at.

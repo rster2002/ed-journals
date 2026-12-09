@@ -4,7 +4,7 @@ use crate::commander::{CombatRank, EmpireRank, ExplorationRank, FederationRank, 
 use serde::{Deserialize, Serialize};
 
 /// Includes information about the current ranks of the player.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct RankEvent {
     pub combat: CombatRank,

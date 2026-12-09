@@ -1,13 +1,15 @@
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+/// Fired when there is a change to the ship locker.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ShipLockerEvent {
+    /// If `None` then the actual contents are written to the `ShipLocker.json` file instead,
     #[serde(flatten)]
     pub contents: Option<ShipLockerEventContents>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ShipLockerEventContents {
     pub items: Vec<ShipLockerEventObject>,
@@ -16,7 +18,7 @@ pub struct ShipLockerEventContents {
     pub data: Vec<ShipLockerEventObject>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ShipLockerEventObject {
     pub name: String,

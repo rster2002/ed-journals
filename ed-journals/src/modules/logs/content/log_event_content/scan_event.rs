@@ -9,7 +9,7 @@ use crate::modules::galaxy::{
 use crate::modules::materials::Material;
 
 /// Fired when information about a body within a system is scanned.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct ScanEvent {
     /// The kind of scan that was performed.
@@ -53,7 +53,7 @@ pub struct ScanEvent {
 }
 
 /// The type of scan that was performed.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[serde(rename_all = "PascalCase")]
 pub enum ScanEventScanType {
     Basic,
@@ -81,7 +81,7 @@ impl ScanEventScanType {
 }
 
 /// The kind of object the scan describes including specific information per type.
-#[derive(Debug, Serialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq)]
 pub enum ScanEventKind {
     /// The scan describes a star.
     Star(ScanEventStar),
@@ -173,7 +173,7 @@ impl<'de> Deserialize<'de> for ScanEventKind {
     }
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct ScanEventStar {
     pub star_type: StarClass,
@@ -198,7 +198,7 @@ pub struct ScanEventStar {
     pub rings: Vec<ScanEventRing>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct ScanEventPlanet {
     pub tidal_lock: bool,
@@ -238,21 +238,21 @@ pub struct ScanEventPlanet {
     pub reserve_level: Option<ScanEventReserveLevel>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct ScanEventPlanetAtmosphereComposition {
     pub name: AtmosphereElement,
     pub percent: f32,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct ScanEventPlanetMaterial {
     pub name: Material,
     pub percent: f32,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[serde(rename_all = "PascalCase")]
 pub enum ScanEventParent {
     /// The body orbits around a null-point with the given body id. This is used when multiple
@@ -280,7 +280,7 @@ impl ScanEventParent {
     }
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct ScanEventRing {
     pub name: String,
@@ -292,7 +292,7 @@ pub struct ScanEventRing {
     pub outer_rad: f32,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum ScanEventReserveLevel {
     #[serde(rename = "DepletedResources")]
     Depleted,

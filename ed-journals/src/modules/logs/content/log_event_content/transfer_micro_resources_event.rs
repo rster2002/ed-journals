@@ -2,13 +2,13 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::odyssey::{Item, ItemCategory};
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct TransferMicroResourcesEvent {
     pub transfers: Vec<TransferMicroResourcesEventTransfer>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct TransferMicroResourcesEventTransfer {
     pub name: Item,
@@ -20,7 +20,7 @@ pub struct TransferMicroResourcesEventTransfer {
     pub direction: TransferMicroResourcesEventTransferDirection,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum TransferMicroResourcesEventTransferDirection {
     ToBackpack,
     // TODO the other way -_-

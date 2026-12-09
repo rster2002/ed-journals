@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::odyssey::{Suit, SuitSlot, Weapon, WeaponMod};
 
 /// Fired when removing a module from a suit loadout.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct LoadoutRemoveModuleEvent {
     /// The id of the base suit used for the loadout.

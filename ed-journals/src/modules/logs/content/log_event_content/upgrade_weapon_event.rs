@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::odyssey::{Item, Weapon};
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct UpgradeWeaponEvent {
     pub name: Weapon,
@@ -13,7 +13,7 @@ pub struct UpgradeWeaponEvent {
     pub resources: Vec<UpgradeWeaponEventResource>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct UpgradeWeaponEventResource {
     pub name: Item,

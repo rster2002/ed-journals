@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::materials::{Material, MaterialCategory};
 
 /// Fired when the player discards a material.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct MaterialDiscarded {
     /// The kind of material discarded.

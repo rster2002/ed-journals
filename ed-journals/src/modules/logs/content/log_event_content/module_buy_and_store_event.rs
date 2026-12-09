@@ -7,7 +7,7 @@ use crate::modules::ship::{ShipModule, ShipType};
 
 /// When buying a module but storing at the current location instead of equipping it to the current
 /// ship.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ModuleBuyAndStoreEvent {
     /// The purchased module that has been stored at the current location.

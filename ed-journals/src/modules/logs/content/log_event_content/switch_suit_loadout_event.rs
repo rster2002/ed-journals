@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::odyssey::{Suit, SuitMod, SuitModule};
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct SwitchSuitLoadoutEvent {
     #[serde(rename = "SuitID")]

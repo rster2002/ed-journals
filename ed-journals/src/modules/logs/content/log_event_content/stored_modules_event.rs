@@ -2,7 +2,7 @@ use crate::ship::ShipModule;
 use serde::{Deserialize, Serialize};
 
 /// Fired when information about the player's stored modules is provided.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct StoredModulesEvent {
     #[serde(rename = "MarketID")]
@@ -12,7 +12,7 @@ pub struct StoredModulesEvent {
     pub items: Vec<StoredModulesEventItem>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct StoredModulesEventItem {
     pub name: ShipModule,
@@ -32,7 +32,7 @@ pub struct StoredModulesEventItem {
     pub hot: bool,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct StoredModulesEventStorageLocation {
     pub star_system: String,

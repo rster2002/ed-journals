@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::ship::{ShipModule, ShipSlot, ShipType};
 
 /// Fired when installing a module directly from storage.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ModuleRetrieveEvent {
     /// The market id where the module was stored at and where the player installed the module.

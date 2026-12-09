@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Fired when finishing a Detailed Surface Scan for a body.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct SAAScanCompleteEvent {
     /// The name of the body that was scanned.

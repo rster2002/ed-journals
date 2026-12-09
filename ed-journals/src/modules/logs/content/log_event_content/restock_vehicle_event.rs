@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::ship::FighterLoadout;
 use crate::ship::{FighterType, SRVType};
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct RestockVehicleEvent {
     #[serde(rename = "Type")]
@@ -20,7 +20,7 @@ pub struct RestockVehicleEvent {
     pub count: u8,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[serde(untagged)]
 pub enum RestockVehicleEventType {
     Fighter(FighterType),

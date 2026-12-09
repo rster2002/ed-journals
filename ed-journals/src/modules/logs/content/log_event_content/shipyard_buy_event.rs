@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::ship::ShipType;
 
 /// Fired when the player buys a new ship.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ShipyardBuyEvent {
     /// The ship type for the newly bought ship.
@@ -27,7 +27,7 @@ pub struct ShipyardBuyEvent {
 }
 
 /// The action that was performed for the player's current ship.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(untagged)]
 pub enum ShipyardBuyEventOldShipAction {
     /// Stored the player's current ship at the current location.
@@ -38,7 +38,7 @@ pub enum ShipyardBuyEventOldShipAction {
 }
 
 /// Stored the player's current ship at the current location.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ShipyardBuyEventStoreCurrentShip {
     /// The ship type of the stored ship.
@@ -50,7 +50,7 @@ pub struct ShipyardBuyEventStoreCurrentShip {
 }
 
 /// Sold the player's current ship.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct ShipyardBuyEventSellCurrentShip {
     /// The ship type of the sold ship.

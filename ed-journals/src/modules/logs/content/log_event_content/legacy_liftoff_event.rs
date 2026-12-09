@@ -1,7 +1,7 @@
 use crate::logs::liftoff_event::LiftoffEventPosition;
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct LegacyLiftoffEvent {
     #[serde(flatten)]
@@ -28,7 +28,7 @@ pub struct LegacyLiftoffEvent {
     pub player_controlled: bool,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 #[allow(dead_code)]
 pub struct LegacyLiftoffEventPosition {

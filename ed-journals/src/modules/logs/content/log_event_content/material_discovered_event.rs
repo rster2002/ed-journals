@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::materials::{Material, MaterialCategory};
 
 /// Fired when the player collects a specific material for the first time.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct MaterialDiscoveredEvent {
     /// The kind of material discovered.

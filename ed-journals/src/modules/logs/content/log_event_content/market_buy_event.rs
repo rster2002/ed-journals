@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::trading::Commodity;
 
 /// Fired when buying commodities at a given market.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct MarketBuyEvent {
     /// The id of the market where the player has bought the commodities.

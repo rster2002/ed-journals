@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::modules::ship::{ShipModule, ShipSlot, ShipType};
 
 /// Fired when there are updates to the player's ship modules.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct LoadoutEvent {
     /// The current active ship.
@@ -26,7 +26,7 @@ pub struct LoadoutEvent {
 }
 
 /// An active loadout module.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
 pub struct LoadoutEventModule {
     /// The slot the module is assigned to.

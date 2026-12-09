@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::modules::odyssey::Item;
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct SellMicroResourcesEvent {
     #[serde(rename = "MarketID")]
@@ -11,7 +11,7 @@ pub struct SellMicroResourcesEvent {
     pub micro_resources: Vec<SellMicroResourcesEventResource>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "PascalCase")]
 pub struct SellMicroResourcesEventResource {
     pub name: Item,
