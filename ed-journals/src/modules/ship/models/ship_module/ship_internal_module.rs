@@ -9,10 +9,10 @@ use thiserror::Error;
 
 use crate::from_str_deserialize_impl;
 use crate::modules::ship::{
-    ArmorModule, ArmorModuleError, InternalModule, InternalType, ModuleClass, ModuleClassError,
+    ArmorModule, ArmorModuleError, InternalModule, InternalType, ModuleRating, ModuleRatingError,
 };
 
-pub mod armor_grade;
+pub mod armor_rating;
 pub mod armor_module;
 pub mod internal_module;
 pub mod internal_type;
@@ -23,11 +23,11 @@ pub struct ShipInternalModule {
     /// The kind internal module, which can both be core- and optional internals.
     pub module: InternalModule,
 
-    /// The module size.
-    pub size: u8,
+    /// The module class (size).
+    pub class: u8,
 
-    /// The class of the module.
-    pub class: ModuleClass,
+    /// The rating of the module.
+    pub rating: ModuleRating,
 
     /// Whether the module is a free module.
     pub free: bool,
@@ -42,13 +42,13 @@ pub enum ShipInternalModuleError {
     FailedToParseSize(#[from] ParseIntError),
 
     #[error("Failed to parse class number: {0}")]
-    FailedToParseClassNumber(#[source] ParseIntError),
+    FailedToParseRatingNumber(#[source] ParseIntError),
 
     #[error(transparent)]
     ArmorModuleError(#[from] ArmorModuleError),
 
     #[error(transparent)]
-    UnknownClass(#[from] ModuleClassError),
+    UnknownClass(#[from] ModuleRatingError),
 
     #[error("Failed to parse internal ship module: '{0}'")]
     FailedToParse(String),
@@ -96,8 +96,8 @@ impl FromStr for ShipInternalModule {
         match armor_result {
             Ok(armor_module) => {
                 return Ok(ShipInternalModule {
-                    size: 1,
-                    class: (&armor_module).into(),
+                    class: 1,
+                    rating: (&armor_module).into(),
                     module: InternalModule::Armor(armor_module),
                     free: false,
                 })
@@ -135,13 +135,13 @@ impl FromStr for ShipInternalModule {
         if captures.get(6).is_some() {
             return Ok(ShipInternalModule {
                 module,
-                size: 1,
-                class: ModuleClass::I,
+                class: 1,
+                rating: ModuleRating::I,
                 free,
             });
         }
 
-        let size = match captures.get(3) {
+        let class = match captures.get(3) {
             Some(capture) => capture.as_str().parse()?,
             None => 1,
         };
@@ -151,25 +151,25 @@ impl FromStr for ShipInternalModule {
         // if there is no match, then it will still check `special_grades` but without providing
         // a ModuleGrade input. If none of these things return a Some value, then the class will
         // default to `ModuleClass::E`.
-        let class = captures
+        let rating = captures
             .get(5)
             .map(|capture| {
                 capture
                     .as_str()
                     .parse::<u8>()
-                    .map_err(ShipInternalModuleError::FailedToParseClassNumber)
+                    .map_err(ShipInternalModuleError::FailedToParseRatingNumber)
             })
             .transpose()?
-            .map(|grade_nr| grade_nr.try_into())
+            .map(|rating_nr| rating_nr.try_into())
             .transpose()?
-            .map(|class| module.special_grades(size, Some(&class)).unwrap_or(class))
-            .or_else(|| module.special_grades(size, None))
-            .unwrap_or(ModuleClass::E);
+            .map(|rating| module.special_ratings(class, Some(&rating)).unwrap_or(rating))
+            .or_else(|| module.special_ratings(class, None))
+            .unwrap_or(ModuleRating::E);
 
         Ok(ShipInternalModule {
             module,
-            size,
             class,
+            rating,
             free,
         })
     }
@@ -179,7 +179,7 @@ from_str_deserialize_impl!(ShipInternalModule);
 
 impl Display for ShipInternalModule {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}{} {}", self.size, self.class, self.module)
+        write!(f, "{}{} {}", self.class, self.rating, self.module)
     }
 }
 
@@ -188,7 +188,7 @@ mod tests {
     use std::str::FromStr;
 
     use crate::modules::ship::{
-        ArmorGrade, ArmorModule, InternalModule, ModuleClass, ShipInternalModule, ShipType,
+        ArmorRating, ArmorModule, InternalModule, ModuleRating, ShipInternalModule, ShipType,
     };
 
     #[test]
@@ -198,8 +198,8 @@ mod tests {
                 "$int_dronecontrol_collection_size3_class5_name;",
                 ShipInternalModule {
                     module: InternalModule::CollectorLimpetController,
-                    size: 3,
-                    class: ModuleClass::A,
+                    class: 3,
+                    rating: ModuleRating::A,
                     free: false,
                 },
             ),
@@ -207,8 +207,8 @@ mod tests {
                 "int_engine_size5_class5",
                 ShipInternalModule {
                     module: InternalModule::Thrusters,
-                    size: 5,
-                    class: ModuleClass::A,
+                    class: 5,
+                    rating: ModuleRating::A,
                     free: false,
                 },
             ),
@@ -216,8 +216,8 @@ mod tests {
                 "$int_engine_size5_class5_name;",
                 ShipInternalModule {
                     module: InternalModule::Thrusters,
-                    size: 5,
-                    class: ModuleClass::A,
+                    class: 5,
+                    rating: ModuleRating::A,
                     free: false,
                 },
             ),
@@ -225,8 +225,8 @@ mod tests {
                 "$int_supercruiseassist_name;",
                 ShipInternalModule {
                     module: InternalModule::SupercruiseAssist,
-                    size: 1,
-                    class: ModuleClass::E,
+                    class: 1,
+                    rating: ModuleRating::E,
                     free: false,
                 },
             ),
@@ -234,8 +234,8 @@ mod tests {
                 "$int_detailedsurfacescanner_tiny_name;",
                 ShipInternalModule {
                     module: InternalModule::DetailedSurfaceScanner,
-                    size: 1,
-                    class: ModuleClass::I,
+                    class: 1,
+                    rating: ModuleRating::I,
                     free: false,
                 },
             ),
@@ -243,8 +243,8 @@ mod tests {
                 "$int_lifesupport_size4_class1_name;",
                 ShipInternalModule {
                     module: InternalModule::LifeSupport,
-                    size: 4,
-                    class: ModuleClass::E,
+                    class: 4,
+                    rating: ModuleRating::E,
                     free: false,
                 },
             ),
@@ -252,8 +252,8 @@ mod tests {
                 "Int_Hyperdrive_Size5_Class5",
                 ShipInternalModule {
                     module: InternalModule::FrameShiftDrive,
-                    size: 5,
-                    class: ModuleClass::A,
+                    class: 5,
+                    rating: ModuleRating::A,
                     free: false,
                 },
             ),
@@ -261,8 +261,8 @@ mod tests {
                 "$int_cargorack_size7_class1_name;",
                 ShipInternalModule {
                     module: InternalModule::CargoRack,
-                    size: 7,
-                    class: ModuleClass::E,
+                    class: 7,
+                    rating: ModuleRating::E,
                     free: false,
                 },
             ),
@@ -270,8 +270,8 @@ mod tests {
                 "$int_shieldgenerator_size8_class3_fast_name;",
                 ShipInternalModule {
                     module: InternalModule::BiWeaveShieldGenerator,
-                    size: 8,
-                    class: ModuleClass::C,
+                    class: 8,
+                    rating: ModuleRating::C,
                     free: false,
                 },
             ),
@@ -280,10 +280,10 @@ mod tests {
                 ShipInternalModule {
                     module: InternalModule::Armor(ArmorModule {
                         ship: ShipType::Type10Defender,
-                        grade: ArmorGrade::LightweightAlloy,
+                        rating: ArmorRating::LightweightAlloy,
                     }),
-                    size: 1,
-                    class: ModuleClass::C,
+                    class: 1,
+                    rating: ModuleRating::C,
                     free: false,
                 },
             ),
@@ -292,10 +292,10 @@ mod tests {
                 ShipInternalModule {
                     module: InternalModule::Armor(ArmorModule {
                         ship: ShipType::KraitMkII,
-                        grade: ArmorGrade::MilitaryGradeComposite,
+                        rating: ArmorRating::MilitaryGradeComposite,
                     }),
-                    size: 1,
-                    class: ModuleClass::A,
+                    class: 1,
+                    rating: ModuleRating::A,
                     free: false,
                 },
             ),
@@ -303,8 +303,8 @@ mod tests {
                 "int_planetapproachsuite_advanced",
                 ShipInternalModule {
                     module: InternalModule::PlanetApproachSuite,
-                    size: 1,
-                    class: ModuleClass::I,
+                    class: 1,
+                    rating: ModuleRating::I,
                     free: false,
                 },
             ),
@@ -312,8 +312,8 @@ mod tests {
                 "Int_MkIIAgileBoost_Engine_Size5_Class5",
                 ShipInternalModule {
                     module: InternalModule::MkIIAgileBoostThrusters,
-                    size: 5,
-                    class: ModuleClass::A,
+                    class: 5,
+                    rating: ModuleRating::A,
                     free: false,
                 },
             ),
@@ -321,8 +321,8 @@ mod tests {
                 "Int_Engine_Size7_Class5_GravityOptimised_MkII",
                 ShipInternalModule {
                     module: InternalModule::GravityOptimisedThrustersMkII,
-                    size: 7,
-                    class: ModuleClass::A,
+                    class: 7,
+                    rating: ModuleRating::A,
                     free: false,
                 },
             ),
@@ -330,8 +330,8 @@ mod tests {
                 "$int_multidronecontrol_miningv2_size5_class5_name;",
                 ShipInternalModule {
                     module: InternalModule::MiningMultiLimpetControllerMkII,
-                    size: 5,
-                    class: ModuleClass::A,
+                    class: 5,
+                    rating: ModuleRating::A,
                     free: false,
                 },
             ),
@@ -340,10 +340,10 @@ mod tests {
                 ShipInternalModule {
                     module: InternalModule::Armor(ArmorModule {
                         ship: ShipType::CaspianExplorer,
-                        grade: ArmorGrade::LightweightAlloy,
+                        rating: ArmorRating::LightweightAlloy,
                     }),
-                    size: 1,
-                    class: ModuleClass::C,
+                    class: 1,
+                    rating: ModuleRating::C,
                     free: false,
                 },
             ),
@@ -352,10 +352,10 @@ mod tests {
                 ShipInternalModule {
                     module: InternalModule::Armor(ArmorModule {
                         ship: ShipType::FederalCorvette,
-                        grade: ArmorGrade::LightweightAlloy,
+                        rating: ArmorRating::LightweightAlloy,
                     }),
-                    size: 1,
-                    class: ModuleClass::C,
+                    class: 1,
+                    rating: ModuleRating::C,
                     free: false,
                 },
             ),

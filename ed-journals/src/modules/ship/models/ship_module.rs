@@ -14,7 +14,7 @@ use std::fmt::{Display, Formatter};
 use std::str::FromStr;
 use thiserror::Error;
 
-pub mod module_class;
+pub mod module_rating;
 pub mod ship_bobble;
 pub mod ship_cockpit_module;
 pub mod ship_decal;
@@ -348,7 +348,7 @@ mod tests {
 
     use crate::modules::ship::ShipModule;
     use crate::ship::{
-        ArmorGrade, ArmorModule, HardpointMounting, HardpointSize, InternalModule, ModuleClass,
+        ArmorRating, ArmorModule, HardpointMounting, HardpointClass, InternalModule, ModuleRating,
         ShipInternalModule, ShipType,
     };
 
@@ -380,10 +380,10 @@ mod tests {
             ShipModule::Internal(ShipInternalModule {
                 module: InternalModule::Armor(ArmorModule {
                     ship: ShipType::FederalCorvette,
-                    grade: ArmorGrade::LightweightAlloy,
+                    rating: ArmorRating::LightweightAlloy,
                 }),
-                size: 1,
-                class: ModuleClass::C,
+                class: 1,
+                rating: ModuleRating::C,
                 free: false,
             }),
         )];
@@ -433,9 +433,8 @@ mod tests {
             parts.next().unwrap();
             parts.next().unwrap();
 
-            let size = parts.next().unwrap().parse::<u8>().unwrap();
-
-            let class = parts.next().unwrap().parse::<ModuleClass>().unwrap();
+            let class = parts.next().unwrap().parse::<u8>().unwrap();
+            let rating = parts.next().unwrap().parse::<ModuleRating>().unwrap();
 
             let parsed = serde_json::from_value::<ShipModule>(Value::String(input.to_string()));
 
@@ -451,18 +450,18 @@ mod tests {
                 ShipModule::Internal(internal) => {
                     dbg!(&internal);
 
-                    assert_eq!(internal.size, size);
                     assert_eq!(internal.class, class);
+                    assert_eq!(internal.rating, rating);
                 }
                 ShipModule::Hardpoint(hardpoint) => {
                     dbg!(&hardpoint);
 
                     let mounting = mounting.unwrap_or(HardpointMounting::Turreted);
-                    let hardpoint_size = HardpointSize::try_from(size).unwrap();
+                    let hardpoint_class = HardpointClass::try_from(class).unwrap();
 
                     assert_eq!(hardpoint.mounting, mounting);
-                    assert_eq!(hardpoint.class, class);
-                    assert_eq!(hardpoint.size, hardpoint_size);
+                    assert_eq!(hardpoint.rating, rating);
+                    assert_eq!(hardpoint.class, hardpoint_class);
                 }
                 _ => {}
             }

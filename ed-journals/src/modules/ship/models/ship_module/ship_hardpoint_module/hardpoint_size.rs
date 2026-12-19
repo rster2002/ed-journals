@@ -4,10 +4,10 @@ use std::str::FromStr;
 use serde::Serialize;
 use thiserror::Error;
 
-/// The sizes that hardpoints can have. [HardpointSize::Tiny] is used for utility mounts and the
-/// other sizes are used for full-sized modules.
+/// The class (size) that hardpoints can have. [HardpointClass::Tiny] is used for utility mounts,
+/// and the other classes are used for full-sized modules.
 #[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub enum HardpointSize {
+pub enum HardpointClass {
     Tiny,
     Small,
     Medium,
@@ -15,37 +15,27 @@ pub enum HardpointSize {
     Huge,
 }
 
-impl HardpointSize {
-    /// Returns the number for the given size. This is for example used to display the size for
+impl HardpointClass {
+    /// Returns the number for the given class. This is, for example, used to display the size for
     /// modules.
     pub fn size_nr(&self) -> u8 {
         match self {
-            HardpointSize::Tiny => 0,
-            HardpointSize::Small => 1,
-            HardpointSize::Medium => 2,
-            HardpointSize::Large => 3,
-            HardpointSize::Huge => 4,
+            HardpointClass::Tiny => 0,
+            HardpointClass::Small => 1,
+            HardpointClass::Medium => 2,
+            HardpointClass::Large => 3,
+            HardpointClass::Huge => 4,
         }
     }
 
-    /// Returns the character that is used to display the size for ship slots.
+    /// Returns the character used to display the size for ship slots.
     pub fn size_char(&self) -> char {
         match self {
-            HardpointSize::Tiny => 'T',
-            HardpointSize::Small => 'S',
-            HardpointSize::Medium => 'M',
-            HardpointSize::Large => 'L',
-            HardpointSize::Huge => 'H',
-        }
-    }
-
-    pub fn size_str(&self) -> &'static str {
-        match self {
-            HardpointSize::Tiny => "Tiny",
-            HardpointSize::Small => "Small",
-            HardpointSize::Medium => "Medium",
-            HardpointSize::Large => "Large",
-            HardpointSize::Huge => "Huge",
+            HardpointClass::Tiny => 'T',
+            HardpointClass::Small => 'S',
+            HardpointClass::Medium => 'M',
+            HardpointClass::Large => 'L',
+            HardpointClass::Huge => 'H',
         }
     }
 }
@@ -59,43 +49,49 @@ pub enum HardpointSizeError {
     UnknownHardpointSize(String),
 }
 
-impl FromStr for HardpointSize {
+impl FromStr for HardpointClass {
     type Err = HardpointSizeError;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         Ok(match s {
-            "Tiny" => HardpointSize::Tiny,
-            "tiny" => HardpointSize::Tiny,
-            "Small" => HardpointSize::Small,
-            "small" => HardpointSize::Small,
-            "Medium" => HardpointSize::Medium,
-            "medium" => HardpointSize::Medium,
-            "Large" => HardpointSize::Large,
-            "large" => HardpointSize::Large,
-            "Huge" => HardpointSize::Huge,
-            "huge" => HardpointSize::Huge,
+            "Tiny" => HardpointClass::Tiny,
+            "tiny" => HardpointClass::Tiny,
+            "Small" => HardpointClass::Small,
+            "small" => HardpointClass::Small,
+            "Medium" => HardpointClass::Medium,
+            "medium" => HardpointClass::Medium,
+            "Large" => HardpointClass::Large,
+            "large" => HardpointClass::Large,
+            "Huge" => HardpointClass::Huge,
+            "huge" => HardpointClass::Huge,
             _ => return Err(HardpointSizeError::UnknownHardpointSize(s.to_string())),
         })
     }
 }
 
-impl TryFrom<u8> for HardpointSize {
+impl TryFrom<u8> for HardpointClass {
     type Error = HardpointSizeError;
 
     fn try_from(value: u8) -> Result<Self, Self::Error> {
         Ok(match value {
-            0 => HardpointSize::Tiny,
-            1 => HardpointSize::Small,
-            2 => HardpointSize::Medium,
-            3 => HardpointSize::Large,
-            4 => HardpointSize::Huge,
+            0 => HardpointClass::Tiny,
+            1 => HardpointClass::Small,
+            2 => HardpointClass::Medium,
+            3 => HardpointClass::Large,
+            4 => HardpointClass::Huge,
             _ => return Err(HardpointSizeError::UnknownHardpointSizeNumber(value)),
         })
     }
 }
 
-impl Display for HardpointSize {
+impl Display for HardpointClass {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.size_str())
+        write!(f, "{}", match self {
+            HardpointClass::Tiny => "Tiny",
+            HardpointClass::Small => "Small",
+            HardpointClass::Medium => "Medium",
+            HardpointClass::Large => "Large",
+            HardpointClass::Huge => "Huge",
+        })
     }
 }

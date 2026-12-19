@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::modules::ship::{ArmorModule, InternalType};
-use crate::ship::ModuleClass;
+use crate::ship::ModuleRating;
 
 /// The kind of internal module.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -144,6 +144,12 @@ pub enum InternalModule {
     #[serde(rename = "buggybay")]
     PlanetaryVehicleHangar,
 
+    #[serde(rename = "largebuggybay")]
+    LargePlanetaryVehicleHangar,
+
+    #[serde(rename = "mkiilargebuggybay")]
+    MkIILargePlanetaryVehicleHangar,
+
     #[serde(rename = "powerdistributor")]
     PowerDistributor,
 
@@ -245,6 +251,11 @@ impl InternalModule {
         matches!(self.internal_type(), InternalType::Optional)
     }
 
+    /// Whether the module is an armor module.
+    pub fn is_armor(&self) -> bool {
+        matches!(self, InternalModule::Armor(_))
+    }
+
     /// Whether the module is a module that is unlocked through powerplay.
     pub fn is_powerplay_module(&self) -> bool {
         matches!(self, InternalModule::PrismaticShieldGenerator)
@@ -264,25 +275,30 @@ impl InternalModule {
         )
     }
 
-    pub(crate) fn special_grades(
+    pub(crate) fn special_ratings(
         &self,
         size: u8,
-        grade: Option<&ModuleClass>,
-    ) -> Option<ModuleClass> {
+        grade: Option<&ModuleRating>,
+    ) -> Option<ModuleRating> {
         Some(match (self, size, grade) {
-            (InternalModule::IntermediateDiscoveryScanner, _, _) => ModuleClass::D,
-            (InternalModule::AdvancedDiscoveryScanner, _, _) => ModuleClass::C,
-            (InternalModule::PlanetaryVehicleHangar, _, Some(ModuleClass::E)) => ModuleClass::H,
-            (InternalModule::PlanetaryVehicleHangar, _, Some(ModuleClass::D)) => ModuleClass::G,
-            (InternalModule::PlanetApproachSuite, _, _) => ModuleClass::I,
-            (InternalModule::AntiCorrosionCargoRack, _, Some(ModuleClass::D)) => ModuleClass::F,
-            (InternalModule::FighterHangar, _, _) => ModuleClass::D,
-            (InternalModule::MkIIVesselHangar, _, _) => ModuleClass::D,
-            (InternalModule::GuardianFSDBooster, _, _) => ModuleClass::H,
-            (InternalModule::GuardianHybridPowerDistributor, _, _) => ModuleClass::A,
-            (InternalModule::GuardianHybridPowerPlant, _, _) => ModuleClass::A,
-            (InternalModule::ExperimentalWeaponStabilizer, _, _) => ModuleClass::F,
-            (InternalModule::MiningMultiLimpetControllerMkII, _, _) => ModuleClass::A,
+            (InternalModule::IntermediateDiscoveryScanner, _, _) => ModuleRating::D,
+            (InternalModule::AdvancedDiscoveryScanner, _, _) => ModuleRating::C,
+            (InternalModule::PlanetaryVehicleHangar, _, Some(ModuleRating::E)) => ModuleRating::H,
+            (InternalModule::PlanetaryVehicleHangar, _, Some(ModuleRating::D)) => ModuleRating::G,
+            (InternalModule::LargePlanetaryVehicleHangar, _, _) => ModuleRating::F,
+            (InternalModule::MkIILargePlanetaryVehicleHangar, _, _) => ModuleRating::F,
+            (InternalModule::PlanetApproachSuite, _, _) => ModuleRating::I,
+            (InternalModule::AntiCorrosionCargoRack, _, Some(ModuleRating::D)) => ModuleRating::F,
+            (InternalModule::FighterHangar, _, _) => ModuleRating::D,
+            (InternalModule::MkIIVesselHangar, _, _) => ModuleRating::D,
+            (InternalModule::GuardianFSDBooster, _, _) => ModuleRating::H,
+            (InternalModule::GuardianHybridPowerDistributor, _, _) => ModuleRating::A,
+            (InternalModule::GuardianHybridPowerPlant, _, _) => ModuleRating::A,
+            (InternalModule::ExperimentalWeaponStabilizer, _, _) => ModuleRating::F,
+            (InternalModule::MiningMultiLimpetControllerMkII, _, _) => ModuleRating::A,
+            (InternalModule::StandardDockingComputer, _, _) => ModuleRating::E,
+            (InternalModule::BasicDiscoveryScanner, _, _) => ModuleRating::E,
+            (InternalModule::HatchBreakerLimpetController, _, None) => ModuleRating::I,
             (_, _, _) => return None,
         })
     }
@@ -321,6 +337,8 @@ impl Display for InternalModule {
                 InternalModule::MkIIPassengerCabin => "Mk II Passenger Cabin",
                 InternalModule::PlanetApproachSuite => "Planet Approach Suite",
                 InternalModule::PlanetaryVehicleHangar => "Planetary Vehicle Hangar",
+                InternalModule::LargePlanetaryVehicleHangar => "Large Planetary Vehicle Hangar",
+                InternalModule::MkIILargePlanetaryVehicleHangar => "Mk II Large Planetary Vehicle Hangar",
                 InternalModule::PowerDistributor => "Power Distributor",
                 InternalModule::PowerPlant => "Power Plant",
                 InternalModule::ProspectorLimpetController => "Prospector Limpet Controller",
@@ -334,7 +352,7 @@ impl Display for InternalModule {
                 InternalModule::Thrusters => "Thrusters",
                 InternalModule::MkIIAgileBoostThrusters => "Mk II Agile Boost Thrusters",
                 InternalModule::XenoMultiLimpetController => "Xeno Limpet Controller",
-                InternalModule::Armor(armor) => return write!(f, "{}", armor.grade),
+                InternalModule::Armor(armor) => return write!(f, "{}", armor.rating),
                 InternalModule::FrameShiftDriveOvercharged => "Frame Shift Drive (SCO)",
                 InternalModule::FrameShiftDriveOverchargedMkII =>
                     "Mk II Supercharge Optimised Frame Shift Drive",

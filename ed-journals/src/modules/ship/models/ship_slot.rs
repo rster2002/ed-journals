@@ -9,7 +9,7 @@ use thiserror::Error;
 
 use crate::from_str_deserialize_impl;
 use crate::modules::ship::models::ship_slot::core_slot::CoreSlot;
-use crate::modules::ship::{HardpointSize, HardpointSizeError};
+use crate::modules::ship::{HardpointClass, HardpointSizeError};
 
 pub mod core_slot;
 
@@ -32,10 +32,10 @@ pub enum ShipSlotKind {
     UtilityMount,
 
     /// General non-restricted hardpoint.
-    Hardpoint(HardpointSize),
+    Hardpoint(HardpointClass),
 
     /// Hardpoint reserved for mining hardware.
-    MiningHardPoint(HardpointSize),
+    MiningHardPoint(HardpointClass),
 
     /// Any non-restricted optional internal slot with the size of the slot.
     OptionalInternal(u8),
@@ -344,9 +344,9 @@ impl Display for ShipSlot {
             ShipSlotKind::ShipCockpit => write!(f, "Ship Cockpit"),
             ShipSlotKind::CargoHatch => write!(f, "Cargo Hatch"),
             ShipSlotKind::UtilityMount => write!(f, "Utility Mount"),
-            ShipSlotKind::Hardpoint(size) => write!(f, "{} Hardpoint", size.size_str()),
+            ShipSlotKind::Hardpoint(size) => write!(f, "{} Hardpoint", size),
             ShipSlotKind::MiningHardPoint(size) => {
-                write!(f, "{} Mining Hardpoint", size.size_str())
+                write!(f, "{} Mining Hardpoint", size)
             }
             ShipSlotKind::OptionalInternal(size) => write!(f, "Size {size} Optional Internal"),
             ShipSlotKind::Cargo => write!(f, "Cargo Slot"),

@@ -9,8 +9,8 @@ use thiserror::Error;
 
 use crate::from_str_deserialize_impl;
 use crate::modules::ship::{
-    HardpointModule, HardpointMounting, HardpointSize, HardpointSizeError, HardpointType,
-    ModuleClass, ModuleClassError,
+    HardpointModule, HardpointMounting, HardpointClass, HardpointSizeError, HardpointType,
+    ModuleRating, ModuleRatingError,
 };
 
 pub mod hardpoint_module;
@@ -19,7 +19,7 @@ pub mod hardpoint_size;
 pub mod hardpoint_type;
 
 /// Contains all the data related to hardpoints. This model is used for both full-sized hardpoint
-/// modules and utility modules. Utility modules use [HardpointSize::Tiny] and full-sized modules
+/// modules and utility modules. Utility modules use [HardpointClass::Tiny] and full-sized modules
 /// use the other sizes.
 #[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ShipHardpointModule {
@@ -30,11 +30,11 @@ pub struct ShipHardpointModule {
     /// use [HardpointMounting::Turreted].
     pub mounting: HardpointMounting,
 
-    /// The size of the module.
-    pub size: HardpointSize,
+    /// The class (size) of the module.
+    pub class: HardpointClass,
 
-    /// The class of the module.
-    pub class: ModuleClass,
+    /// The rating of the module.
+    pub rating: ModuleRating,
 }
 
 #[derive(Debug, Error)]
@@ -55,7 +55,7 @@ pub enum ShipHardpointModuleError {
     MissingMounting,
 
     #[error(transparent)]
-    ModuleClassError(#[from] ModuleClassError),
+    ModuleClassError(#[from] ModuleRatingError),
 
     #[error("Failed to parse ship hardpoint module: '{0}'")]
     FailedToParse(String),
@@ -130,8 +130,8 @@ impl ShipHardpointModule {
         Ok(ShipHardpointModule {
             module,
             mounting: HardpointMounting::Turreted,
-            size: HardpointSize::Tiny,
-            class,
+            class: HardpointClass::Tiny,
+            rating: class,
         })
     }
 
@@ -165,7 +165,7 @@ impl ShipHardpointModule {
                 .parse()
                 .map_err(ShipHardpointModuleError::FailedToParseHardpointMounting),
             None => {
-                if matches!(size, HardpointSize::Tiny) {
+                if matches!(size, HardpointClass::Tiny) {
                     Ok(HardpointMounting::Turreted)
                 } else {
                     Err(ShipHardpointModuleError::MissingMounting)
@@ -183,8 +183,8 @@ impl ShipHardpointModule {
         Ok(ShipHardpointModule {
             module,
             mounting,
-            class,
-            size,
+            rating: class,
+            class: size,
         })
     }
 
@@ -192,217 +192,217 @@ impl ShipHardpointModule {
     fn get_module_class(
         module: &HardpointModule,
         mounting: &HardpointMounting,
-        size: &HardpointSize,
-    ) -> ModuleClass {
+        size: &HardpointClass,
+    ) -> ModuleRating {
         match (&module, &mounting, &size) {
             // Pulse lasers
-            (HardpointModule::PulseLaser, HardpointMounting::Fixed, HardpointSize::Small) => ModuleClass::F,
-            (HardpointModule::PulseLaser, HardpointMounting::Gimballed, HardpointSize::Small) => ModuleClass::G,
-            (HardpointModule::PulseLaser, HardpointMounting::Turreted, HardpointSize::Small) => ModuleClass::G,
-            (HardpointModule::PulseLaser, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::E,
-            (HardpointModule::PulseLaser, HardpointMounting::Gimballed, HardpointSize::Medium) => ModuleClass::F,
-            (HardpointModule::PulseLaser, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::F,
-            (HardpointModule::PulseDisruptorLaser, _, _) => ModuleClass::E,
-            (HardpointModule::PulseLaser, HardpointMounting::Fixed, HardpointSize::Large) => ModuleClass::D,
-            (HardpointModule::PulseLaser, HardpointMounting::Gimballed, HardpointSize::Large) => ModuleClass::E,
-            (HardpointModule::PulseLaser, HardpointMounting::Turreted, HardpointSize::Large) => ModuleClass::F,
-            (HardpointModule::PulseLaser, _, HardpointSize::Huge) => ModuleClass::A,
+            (HardpointModule::PulseLaser, HardpointMounting::Fixed, HardpointClass::Small) => ModuleRating::F,
+            (HardpointModule::PulseLaser, HardpointMounting::Gimballed, HardpointClass::Small) => ModuleRating::G,
+            (HardpointModule::PulseLaser, HardpointMounting::Turreted, HardpointClass::Small) => ModuleRating::G,
+            (HardpointModule::PulseLaser, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::E,
+            (HardpointModule::PulseLaser, HardpointMounting::Gimballed, HardpointClass::Medium) => ModuleRating::F,
+            (HardpointModule::PulseLaser, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::F,
+            (HardpointModule::PulseDisruptorLaser, _, _) => ModuleRating::E,
+            (HardpointModule::PulseLaser, HardpointMounting::Fixed, HardpointClass::Large) => ModuleRating::D,
+            (HardpointModule::PulseLaser, HardpointMounting::Gimballed, HardpointClass::Large) => ModuleRating::E,
+            (HardpointModule::PulseLaser, HardpointMounting::Turreted, HardpointClass::Large) => ModuleRating::F,
+            (HardpointModule::PulseLaser, _, HardpointClass::Huge) => ModuleRating::A,
 
             // Burst lasers
-            (HardpointModule::BurstLaser, HardpointMounting::Fixed, HardpointSize::Small) => ModuleClass::F,
-            (HardpointModule::BurstLaser, HardpointMounting::Gimballed, HardpointSize::Small) => ModuleClass::G,
-            (HardpointModule::BurstLaser, HardpointMounting::Turreted, HardpointSize::Small) => ModuleClass::G,
-            (HardpointModule::CytoscramblerBurstLaser, _, _) => ModuleClass::F,
-            (HardpointModule::BurstLaser, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::E,
-            (HardpointModule::BurstLaser, HardpointMounting::Gimballed, HardpointSize::Medium) => ModuleClass::F,
-            (HardpointModule::BurstLaser, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::F,
-            (HardpointModule::BurstLaser, HardpointMounting::Fixed, HardpointSize::Large) => ModuleClass::D,
-            (HardpointModule::BurstLaser, HardpointMounting::Gimballed, HardpointSize::Large) => ModuleClass::E,
-            (HardpointModule::BurstLaser, HardpointMounting::Turreted, HardpointSize::Large) => ModuleClass::E,
-            (HardpointModule::BurstLaser, _, HardpointSize::Huge) => ModuleClass::E,
+            (HardpointModule::BurstLaser, HardpointMounting::Fixed, HardpointClass::Small) => ModuleRating::F,
+            (HardpointModule::BurstLaser, HardpointMounting::Gimballed, HardpointClass::Small) => ModuleRating::G,
+            (HardpointModule::BurstLaser, HardpointMounting::Turreted, HardpointClass::Small) => ModuleRating::G,
+            (HardpointModule::CytoscramblerBurstLaser, _, _) => ModuleRating::F,
+            (HardpointModule::BurstLaser, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::E,
+            (HardpointModule::BurstLaser, HardpointMounting::Gimballed, HardpointClass::Medium) => ModuleRating::F,
+            (HardpointModule::BurstLaser, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::F,
+            (HardpointModule::BurstLaser, HardpointMounting::Fixed, HardpointClass::Large) => ModuleRating::D,
+            (HardpointModule::BurstLaser, HardpointMounting::Gimballed, HardpointClass::Large) => ModuleRating::E,
+            (HardpointModule::BurstLaser, HardpointMounting::Turreted, HardpointClass::Large) => ModuleRating::E,
+            (HardpointModule::BurstLaser, _, HardpointClass::Huge) => ModuleRating::E,
 
             // Cannons
-            (HardpointModule::Cannon, HardpointMounting::Fixed, HardpointSize::Small) => ModuleClass::D,
-            (HardpointModule::Cannon, HardpointMounting::Gimballed, HardpointSize::Small) => ModuleClass::E,
-            (HardpointModule::Cannon, HardpointMounting::Turreted, HardpointSize::Small) => ModuleClass::F,
-            (HardpointModule::Cannon, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::D,
-            (HardpointModule::Cannon, HardpointMounting::Gimballed, HardpointSize::Medium) => ModuleClass::D,
-            (HardpointModule::Cannon, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::E,
-            (HardpointModule::Cannon, HardpointMounting::Fixed, HardpointSize::Large) => ModuleClass::C,
-            (HardpointModule::Cannon, HardpointMounting::Gimballed, HardpointSize::Large) => ModuleClass::C,
-            (HardpointModule::Cannon, HardpointMounting::Turreted, HardpointSize::Large) => ModuleClass::D,
-            (HardpointModule::Cannon, _, HardpointSize::Huge) => ModuleClass::B,
+            (HardpointModule::Cannon, HardpointMounting::Fixed, HardpointClass::Small) => ModuleRating::D,
+            (HardpointModule::Cannon, HardpointMounting::Gimballed, HardpointClass::Small) => ModuleRating::E,
+            (HardpointModule::Cannon, HardpointMounting::Turreted, HardpointClass::Small) => ModuleRating::F,
+            (HardpointModule::Cannon, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::D,
+            (HardpointModule::Cannon, HardpointMounting::Gimballed, HardpointClass::Medium) => ModuleRating::D,
+            (HardpointModule::Cannon, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::E,
+            (HardpointModule::Cannon, HardpointMounting::Fixed, HardpointClass::Large) => ModuleRating::C,
+            (HardpointModule::Cannon, HardpointMounting::Gimballed, HardpointClass::Large) => ModuleRating::C,
+            (HardpointModule::Cannon, HardpointMounting::Turreted, HardpointClass::Large) => ModuleRating::D,
+            (HardpointModule::Cannon, _, HardpointClass::Huge) => ModuleRating::B,
 
             // Experimental
-            (HardpointModule::RemoteReleaseFlakLauncher, _, HardpointSize::Medium) => ModuleClass::B,
-            (HardpointModule::RemoteReleaseFlechetteLauncher, _, HardpointSize::Medium) => ModuleClass::B,
-            (HardpointModule::EnzymeMissileRack, _, HardpointSize::Medium) => ModuleClass::B,
+            (HardpointModule::RemoteReleaseFlakLauncher, _, HardpointClass::Medium) => ModuleRating::B,
+            (HardpointModule::RemoteReleaseFlechetteLauncher, _, HardpointClass::Medium) => ModuleRating::B,
+            (HardpointModule::EnzymeMissileRack, _, HardpointClass::Medium) => ModuleRating::B,
 
             // AX missile racks
-            (HardpointModule::AXMissileRack, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::E,
-            (HardpointModule::AXMissileRack, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::F,
-            (HardpointModule::EnhancedAXMissileRack, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::D,
-            (HardpointModule::EnhancedAXMissileRack, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::E,
-            (HardpointModule::AXMissileRack, HardpointMounting::Fixed, HardpointSize::Large) => ModuleClass::C,
-            (HardpointModule::AXMissileRack, HardpointMounting::Turreted, HardpointSize::Large) => ModuleClass::E,
-            (HardpointModule::EnhancedAXMissileRack, HardpointMounting::Fixed, HardpointSize::Large) => ModuleClass::B,
-            (HardpointModule::EnhancedAXMissileRack, HardpointMounting::Turreted, HardpointSize::Large) => ModuleClass::D,
+            (HardpointModule::AXMissileRack, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::E,
+            (HardpointModule::AXMissileRack, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::F,
+            (HardpointModule::EnhancedAXMissileRack, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::D,
+            (HardpointModule::EnhancedAXMissileRack, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::E,
+            (HardpointModule::AXMissileRack, HardpointMounting::Fixed, HardpointClass::Large) => ModuleRating::C,
+            (HardpointModule::AXMissileRack, HardpointMounting::Turreted, HardpointClass::Large) => ModuleRating::E,
+            (HardpointModule::EnhancedAXMissileRack, HardpointMounting::Fixed, HardpointClass::Large) => ModuleRating::B,
+            (HardpointModule::EnhancedAXMissileRack, HardpointMounting::Turreted, HardpointClass::Large) => ModuleRating::D,
 
             // AX multi-cannons
-            (HardpointModule::AXMultiCannon, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::E,
-            (HardpointModule::AXMultiCannon, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::F,
-            (HardpointModule::EnhancedAXMultiCannon, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::D,
-            (HardpointModule::EnhancedAXMultiCannon, HardpointMounting::Gimballed, HardpointSize::Medium) => ModuleClass::E,
-            (HardpointModule::EnhancedAXMultiCannon, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::E,
-            (HardpointModule::AXMultiCannon, HardpointMounting::Fixed, HardpointSize::Large) => ModuleClass::C,
-            (HardpointModule::AXMultiCannon, HardpointMounting::Turreted, HardpointSize::Large) => ModuleClass::E,
-            (HardpointModule::EnhancedAXMultiCannon, HardpointMounting::Fixed, HardpointSize::Large) => ModuleClass::B,
-            (HardpointModule::EnhancedAXMultiCannon, HardpointMounting::Gimballed, HardpointSize::Large) => ModuleClass::C,
-            (HardpointModule::EnhancedAXMultiCannon, HardpointMounting::Turreted, HardpointSize::Large) => ModuleClass::D,
+            (HardpointModule::AXMultiCannon, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::E,
+            (HardpointModule::AXMultiCannon, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::F,
+            (HardpointModule::EnhancedAXMultiCannon, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::D,
+            (HardpointModule::EnhancedAXMultiCannon, HardpointMounting::Gimballed, HardpointClass::Medium) => ModuleRating::E,
+            (HardpointModule::EnhancedAXMultiCannon, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::E,
+            (HardpointModule::AXMultiCannon, HardpointMounting::Fixed, HardpointClass::Large) => ModuleRating::C,
+            (HardpointModule::AXMultiCannon, HardpointMounting::Turreted, HardpointClass::Large) => ModuleRating::E,
+            (HardpointModule::EnhancedAXMultiCannon, HardpointMounting::Fixed, HardpointClass::Large) => ModuleRating::B,
+            (HardpointModule::EnhancedAXMultiCannon, HardpointMounting::Gimballed, HardpointClass::Large) => ModuleRating::C,
+            (HardpointModule::EnhancedAXMultiCannon, HardpointMounting::Turreted, HardpointClass::Large) => ModuleRating::D,
 
             // Guardian gauss cannons
-            (HardpointModule::GuardianGaussCannon, _, HardpointSize::Small) => ModuleClass::D,
-            (HardpointModule::GuardianGaussCannon, _, HardpointSize::Medium) => ModuleClass::B,
+            (HardpointModule::GuardianGaussCannon, _, HardpointClass::Small) => ModuleRating::D,
+            (HardpointModule::GuardianGaussCannon, _, HardpointClass::Medium) => ModuleRating::B,
 
             // Guardian plasma chargers
-            (HardpointModule::GuardianPlasmaCharger, HardpointMounting::Fixed, HardpointSize::Small) => ModuleClass::D,
-            (HardpointModule::GuardianPlasmaCharger, HardpointMounting::Turreted, HardpointSize::Small) => ModuleClass::F,
-            (HardpointModule::GuardianPlasmaCharger, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::B,
-            (HardpointModule::GuardianPlasmaCharger, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::E,
-            (HardpointModule::GuardianPlasmaCharger, HardpointMounting::Fixed, HardpointSize::Large) => ModuleClass::C,
-            (HardpointModule::GuardianPlasmaCharger, HardpointMounting::Turreted, HardpointSize::Large) => ModuleClass::D,
+            (HardpointModule::GuardianPlasmaCharger, HardpointMounting::Fixed, HardpointClass::Small) => ModuleRating::D,
+            (HardpointModule::GuardianPlasmaCharger, HardpointMounting::Turreted, HardpointClass::Small) => ModuleRating::F,
+            (HardpointModule::GuardianPlasmaCharger, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::B,
+            (HardpointModule::GuardianPlasmaCharger, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::E,
+            (HardpointModule::GuardianPlasmaCharger, HardpointMounting::Fixed, HardpointClass::Large) => ModuleRating::C,
+            (HardpointModule::GuardianPlasmaCharger, HardpointMounting::Turreted, HardpointClass::Large) => ModuleRating::D,
 
             // Guardian shard cannons
-            (HardpointModule::GuardianShardCannon, HardpointMounting::Fixed, HardpointSize::Small) => ModuleClass::D,
-            (HardpointModule::GuardianShardCannon, HardpointMounting::Turreted, HardpointSize::Small) => ModuleClass::F,
-            (HardpointModule::GuardianShardCannon, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::A,
-            (HardpointModule::GuardianShardCannon, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::A,
-            (HardpointModule::GuardianShardCannon, HardpointMounting::Fixed, HardpointSize::Large) => ModuleClass::C,
-            (HardpointModule::GuardianShardCannon, HardpointMounting::Turreted, HardpointSize::Large) => ModuleClass::D,
+            (HardpointModule::GuardianShardCannon, HardpointMounting::Fixed, HardpointClass::Small) => ModuleRating::D,
+            (HardpointModule::GuardianShardCannon, HardpointMounting::Turreted, HardpointClass::Small) => ModuleRating::F,
+            (HardpointModule::GuardianShardCannon, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::A,
+            (HardpointModule::GuardianShardCannon, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::A,
+            (HardpointModule::GuardianShardCannon, HardpointMounting::Fixed, HardpointClass::Large) => ModuleRating::C,
+            (HardpointModule::GuardianShardCannon, HardpointMounting::Turreted, HardpointClass::Large) => ModuleRating::D,
 
             // Nanite torpedoes
-            (HardpointModule::NaniteTorpedoPylon, _, HardpointSize::Medium) => ModuleClass::I,
-            (HardpointModule::NaniteTorpedoPylon, _, HardpointSize::Large) => ModuleClass::I,
+            (HardpointModule::NaniteTorpedoPylon, _, HardpointClass::Medium) => ModuleRating::I,
+            (HardpointModule::NaniteTorpedoPylon, _, HardpointClass::Large) => ModuleRating::I,
 
             // Shock cannons
-            (HardpointModule::ShockCannon, HardpointMounting::Fixed, HardpointSize::Small) => ModuleClass::D,
-            (HardpointModule::ShockCannon, HardpointMounting::Gimballed, HardpointSize::Small) => ModuleClass::E,
-            (HardpointModule::ShockCannon, HardpointMounting::Turreted, HardpointSize::Small) => ModuleClass::F,
-            (HardpointModule::ShockCannon, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::D,
-            (HardpointModule::ShockCannon, HardpointMounting::Gimballed, HardpointSize::Medium) => ModuleClass::D,
-            (HardpointModule::ShockCannon, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::E,
-            (HardpointModule::ShockCannon, HardpointMounting::Fixed, HardpointSize::Large) => ModuleClass::C,
-            (HardpointModule::ShockCannon, HardpointMounting::Gimballed, HardpointSize::Large) => ModuleClass::C,
-            (HardpointModule::ShockCannon, HardpointMounting::Turreted, HardpointSize::Large) => ModuleClass::D,
+            (HardpointModule::ShockCannon, HardpointMounting::Fixed, HardpointClass::Small) => ModuleRating::D,
+            (HardpointModule::ShockCannon, HardpointMounting::Gimballed, HardpointClass::Small) => ModuleRating::E,
+            (HardpointModule::ShockCannon, HardpointMounting::Turreted, HardpointClass::Small) => ModuleRating::F,
+            (HardpointModule::ShockCannon, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::D,
+            (HardpointModule::ShockCannon, HardpointMounting::Gimballed, HardpointClass::Medium) => ModuleRating::D,
+            (HardpointModule::ShockCannon, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::E,
+            (HardpointModule::ShockCannon, HardpointMounting::Fixed, HardpointClass::Large) => ModuleRating::C,
+            (HardpointModule::ShockCannon, HardpointMounting::Gimballed, HardpointClass::Large) => ModuleRating::C,
+            (HardpointModule::ShockCannon, HardpointMounting::Turreted, HardpointClass::Large) => ModuleRating::D,
 
             //  Fragment cannons
-            (HardpointModule::FragmentCannon, _, HardpointSize::Small) => ModuleClass::E,
-            (HardpointModule::FragmentCannon, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::A,
-            (HardpointModule::FragmentCannon, HardpointMounting::Gimballed, HardpointSize::Medium) => ModuleClass::D,
-            (HardpointModule::FragmentCannon, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::D,
-            (HardpointModule::FragmentCannon, _, HardpointSize::Large) => ModuleClass::C,
-            (HardpointModule::PacifierFragCannon, _, _) => ModuleClass::C,
+            (HardpointModule::FragmentCannon, _, HardpointClass::Small) => ModuleRating::E,
+            (HardpointModule::FragmentCannon, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::A,
+            (HardpointModule::FragmentCannon, HardpointMounting::Gimballed, HardpointClass::Medium) => ModuleRating::D,
+            (HardpointModule::FragmentCannon, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::D,
+            (HardpointModule::FragmentCannon, _, HardpointClass::Large) => ModuleRating::C,
+            (HardpointModule::PacifierFragCannon, _, _) => ModuleRating::C,
 
             // Mines
-            (HardpointModule::MineLauncher, _, HardpointSize::Small) => ModuleClass::I,
-            (HardpointModule::ShockMineLauncher, _, HardpointSize::Small) => ModuleClass::I,
-            (HardpointModule::MineLauncher, _, HardpointSize::Medium) => ModuleClass::I,
+            (HardpointModule::MineLauncher, _, HardpointClass::Small) => ModuleRating::I,
+            (HardpointModule::ShockMineLauncher, _, HardpointClass::Small) => ModuleRating::I,
+            (HardpointModule::MineLauncher, _, HardpointClass::Medium) => ModuleRating::I,
 
             // Mining lasers
-            (HardpointModule::MiningLaser, HardpointMounting::Fixed, HardpointSize::Small) => ModuleClass::D,
-            (HardpointModule::MiningLaser, HardpointMounting::Turreted, HardpointSize::Small) => ModuleClass::D,
-            (HardpointModule::AbrasionBlaster, HardpointMounting::Fixed, HardpointSize::Small) => ModuleClass::D,
-            (HardpointModule::AbrasionBlaster, HardpointMounting::Turreted, HardpointSize::Small) => ModuleClass::D,
-            (HardpointModule::MiningLanceBeamLaser, _, _) => ModuleClass::D,
-            (HardpointModule::MiningLaser, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::D,
-            (HardpointModule::MiningLaser, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::D,
+            (HardpointModule::MiningLaser, HardpointMounting::Fixed, HardpointClass::Small) => ModuleRating::D,
+            (HardpointModule::MiningLaser, HardpointMounting::Turreted, HardpointClass::Small) => ModuleRating::D,
+            (HardpointModule::AbrasionBlaster, HardpointMounting::Fixed, HardpointClass::Small) => ModuleRating::D,
+            (HardpointModule::AbrasionBlaster, HardpointMounting::Turreted, HardpointClass::Small) => ModuleRating::D,
+            (HardpointModule::MiningLanceBeamLaser, _, _) => ModuleRating::D,
+            (HardpointModule::MiningLaser, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::D,
+            (HardpointModule::MiningLaser, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::D,
 
             // Mining launchers
-            (HardpointModule::DisplacementMissile, HardpointMounting::Fixed, HardpointSize::Small) => ModuleClass::B,
-            (HardpointModule::DisplacementMissile, HardpointMounting::Turreted, HardpointSize::Small) => ModuleClass::B,
-            (HardpointModule::DisplacementMissile, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::B,
-            (HardpointModule::DisplacementMissile, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::B,
-            (HardpointModule::SeismicCharge, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::B,
-            (HardpointModule::SeismicCharge, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::B,
-            (HardpointModule::SubSurfaceExtractionMissile, _, _) => ModuleClass::B,
+            (HardpointModule::DisplacementMissile, HardpointMounting::Fixed, HardpointClass::Small) => ModuleRating::B,
+            (HardpointModule::DisplacementMissile, HardpointMounting::Turreted, HardpointClass::Small) => ModuleRating::B,
+            (HardpointModule::DisplacementMissile, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::B,
+            (HardpointModule::DisplacementMissile, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::B,
+            (HardpointModule::SeismicCharge, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::B,
+            (HardpointModule::SeismicCharge, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::B,
+            (HardpointModule::SubSurfaceExtractionMissile, _, _) => ModuleRating::B,
 
             // Missiles
-            (HardpointModule::MissileRack, _, HardpointSize::Small) => ModuleClass::B,
-            (HardpointModule::SeekerMissileRack, _, HardpointSize::Small) => ModuleClass::B,
-            (HardpointModule::AdvancedMissileRack, _, HardpointSize::Small) => ModuleClass::B,
-            (HardpointModule::MissileRack, _, HardpointSize::Medium) => ModuleClass::B,
-            (HardpointModule::SeekerMissileRack, _, HardpointSize::Medium) => ModuleClass::B,
-            (HardpointModule::AdvancedMissileRack, _, HardpointSize::Medium) => ModuleClass::B,
-            (HardpointModule::PackHoundMissileRack, _, _) => ModuleClass::B,
-            (HardpointModule::RocketPropelledFSDDisruptor, _, _) => ModuleClass::B,
-            (HardpointModule::MissileRack, _, HardpointSize::Large) => ModuleClass::A,
-            (HardpointModule::SeekerMissileRack, _, HardpointSize::Large) => ModuleClass::A,
+            (HardpointModule::MissileRack, _, HardpointClass::Small) => ModuleRating::B,
+            (HardpointModule::SeekerMissileRack, _, HardpointClass::Small) => ModuleRating::B,
+            (HardpointModule::AdvancedMissileRack, _, HardpointClass::Small) => ModuleRating::B,
+            (HardpointModule::MissileRack, _, HardpointClass::Medium) => ModuleRating::B,
+            (HardpointModule::SeekerMissileRack, _, HardpointClass::Medium) => ModuleRating::B,
+            (HardpointModule::AdvancedMissileRack, _, HardpointClass::Medium) => ModuleRating::B,
+            (HardpointModule::PackHoundMissileRack, _, _) => ModuleRating::B,
+            (HardpointModule::RocketPropelledFSDDisruptor, _, _) => ModuleRating::B,
+            (HardpointModule::MissileRack, _, HardpointClass::Large) => ModuleRating::A,
+            (HardpointModule::SeekerMissileRack, _, HardpointClass::Large) => ModuleRating::A,
 
             // Multi-cannons
-            (HardpointModule::MultiCannon, HardpointMounting::Fixed, HardpointSize::Small) => ModuleClass::F,
-            (HardpointModule::MultiCannon, HardpointMounting::Gimballed, HardpointSize::Small) => ModuleClass::G,
-            (HardpointModule::MultiCannon, HardpointMounting::Turreted, HardpointSize::Small) => ModuleClass::G,
-            (HardpointModule::AdvancedMultiCannon, _, HardpointSize::Small) => ModuleClass::F,
-            (HardpointModule::EnforcerCannon, _, _) => ModuleClass::F,
-            (HardpointModule::MultiCannon, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::E,
-            (HardpointModule::MultiCannon, HardpointMounting::Gimballed, HardpointSize::Medium) => ModuleClass::F,
-            (HardpointModule::MultiCannon, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::F,
-            (HardpointModule::AdvancedMultiCannon, _, HardpointSize::Medium) => ModuleClass::E,
-            (HardpointModule::MultiCannon, HardpointMounting::Fixed, HardpointSize::Large) => ModuleClass::C,
-            (HardpointModule::MultiCannon, HardpointMounting::Gimballed, HardpointSize::Large) => ModuleClass::C,
-            (HardpointModule::MultiCannon, HardpointMounting::Turreted, HardpointSize::Large) => ModuleClass::E,
-            (HardpointModule::MultiCannon, _, _) => ModuleClass::A,
+            (HardpointModule::MultiCannon, HardpointMounting::Fixed, HardpointClass::Small) => ModuleRating::F,
+            (HardpointModule::MultiCannon, HardpointMounting::Gimballed, HardpointClass::Small) => ModuleRating::G,
+            (HardpointModule::MultiCannon, HardpointMounting::Turreted, HardpointClass::Small) => ModuleRating::G,
+            (HardpointModule::AdvancedMultiCannon, _, HardpointClass::Small) => ModuleRating::F,
+            (HardpointModule::EnforcerCannon, _, _) => ModuleRating::F,
+            (HardpointModule::MultiCannon, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::E,
+            (HardpointModule::MultiCannon, HardpointMounting::Gimballed, HardpointClass::Medium) => ModuleRating::F,
+            (HardpointModule::MultiCannon, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::F,
+            (HardpointModule::AdvancedMultiCannon, _, HardpointClass::Medium) => ModuleRating::E,
+            (HardpointModule::MultiCannon, HardpointMounting::Fixed, HardpointClass::Large) => ModuleRating::C,
+            (HardpointModule::MultiCannon, HardpointMounting::Gimballed, HardpointClass::Large) => ModuleRating::C,
+            (HardpointModule::MultiCannon, HardpointMounting::Turreted, HardpointClass::Large) => ModuleRating::E,
+            (HardpointModule::MultiCannon, _, _) => ModuleRating::A,
 
             // Plasma accelerators
-            (HardpointModule::PlasmaAccelerator, _, HardpointSize::Medium) => ModuleClass::C,
-            (HardpointModule::PlasmaAccelerator, _, HardpointSize::Large) => ModuleClass::B,
-            (HardpointModule::AdvancedPlasmaAccelerator, _, _) => ModuleClass::B,
-            (HardpointModule::PlasmaAccelerator, _, HardpointSize::Huge) => ModuleClass::A,
-            (HardpointModule::MkIIPlasmaShockAccelerator, _, HardpointSize::Large) => ModuleClass::B,
+            (HardpointModule::PlasmaAccelerator, _, HardpointClass::Medium) => ModuleRating::C,
+            (HardpointModule::PlasmaAccelerator, _, HardpointClass::Large) => ModuleRating::B,
+            (HardpointModule::AdvancedPlasmaAccelerator, _, _) => ModuleRating::B,
+            (HardpointModule::PlasmaAccelerator, _, HardpointClass::Huge) => ModuleRating::A,
+            (HardpointModule::MkIIPlasmaShockAccelerator, _, HardpointClass::Large) => ModuleRating::B,
 
             // Beam lasers
-            (HardpointModule::BeamLaser, HardpointMounting::Fixed | HardpointMounting::Gimballed, HardpointSize::Small) => ModuleClass::E,
-            (HardpointModule::BeamLaser, HardpointMounting::Turreted, HardpointSize::Small) => ModuleClass::F,
-            (HardpointModule::RetributorBeamLaser, _, _) => ModuleClass::E,
-            (HardpointModule::BeamLaser, HardpointMounting::Fixed, HardpointSize::Medium) => ModuleClass::D,
-            (HardpointModule::BeamLaser, HardpointMounting::Gimballed, HardpointSize::Medium) => ModuleClass::D,
-            (HardpointModule::BeamLaser, HardpointMounting::Turreted, HardpointSize::Medium) => ModuleClass::E,
-            (HardpointModule::BeamLaser, HardpointMounting::Fixed, HardpointSize::Large) => ModuleClass::C,
-            (HardpointModule::BeamLaser, HardpointMounting::Gimballed, HardpointSize::Large) => ModuleClass::C,
-            (HardpointModule::BeamLaser, HardpointMounting::Turreted, HardpointSize::Large) => ModuleClass::D,
-            (HardpointModule::BeamLaser, _, HardpointSize::Huge) => ModuleClass::A,
+            (HardpointModule::BeamLaser, HardpointMounting::Fixed | HardpointMounting::Gimballed, HardpointClass::Small) => ModuleRating::E,
+            (HardpointModule::BeamLaser, HardpointMounting::Turreted, HardpointClass::Small) => ModuleRating::F,
+            (HardpointModule::RetributorBeamLaser, _, _) => ModuleRating::E,
+            (HardpointModule::BeamLaser, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::D,
+            (HardpointModule::BeamLaser, HardpointMounting::Gimballed, HardpointClass::Medium) => ModuleRating::D,
+            (HardpointModule::BeamLaser, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::E,
+            (HardpointModule::BeamLaser, HardpointMounting::Fixed, HardpointClass::Large) => ModuleRating::C,
+            (HardpointModule::BeamLaser, HardpointMounting::Gimballed, HardpointClass::Large) => ModuleRating::C,
+            (HardpointModule::BeamLaser, HardpointMounting::Turreted, HardpointClass::Large) => ModuleRating::D,
+            (HardpointModule::BeamLaser, _, HardpointClass::Huge) => ModuleRating::A,
 
             // Rail guns
-            (HardpointModule::RailGun, _, HardpointSize::Small) => ModuleClass::D,
-            (HardpointModule::RailGun, _, HardpointSize::Medium) => ModuleClass::B,
-            (HardpointModule::ImperialHammerRailGun, _, _) => ModuleClass::B,
+            (HardpointModule::RailGun, _, HardpointClass::Small) => ModuleRating::D,
+            (HardpointModule::RailGun, _, HardpointClass::Medium) => ModuleRating::B,
+            (HardpointModule::ImperialHammerRailGun, _, _) => ModuleRating::B,
 
             // Torpedoes
-            (HardpointModule::TorpedoPylon, _, HardpointSize::Small) => ModuleClass::I,
-            (HardpointModule::TorpedoPylon, _, HardpointSize::Medium) => ModuleClass::I,
-            (HardpointModule::TorpedoPylon, _, HardpointSize::Large) => ModuleClass::I,
+            (HardpointModule::TorpedoPylon, _, HardpointClass::Small) => ModuleRating::I,
+            (HardpointModule::TorpedoPylon, _, HardpointClass::Medium) => ModuleRating::I,
+            (HardpointModule::TorpedoPylon, _, HardpointClass::Large) => ModuleRating::I,
 
             // Chaff launchers
-            (HardpointModule::ChaffLauncher, _, _) => ModuleClass::I,
+            (HardpointModule::ChaffLauncher, _, _) => ModuleRating::I,
 
             // ECMS
-            (HardpointModule::ElectronicCountermeasures, _, _) => ModuleClass::F,
+            (HardpointModule::ElectronicCountermeasures, _, _) => ModuleRating::F,
 
             // Experimental utilities
-            (HardpointModule::EnhancedXenoScanner, _, _) => ModuleClass::C,
-            (HardpointModule::PulseWaveXenoScanner, _, _) => ModuleClass::C,
-            (HardpointModule::ShutdownFieldNeutralizer, _, _) => ModuleClass::F,
-            (HardpointModule::ThargoidPulseNeutralizer, _, _) => ModuleClass::E,
-            (HardpointModule::XenoScanner, _, _) => ModuleClass::E,
+            (HardpointModule::EnhancedXenoScanner, _, _) => ModuleRating::C,
+            (HardpointModule::PulseWaveXenoScanner, _, _) => ModuleRating::C,
+            (HardpointModule::ShutdownFieldNeutralizer, _, _) => ModuleRating::F,
+            (HardpointModule::ThargoidPulseNeutralizer, _, _) => ModuleRating::E,
+            (HardpointModule::XenoScanner, _, _) => ModuleRating::E,
 
             // Heat sink launchers
-            (HardpointModule::CausticSinkLauncher, _, _) => ModuleClass::I,
-            (HardpointModule::HeatsinkLauncher, _, _) => ModuleClass::I,
+            (HardpointModule::CausticSinkLauncher, _, _) => ModuleRating::I,
+            (HardpointModule::HeatsinkLauncher, _, _) => ModuleRating::I,
 
             // Point defence
-            (HardpointModule::PointDefenceTurret, _, _) => ModuleClass::I,
+            (HardpointModule::PointDefenceTurret, _, _) => ModuleRating::I,
 
-            _ => ModuleClass::E,
+            _ => ModuleRating::E,
         }
     }
 }
@@ -411,15 +411,15 @@ from_str_deserialize_impl!(ShipHardpointModule);
 
 impl Display for ShipHardpointModule {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        if let HardpointSize::Tiny = self.size {
-            return write!(f, "{}{} {}", self.size.size_nr(), self.class, self.module);
+        if let HardpointClass::Tiny = self.class {
+            return write!(f, "{}{} {}", self.class.size_nr(), self.rating, self.module);
         }
 
         write!(
             f,
             "{}{}/{} {}",
-            self.size.size_nr(),
-            self.class,
+            self.class.size_nr(),
+            self.rating,
             self.mounting,
             self.module
         )
@@ -431,7 +431,7 @@ mod tests {
     use std::str::FromStr;
 
     use crate::modules::ship::{
-        HardpointModule, HardpointMounting, HardpointSize, ModuleClass, ShipHardpointModule,
+        HardpointModule, HardpointMounting, HardpointClass, ModuleRating, ShipHardpointModule,
     };
 
     #[test]
@@ -442,8 +442,8 @@ mod tests {
                 ShipHardpointModule {
                     module: HardpointModule::BeamLaser,
                     mounting: HardpointMounting::Gimballed,
-                    size: HardpointSize::Medium,
-                    class: ModuleClass::D,
+                    class: HardpointClass::Medium,
+                    rating: ModuleRating::D,
                 },
             ),
             (
@@ -451,8 +451,8 @@ mod tests {
                 ShipHardpointModule {
                     module: HardpointModule::HeatsinkLauncher,
                     mounting: HardpointMounting::Turreted,
-                    size: HardpointSize::Tiny,
-                    class: ModuleClass::I,
+                    class: HardpointClass::Tiny,
+                    rating: ModuleRating::I,
                 },
             ),
             (
@@ -460,8 +460,8 @@ mod tests {
                 ShipHardpointModule {
                     module: HardpointModule::CausticSinkLauncher,
                     mounting: HardpointMounting::Turreted,
-                    size: HardpointSize::Tiny,
-                    class: ModuleClass::I,
+                    class: HardpointClass::Tiny,
+                    rating: ModuleRating::I,
                 },
             ),
             (
@@ -469,8 +469,8 @@ mod tests {
                 ShipHardpointModule {
                     module: HardpointModule::ChaffLauncher,
                     mounting: HardpointMounting::Turreted,
-                    size: HardpointSize::Tiny,
-                    class: ModuleClass::I,
+                    class: HardpointClass::Tiny,
+                    rating: ModuleRating::I,
                 },
             ),
             (
@@ -478,8 +478,8 @@ mod tests {
                 ShipHardpointModule {
                     module: HardpointModule::ShieldBooster,
                     mounting: HardpointMounting::Turreted,
-                    size: HardpointSize::Tiny,
-                    class: ModuleClass::A,
+                    class: HardpointClass::Tiny,
+                    rating: ModuleRating::A,
                 },
             ),
             (
@@ -487,8 +487,8 @@ mod tests {
                 ShipHardpointModule {
                     module: HardpointModule::GuardianGaussCannon,
                     mounting: HardpointMounting::Fixed,
-                    size: HardpointSize::Medium,
-                    class: ModuleClass::B,
+                    class: HardpointClass::Medium,
+                    rating: ModuleRating::B,
                 },
             ),
             (
@@ -496,8 +496,8 @@ mod tests {
                 ShipHardpointModule {
                     module: HardpointModule::ManifestScanner,
                     mounting: HardpointMounting::Turreted,
-                    size: HardpointSize::Tiny,
-                    class: ModuleClass::E,
+                    class: HardpointClass::Tiny,
+                    rating: ModuleRating::E,
                 },
             ),
             (
@@ -505,8 +505,8 @@ mod tests {
                 ShipHardpointModule {
                     module: HardpointModule::AdvancedPlasmaAccelerator,
                     mounting: HardpointMounting::Fixed,
-                    size: HardpointSize::Large,
-                    class: ModuleClass::B,
+                    class: HardpointClass::Large,
+                    rating: ModuleRating::B,
                 },
             ),
             (
@@ -514,8 +514,8 @@ mod tests {
                 ShipHardpointModule {
                     module: HardpointModule::MkIIPlasmaShockAccelerator,
                     mounting: HardpointMounting::Fixed,
-                    size: HardpointSize::Large,
-                    class: ModuleClass::B,
+                    class: HardpointClass::Large,
+                    rating: ModuleRating::B,
                 },
             ),
         ];

@@ -9,14 +9,14 @@ use thiserror::Error;
 
 use crate::from_str_deserialize_impl;
 use crate::modules::ship::{
-    ArmorGrade, ArmorGradeError, ModuleClass, ModuleClassError, ShipType, ShipTypeError,
+    ArmorRating, ArmorRatingError, ModuleRating, ModuleRatingError, ShipType, ShipTypeError,
 };
 
 /// Armor module for a specific ship.
 #[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ArmorModule {
     pub ship: ShipType,
-    pub grade: ArmorGrade,
+    pub rating: ArmorRating,
 }
 
 #[derive(Debug, Error)]
@@ -28,10 +28,10 @@ pub enum ArmorModuleError {
     FailedToParseGradeNumber(#[from] ParseIntError),
 
     #[error(transparent)]
-    ArmorGradeError(#[from] ArmorGradeError),
+    ArmorRatingError(#[from] ArmorRatingError),
 
     #[error(transparent)]
-    ModuleClassError(#[from] ModuleClassError),
+    ModuleClassError(#[from] ModuleRatingError),
 
     #[error(transparent)]
     ShipTypeError(#[from] ShipTypeError),
@@ -63,14 +63,14 @@ impl FromStr for ArmorModule {
         if let Some(capture) = captures.get(3) {
             return Ok(ArmorModule {
                 ship,
-                grade: capture.as_str().parse::<u8>()?.try_into()?,
+                rating: capture.as_str().parse::<u8>()?.try_into()?,
             });
         }
 
         if let Some(capture) = captures.get(4) {
             return Ok(ArmorModule {
                 ship,
-                grade: capture.as_str().parse()?,
+                rating: capture.as_str().parse()?,
             });
         }
 
@@ -82,8 +82,8 @@ from_str_deserialize_impl!(ArmorModule);
 
 impl Display for ArmorModule {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        let grade: ModuleClass = (&self.grade).into();
-        write!(f, "1{} {}", grade, self.grade)
+        let rating: ModuleRating = (&self.rating).into();
+        write!(f, "1{} {}", rating, self.rating)
     }
 }
 
@@ -91,7 +91,7 @@ impl Display for ArmorModule {
 mod tests {
     use std::str::FromStr;
 
-    use crate::modules::ship::{ArmorGrade, ArmorModule, ShipType};
+    use crate::modules::ship::{ArmorRating, ArmorModule, ShipType};
 
     #[test]
     fn ship_armor_module_test_cases_are_parsed_correctly() {
@@ -100,63 +100,63 @@ mod tests {
                 "$type9_military_armour_grade1_name;",
                 ArmorModule {
                     ship: ShipType::Type10Defender,
-                    grade: ArmorGrade::LightweightAlloy,
+                    rating: ArmorRating::LightweightAlloy,
                 },
             ),
             (
                 "$type9_military_armour_grade3_name;",
                 ArmorModule {
                     ship: ShipType::Type10Defender,
-                    grade: ArmorGrade::MilitaryGradeComposite,
+                    rating: ArmorRating::MilitaryGradeComposite,
                 },
             ),
             (
                 "krait_mkii_armour_grade4",
                 ArmorModule {
                     ship: ShipType::KraitMkII,
-                    grade: ArmorGrade::MirroredSurfaceComposite,
+                    rating: ArmorRating::MirroredSurfaceComposite,
                 },
             ),
             (
                 "dolphin_armour_reactive",
                 ArmorModule {
                     ship: ShipType::Dolphin,
-                    grade: ArmorGrade::ReactiveSurfaceComposite,
+                    rating: ArmorRating::ReactiveSurfaceComposite,
                 },
             ),
             (
                 "empire_courier_armour_grade1",
                 ArmorModule {
                     ship: ShipType::ImperialCourier,
-                    grade: ArmorGrade::LightweightAlloy,
+                    rating: ArmorRating::LightweightAlloy,
                 },
             ),
             (
                 "SideWinder_Armour_Grade1",
                 ArmorModule {
                     ship: ShipType::SideWinder,
-                    grade: ArmorGrade::LightweightAlloy,
+                    rating: ArmorRating::LightweightAlloy,
                 },
             ),
             (
                 "SideWinder_Armour_Mirrored",
                 ArmorModule {
                     ship: ShipType::SideWinder,
-                    grade: ArmorGrade::MirroredSurfaceComposite,
+                    rating: ArmorRating::MirroredSurfaceComposite,
                 },
             ),
             (
                 "$federation_corvette_armour_reactive_name;",
                 ArmorModule {
                     ship: ShipType::FederalCorvette,
-                    grade: ArmorGrade::ReactiveSurfaceComposite,
+                    rating: ArmorRating::ReactiveSurfaceComposite,
                 },
             ),
             (
                 "$federation_corvette_armour_grade1_name;",
                 ArmorModule {
                     ship: ShipType::FederalCorvette,
-                    grade: ArmorGrade::LightweightAlloy,
+                    rating: ArmorRating::LightweightAlloy,
                 },
             ),
         ];
@@ -176,21 +176,21 @@ mod tests {
             (
                 ArmorModule {
                     ship: ShipType::Type10Defender,
-                    grade: ArmorGrade::LightweightAlloy,
+                    rating: ArmorRating::LightweightAlloy,
                 },
                 "1C Lightweight Alloy",
             ),
             (
                 ArmorModule {
                     ship: ShipType::Type10Defender,
-                    grade: ArmorGrade::MilitaryGradeComposite,
+                    rating: ArmorRating::MilitaryGradeComposite,
                 },
                 "1A Military Grade Composite",
             ),
             (
                 ArmorModule {
                     ship: ShipType::KraitMkII,
-                    grade: ArmorGrade::MirroredSurfaceComposite,
+                    rating: ArmorRating::MirroredSurfaceComposite,
                 },
                 "1A Mirrored Surface Composite",
             ),
