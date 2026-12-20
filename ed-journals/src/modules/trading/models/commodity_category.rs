@@ -115,7 +115,8 @@ impl From<Commodity> for CommodityCategory {
             | Commodity::NeofabricInsulation
             | Commodity::Polymers
             | Commodity::Semiconductors
-            | Commodity::Superconductors => CommodityCategory::IndustrialMaterials,
+            | Commodity::Superconductors
+            | Commodity::CuratedCommodityPackage => CommodityCategory::IndustrialMaterials,
 
             Commodity::ArticulationMotors
             | Commodity::AtmosphericProcessors

@@ -440,10 +440,10 @@ impl FromStr for Material {
             "tg_biomechanicalconduits" => Material::BioMechanicalConduits,
             "tg_causticgeneratorparts" => Material::CorrosiveMechanisms,
             "phasingmembraneresidue" => Material::PhasingMembraneResidue,
-            "thargoidenergycell" => Material::ThargoidEnergyCell,
+            "thargoidenergycell" | "unknownenergycell" => Material::ThargoidEnergyCell,
             "tg_wreckagecomponents" => Material::WreckageComponents,
             "tg_causticcrystal" => Material::CausticCrystal,
-            "thargoidtechnologicalcomponents" => Material::ThargoidTechnologicalComponents,
+            "thargoidtechnologicalcomponents" | "unknowntechnologycomponents" => Material::ThargoidTechnologicalComponents,
             "tg_weaponparts" => Material::WeaponParts,
             "heatexposurespecimen" => Material::HeatExposureSpecimen,
             "tg_propulsionelement" => Material::PropulsionElements,
@@ -676,5 +676,30 @@ impl Display for Material {
                 Material::Unknown(unknown) => return write!(f, "Unknown material: {unknown}"),
             }
         )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::materials::Material;
+
+    #[test]
+    fn edcd_materials_are_parsed_correctly() {
+        let content = include_str!("../../../../../test-files/FDevIDs/material.csv");
+        let mut lines = content.lines();
+
+        lines.next();
+
+        for line in lines {
+            let mut parts = line.split(',');
+            let _id = parts.next().unwrap();
+            let input = parts.next().unwrap();
+
+            let parsed = input.parse::<Material>();
+
+            dbg!(&input);
+            dbg!(&parsed);
+            assert!(parsed.is_ok());
+        }
     }
 }

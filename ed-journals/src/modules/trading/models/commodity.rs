@@ -65,6 +65,7 @@ pub enum Commodity {
     Polymers,
     Semiconductors,
     Superconductors,
+    CuratedCommodityPackage,
 
     // Machinery
     ArticulationMotors,
@@ -547,6 +548,7 @@ impl Commodity {
             "polymers" => Commodity::Polymers,
             "semiconductors" => Commodity::Semiconductors,
             "superconductors" => Commodity::Superconductors,
+            "curatedcommodity" => Commodity::CuratedCommodityPackage,
 
             // Machinery
             "articulationmotors" => Commodity::ArticulationMotors,
@@ -1052,6 +1054,7 @@ impl Display for Commodity {
                 Commodity::Polymers => "Polymers",
                 Commodity::Semiconductors => "Semiconductors",
                 Commodity::Superconductors => "Superconductors",
+                Commodity::CuratedCommodityPackage => "Curated Commodity Package",
 
                 // Machinery
                 Commodity::ArticulationMotors => "Articulation Motors",
@@ -1498,32 +1501,36 @@ mod tests {
     }
 
     #[test]
-    fn all_commodity_lines_are_parsed_correctly_eddn() {
-        let content = include_str!("zz_commodity_items_eddn.txt");
-        let lines = content.lines();
+    fn edcd_commodities_are_parsed_correctly() {
+        let content = include_str!("../../../../../test-files/FDevIDs/commodity.csv");
+        let mut lines = content.lines();
+
+        lines.next();
 
         for line in lines {
-            if line.starts_with('#') {
-                continue;
-            }
+            let mut parts = line.split(',');
+            let _id = parts.next().unwrap();
+            let input = parts.next().unwrap();
 
-            let result = Commodity::from_str(line);
+            let result = Commodity::from_str(input);
 
             assert!(dbg!(result).is_ok());
         }
     }
 
     #[test]
-    fn all_rare_commodity_lines_are_parsed_correctly_eddn() {
-        let content = include_str!("zz_commodity_rare_items_eddn.txt");
-        let lines = content.lines();
+    fn edcd_rate_commodities_are_parsed_correctly() {
+        let content = include_str!("../../../../../test-files/FDevIDs/rare_commodity.csv");
+        let mut lines = content.lines();
+
+        lines.next();
 
         for line in lines {
-            if line.starts_with('#') {
-                continue;
-            }
+            let mut parts = line.split(',');
+            let _id = parts.next().unwrap();
+            let input = parts.next().unwrap();
 
-            let result = Commodity::from_str(line);
+            let result = Commodity::from_str(input);
 
             assert!(dbg!(result).is_ok());
         }

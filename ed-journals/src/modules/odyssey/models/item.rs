@@ -739,8 +739,27 @@ impl Display for Item {
 #[cfg(test)]
 mod tests {
     use std::str::FromStr;
-
     use crate::modules::odyssey::Item;
+
+    #[test]
+    fn edcd_items_are_parsed_correctly() {
+        let content = include_str!("../../../../../test-files/FDevIDs/microresources.csv");
+        let mut lines = content.lines();
+
+        lines.next();
+
+        for line in lines {
+            let mut parts = line.split(',');
+            let _id = parts.next().unwrap();
+            let input = parts.next().unwrap();
+
+            let parsed = input.parse::<Item>();
+
+            dbg!(&input);
+            dbg!(&parsed);
+            assert!(parsed.is_ok());
+        }
+    }
 
     #[test]
     fn item_test_cases_are_parsed_correctly() {

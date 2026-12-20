@@ -203,3 +203,28 @@ impl Display for ShipType {
         )
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use crate::ship::ShipType;
+
+    #[test]
+    fn edcd_ship_types_parse_correctly() {
+        let content = include_str!("../../../../../test-files/FDevIDs/shipyard.csv");
+        let mut lines = content.lines();
+
+        lines.next();
+
+        for line in lines {
+            let mut parts = line.split(',');
+            let _id = parts.next().unwrap();
+            let input = parts.next().unwrap();
+
+            let parsed = input.parse::<ShipType>();
+
+            dbg!(&input);
+            dbg!(&parsed);
+            assert!(parsed.is_ok());
+        }
+    }
+}
