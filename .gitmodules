@@ -1,0 +1,4 @@
+[submodule "test-files/FDevIDs"]
+	path = test-files/FDevIDs
+	url = https://github.com/rster2002/FDevIDs.git
+	branch = in-game-ratings

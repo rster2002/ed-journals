@@ -402,8 +402,10 @@ mod tests {
 
     #[test]
     fn all_eddn_test_cases_are_parsed_correctly() {
-        let content = include_str!("zz_ship_modules.txt");
-        let lines = content.lines();
+        let content = include_str!("../../../../../test-files/FDevIDs/outfitting.csv");
+        let mut lines = content.lines();
+
+        lines.next();
 
         for line in lines {
             if line.starts_with('#') {
