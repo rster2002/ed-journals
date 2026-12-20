@@ -87,7 +87,7 @@ pub enum HardpointModule {
     CausticSinkLauncher,
 
     #[serde(rename = "plasmapointdefence")]
-    PointDefenceTurret,
+    PointDefenseTurret,
 
     #[serde(rename = "chafflauncher")]
     ChaffLauncher,
@@ -219,7 +219,7 @@ impl HardpointModule {
     pub fn hardpoint_type(&self) -> HardpointType {
         match self {
             HardpointModule::HeatsinkLauncher
-            | HardpointModule::PointDefenceTurret
+            | HardpointModule::PointDefenseTurret
             | HardpointModule::ChaffLauncher
             | HardpointModule::CausticSinkLauncher
             | HardpointModule::ThargoidPulseNeutralizer
@@ -287,7 +287,7 @@ impl Display for HardpointModule {
                 HardpointModule::NaniteTorpedoPylon => "Nanite Torpedo Pylon",
                 HardpointModule::HeatsinkLauncher => "Heatsink Launcher",
                 HardpointModule::CausticSinkLauncher => "Caustic Sink Launcher",
-                HardpointModule::PointDefenceTurret => "Point Defence Turret",
+                HardpointModule::PointDefenseTurret => "Point Defence Turret",
                 HardpointModule::ChaffLauncher => "Chaff Launcher",
                 HardpointModule::MissileRack => "Missile Rack",
                 HardpointModule::ShieldBooster => "Shield Booster",

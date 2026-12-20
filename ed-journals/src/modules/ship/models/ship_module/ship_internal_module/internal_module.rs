@@ -198,6 +198,9 @@ pub enum InternalModule {
     #[serde(rename = "stellarbodydiscoveryscanner_advanced")]
     AdvancedDiscoveryScanner,
 
+    #[serde(rename = "silentrunning_mkii")]
+    EmissionsSinkStabiliser,
+
     #[serde(untagged)]
     Armor(ArmorModule),
 
@@ -302,6 +305,7 @@ impl InternalModule {
             (InternalModule::HatchBreakerLimpetController, _, None) => ModuleRating::I,
             (InternalModule::MkIIPassengerCabin, _, Some(ModuleRating::E)) => ModuleRating::D,
             (InternalModule::MkIIPassengerCabin, _, Some(ModuleRating::D)) => ModuleRating::C,
+            (InternalModule::EmissionsSinkStabiliser, _, _) => ModuleRating::F,
             (_, _, _) => return None,
         })
     }
@@ -384,6 +388,7 @@ impl Display for InternalModule {
                 InternalModule::BasicDiscoveryScanner => "Basic Discovery Scanner",
                 InternalModule::IntermediateDiscoveryScanner => "Intermediate Discovery Scanner",
                 InternalModule::AdvancedDiscoveryScanner => "Advanced Discovery Scanner",
+                InternalModule::EmissionsSinkStabiliser => "Emissions Sink Stabiliser",
 
                 #[cfg(feature = "allow-unknown")]
                 InternalModule::Unknown(unknown) => return write!(f, "Unknown module: {unknown}"),

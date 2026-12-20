@@ -64,6 +64,7 @@ pub enum ShipHardpointModuleError {
 lazy_static! {
     static ref GRADED_HARDPOINT_MODULE_REGEX: Regex = Regex::new(r#"^\$?[hH]pt_(\w+?)_[sS]ize(\d+)_[cC]lass(\d+)(_[nN]ame;)?$"#).unwrap();
     static ref HARDPOINT_MODULE_REGEX: Regex = Regex::new(r#"^\$?[hH]pt_(\w+?)(_([gG]imbal|[fF]ixed|[tT]urret))?_([tT]iny|[sS]mall|[mM]edium|[lL]arge|[hH]uge)(_[a-zA-Z0-9_]+?)?(_[nN]ame;)?$"#).unwrap();
+    static ref SHORT_TINY_HARDPOINT_MODULE_REGEX: Regex = Regex::new(r#"^\$?[hH]pt_(\w+?)$"#).unwrap();
 }
 
 impl FromStr for ShipHardpointModule {
@@ -76,6 +77,21 @@ impl FromStr for ShipHardpointModule {
 
         if let Some(captures) = HARDPOINT_MODULE_REGEX.captures(s) {
             return Self::from_hardpoint_captures(captures);
+        }
+
+        if let Some(captures) = SHORT_TINY_HARDPOINT_MODULE_REGEX.captures(s) {
+            let module: HardpointModule = captures.get(1)
+                .expect("Should have been captured already")
+                .as_str()
+                .parse()
+                .map_err(ShipHardpointModuleError::FailedToParseHardpointModule)?;
+
+            return Ok(ShipHardpointModule {
+                class: HardpointClass::Tiny,
+                mounting: HardpointMounting::Turreted,
+                rating: Self::get_module_class(&module, &HardpointMounting::Turreted, &HardpointClass::Tiny),
+                module,
+            });
         }
 
         Err(ShipHardpointModuleError::FailedToParse(s.to_string()))
@@ -405,8 +421,14 @@ impl ShipHardpointModule {
             (HardpointModule::CausticSinkLauncher, _, _) => ModuleRating::I,
             (HardpointModule::HeatsinkLauncher, _, _) => ModuleRating::I,
 
-            // Point defence
-            (HardpointModule::PointDefenceTurret, _, _) => ModuleRating::I,
+            // Point defense
+            (HardpointModule::PointDefenseTurret, _, _) => ModuleRating::I,
+
+            // Scanner Scramblers
+            (HardpointModule::ScannerScrambler, _, _) => ModuleRating::F,
+
+            // FSD Destabilizers
+            (HardpointModule::FSDDestabiliserMineLauncher, _, _) => ModuleRating::I,
 
             _ => ModuleRating::E,
         }
