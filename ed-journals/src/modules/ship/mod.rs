@@ -29,10 +29,10 @@ pub use models::ship_module::ship_hardpoint_module::hardpoint_size::HardpointSiz
 pub use models::ship_module::ship_hardpoint_module::hardpoint_type::HardpointType;
 pub use models::ship_module::ship_hardpoint_module::ShipHardpointModule;
 pub use models::ship_module::ship_hardpoint_module::ShipHardpointModuleError;
-pub use models::ship_module::ship_internal_module::armor_rating::ArmorRating;
-pub use models::ship_module::ship_internal_module::armor_rating::ArmorRatingError;
 pub use models::ship_module::ship_internal_module::armor_module::ArmorModule;
 pub use models::ship_module::ship_internal_module::armor_module::ArmorModuleError;
+pub use models::ship_module::ship_internal_module::armor_rating::ArmorRating;
+pub use models::ship_module::ship_internal_module::armor_rating::ArmorRatingError;
 pub use models::ship_module::ship_internal_module::internal_module::InternalModule;
 pub use models::ship_module::ship_internal_module::internal_type::InternalType;
 pub use models::ship_module::ship_internal_module::ShipInternalModule;

@@ -443,7 +443,9 @@ impl FromStr for Material {
             "thargoidenergycell" | "unknownenergycell" => Material::ThargoidEnergyCell,
             "tg_wreckagecomponents" => Material::WreckageComponents,
             "tg_causticcrystal" => Material::CausticCrystal,
-            "thargoidtechnologicalcomponents" | "unknowntechnologycomponents" => Material::ThargoidTechnologicalComponents,
+            "thargoidtechnologicalcomponents" | "unknowntechnologycomponents" => {
+                Material::ThargoidTechnologicalComponents
+            }
             "tg_weaponparts" => Material::WeaponParts,
             "heatexposurespecimen" => Material::HeatExposureSpecimen,
             "tg_propulsionelement" => Material::PropulsionElements,

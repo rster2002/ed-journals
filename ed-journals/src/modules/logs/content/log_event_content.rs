@@ -367,6 +367,7 @@ pub mod fss_body_signals_event;
 pub mod fss_discovery_scan_event;
 pub mod fss_signal_discovered_event;
 pub mod fuel_scoop_event;
+pub mod game_mode_change_event;
 pub mod hull_damage_event;
 pub mod interdicted_event;
 pub mod interdiction_event;
@@ -512,7 +513,6 @@ pub mod wing_add_event;
 pub mod wing_invite_event;
 pub mod wing_join_event;
 pub mod won_a_trophy_for_squadron_event;
-pub mod game_mode_change_event;
 
 #[cfg(feature = "legacy")]
 #[cfg_attr(docsrs, doc(cfg(feature = "legacy")))]

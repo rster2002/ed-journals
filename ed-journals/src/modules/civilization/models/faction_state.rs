@@ -1,7 +1,7 @@
-use std::fmt::{Display, Formatter};
-use std::str::FromStr;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use std::fmt::{Display, Formatter};
+use std::str::FromStr;
 
 /// The state a faction can be in. The primary faction for a system also dictates the state of the
 /// system as a whole.
@@ -46,7 +46,7 @@ impl FromStr for FactionState {
     type Err = serde_json::Error;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Ok(serde_json::from_value(Value::String(s.to_string()))?)
+        serde_json::from_value(Value::String(s.to_string()))
     }
 }
 
@@ -95,8 +95,8 @@ impl Display for FactionState {
 
 #[cfg(test)]
 mod tests {
-    use std::str::FromStr;
     use crate::civilization::FactionState;
+    use std::str::FromStr;
 
     #[test]
     fn edcd_faction_states_are_parsed_correctly() {

@@ -4,7 +4,7 @@ use std::str::FromStr;
 use serde::Serialize;
 use thiserror::Error;
 
-use crate::modules::ship::{ArmorRating, ArmorModule};
+use crate::modules::ship::{ArmorModule, ArmorRating};
 
 /// The class of a module. Not all classes are available for every module.
 #[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]

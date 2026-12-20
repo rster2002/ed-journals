@@ -12,8 +12,8 @@ use crate::modules::ship::{
     ArmorModule, ArmorModuleError, InternalModule, InternalType, ModuleRating, ModuleRatingError,
 };
 
-pub mod armor_rating;
 pub mod armor_module;
+pub mod armor_rating;
 pub mod internal_module;
 pub mod internal_type;
 
@@ -168,7 +168,11 @@ impl FromStr for ShipInternalModule {
             .transpose()?
             .map(|rating_nr| rating_nr.try_into())
             .transpose()?
-            .map(|rating| module.special_ratings(class, Some(&rating)).unwrap_or(rating))
+            .map(|rating| {
+                module
+                    .special_ratings(class, Some(&rating))
+                    .unwrap_or(rating)
+            })
             .or_else(|| module.special_ratings(class, None))
             .unwrap_or(ModuleRating::E);
 
@@ -194,7 +198,7 @@ mod tests {
     use std::str::FromStr;
 
     use crate::modules::ship::{
-        ArmorRating, ArmorModule, InternalModule, ModuleRating, ShipInternalModule, ShipType,
+        ArmorModule, ArmorRating, InternalModule, ModuleRating, ShipInternalModule, ShipType,
     };
 
     #[test]
@@ -384,7 +388,7 @@ mod tests {
                     class: 5,
                     rating: ModuleRating::D,
                     free: true,
-                }
+                },
             ),
         ];
 

@@ -3,9 +3,7 @@ use crate::system::models::planet_organic::{PlanetOrganic, PlanetOrganicScan};
 use crate::system::models::signal_counts::SignalCounts;
 use chrono::{DateTime, Utc};
 use ed_journals::exobiology::Genus;
-use ed_journals::exploration::{
-    CodexEntry, PlanetarySignalType, calculate_estimated_planet_worth,
-};
+use ed_journals::exploration::{CodexEntry, PlanetarySignalType, calculate_estimated_planet_worth};
 use ed_journals::logs::saa_scan_complete_event::SAAScanCompleteEvent;
 use ed_journals::logs::saa_signals_found_event::SAASignalsFoundEventSignal;
 use ed_journals::logs::scan_event::ScanEvent;
@@ -133,8 +131,7 @@ impl PlanetState {
 
     /// Whether the planet is considered to be the first footfall for the current commander.
     pub fn is_first_footfall(&self) -> Option<bool> {
-        self.scan.as_ref()
-            .map(|scan| !scan.was_footfalled)
+        self.scan.as_ref().map(|scan| !scan.was_footfalled)
     }
 
     /// The estimated value of the scanned planet.
@@ -157,16 +154,19 @@ impl PlanetState {
 
     /// The estimated total value of scanned species on this planet.
     pub fn estimated_exobiology_value(&self) -> Option<u64> {
-        Some(self.organics.values()
-            .filter(|organic| organic.is_completed())
-            .map(|organic| {
-                if self.is_first_footfall().unwrap_or_default() {
-                    organic.species.base_value() * 5
-                } else {
-                    organic.species.base_value()
-                }
-            })
-            .sum())
+        Some(
+            self.organics
+                .values()
+                .filter(|organic| organic.is_completed())
+                .map(|organic| {
+                    if self.is_first_footfall().unwrap_or_default() {
+                        organic.species.base_value() * 5
+                    } else {
+                        organic.species.base_value()
+                    }
+                })
+                .sum(),
+        )
     }
 
     #[cfg(feature = "exobiology")]

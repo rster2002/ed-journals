@@ -738,8 +738,8 @@ impl Display for Item {
 
 #[cfg(test)]
 mod tests {
-    use std::str::FromStr;
     use crate::modules::odyssey::Item;
+    use std::str::FromStr;
 
     #[test]
     fn edcd_items_are_parsed_correctly() {

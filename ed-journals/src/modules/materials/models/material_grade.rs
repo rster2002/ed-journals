@@ -1,5 +1,5 @@
-use serde::Serialize;
 use crate::modules::materials::Material;
+use serde::Serialize;
 
 #[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum MaterialGrade {

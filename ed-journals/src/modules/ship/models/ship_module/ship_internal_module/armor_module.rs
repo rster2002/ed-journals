@@ -91,7 +91,7 @@ impl Display for ArmorModule {
 mod tests {
     use std::str::FromStr;
 
-    use crate::modules::ship::{ArmorRating, ArmorModule, ShipType};
+    use crate::modules::ship::{ArmorModule, ArmorRating, ShipType};
 
     #[test]
     fn ship_armor_module_test_cases_are_parsed_correctly() {

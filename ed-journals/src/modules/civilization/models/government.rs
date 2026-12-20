@@ -1,7 +1,7 @@
-use std::fmt::{Display, Formatter};
-use std::str::FromStr;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use std::fmt::{Display, Formatter};
+use std::str::FromStr;
 
 /// The type of government.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -68,7 +68,7 @@ impl FromStr for Government {
     type Err = serde_json::Error;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Ok(serde_json::from_value(Value::String(s.to_string()))?)
+        serde_json::from_value(Value::String(s.to_string()))
     }
 }
 

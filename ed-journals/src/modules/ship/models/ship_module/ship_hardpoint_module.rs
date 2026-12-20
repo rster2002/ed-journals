@@ -9,7 +9,7 @@ use thiserror::Error;
 
 use crate::from_str_deserialize_impl;
 use crate::modules::ship::{
-    HardpointModule, HardpointMounting, HardpointClass, HardpointSizeError, HardpointType,
+    HardpointClass, HardpointModule, HardpointMounting, HardpointSizeError, HardpointType,
     ModuleRating, ModuleRatingError,
 };
 
@@ -80,7 +80,8 @@ impl FromStr for ShipHardpointModule {
         }
 
         if let Some(captures) = SHORT_TINY_HARDPOINT_MODULE_REGEX.captures(s) {
-            let module: HardpointModule = captures.get(1)
+            let module: HardpointModule = captures
+                .get(1)
                 .expect("Should have been captured already")
                 .as_str()
                 .parse()
@@ -89,7 +90,11 @@ impl FromStr for ShipHardpointModule {
             return Ok(ShipHardpointModule {
                 class: HardpointClass::Tiny,
                 mounting: HardpointMounting::Turreted,
-                rating: Self::get_module_class(&module, &HardpointMounting::Turreted, &HardpointClass::Tiny),
+                rating: Self::get_module_class(
+                    &module,
+                    &HardpointMounting::Turreted,
+                    &HardpointClass::Tiny,
+                ),
                 module,
             });
         }
@@ -459,7 +464,7 @@ mod tests {
     use std::str::FromStr;
 
     use crate::modules::ship::{
-        HardpointModule, HardpointMounting, HardpointClass, ModuleRating, ShipHardpointModule,
+        HardpointClass, HardpointModule, HardpointMounting, ModuleRating, ShipHardpointModule,
     };
 
     #[test]

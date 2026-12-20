@@ -74,15 +74,15 @@ impl FromStr for HardpointClass {
     }
 }
 
-impl Into<u8> for HardpointClass {
-    fn into(self) -> u8 {
-        self.size_nr()
+impl From<HardpointClass> for u8 {
+    fn from(val: HardpointClass) -> Self {
+        val.size_nr()
     }
 }
 
-impl Into<char> for HardpointClass {
-    fn into(self) -> char {
-        self.size_char()
+impl From<HardpointClass> for char {
+    fn from(val: HardpointClass) -> Self {
+        val.size_char()
     }
 }
 
@@ -103,12 +103,16 @@ impl TryFrom<u8> for HardpointClass {
 
 impl Display for HardpointClass {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", match self {
-            HardpointClass::Tiny => "Tiny",
-            HardpointClass::Small => "Small",
-            HardpointClass::Medium => "Medium",
-            HardpointClass::Large => "Large",
-            HardpointClass::Huge => "Huge",
-        })
+        write!(
+            f,
+            "{}",
+            match self {
+                HardpointClass::Tiny => "Tiny",
+                HardpointClass::Small => "Small",
+                HardpointClass::Medium => "Medium",
+                HardpointClass::Large => "Large",
+                HardpointClass::Huge => "Huge",
+            }
+        )
     }
 }

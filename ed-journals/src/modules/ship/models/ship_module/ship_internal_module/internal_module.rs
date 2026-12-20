@@ -345,7 +345,8 @@ impl Display for InternalModule {
                 InternalModule::PlanetApproachSuite => "Planet Approach Suite",
                 InternalModule::PlanetaryVehicleHangar => "Planetary Vehicle Hangar",
                 InternalModule::LargePlanetaryVehicleHangar => "Large Planetary Vehicle Hangar",
-                InternalModule::MkIILargePlanetaryVehicleHangar => "Mk II Large Planetary Vehicle Hangar",
+                InternalModule::MkIILargePlanetaryVehicleHangar =>
+                    "Mk II Large Planetary Vehicle Hangar",
                 InternalModule::PowerDistributor => "Power Distributor",
                 InternalModule::PowerPlant => "Power Plant",
                 InternalModule::ProspectorLimpetController => "Prospector Limpet Controller",

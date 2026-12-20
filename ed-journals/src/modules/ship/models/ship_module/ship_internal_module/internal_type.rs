@@ -10,7 +10,7 @@ impl InternalType {
     pub fn is_core(&self) -> bool {
         matches!(self, InternalType::Core)
     }
-    
+
     pub fn is_optional(&self) -> bool {
         matches!(self, InternalType::Optional)
     }

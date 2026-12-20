@@ -348,7 +348,7 @@ mod tests {
 
     use crate::modules::ship::ShipModule;
     use crate::ship::{
-        ArmorRating, ArmorModule, HardpointMounting, HardpointClass, InternalModule, ModuleRating,
+        ArmorModule, ArmorRating, HardpointClass, HardpointMounting, InternalModule, ModuleRating,
         ShipInternalModule, ShipType,
     };
 
