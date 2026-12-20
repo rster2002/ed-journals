@@ -38,6 +38,11 @@ impl HardpointClass {
             HardpointClass::Huge => 'H',
         }
     }
+
+    /// Whether the hardpoint is a utility slot.
+    pub fn is_utility(&self) -> bool {
+        matches!(self, HardpointClass::Tiny)
+    }
 }
 
 #[derive(Debug, Error)]
@@ -66,6 +71,18 @@ impl FromStr for HardpointClass {
             "huge" => HardpointClass::Huge,
             _ => return Err(HardpointSizeError::UnknownHardpointSize(s.to_string())),
         })
+    }
+}
+
+impl Into<u8> for HardpointClass {
+    fn into(self) -> u8 {
+        self.size_nr()
+    }
+}
+
+impl Into<char> for HardpointClass {
+    fn into(self) -> char {
+        self.size_char()
     }
 }
 

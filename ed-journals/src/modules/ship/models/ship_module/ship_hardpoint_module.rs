@@ -76,7 +76,7 @@ impl FromStr for ShipHardpointModule {
 
         if let Some(captures) = HARDPOINT_MODULE_REGEX.captures(s) {
             return Self::from_hardpoint_captures(captures);
-        };
+        }
 
         Err(ShipHardpointModuleError::FailedToParse(s.to_string()))
     }
@@ -152,7 +152,7 @@ impl ShipHardpointModule {
             .parse()
             .map_err(ShipHardpointModuleError::FailedToParseHardpointModule)?;
 
-        let size = captures
+        let class: HardpointClass = captures
             .get(4)
             .expect("Should have been captured already")
             .as_str()
@@ -165,7 +165,7 @@ impl ShipHardpointModule {
                 .parse()
                 .map_err(ShipHardpointModuleError::FailedToParseHardpointMounting),
             None => {
-                if matches!(size, HardpointClass::Tiny) {
+                if class.is_utility() {
                     Ok(HardpointMounting::Turreted)
                 } else {
                     Err(ShipHardpointModuleError::MissingMounting)
@@ -178,13 +178,13 @@ impl ShipHardpointModule {
             module = HardpointModule::EnhancedAXMultiCannon;
         }
 
-        let class = Self::get_module_class(&module, &mounting, &size);
+        let rating = Self::get_module_class(&module, &mounting, &class);
 
         Ok(ShipHardpointModule {
             module,
             mounting,
-            rating: class,
-            class: size,
+            rating,
+            class,
         })
     }
 
@@ -232,6 +232,9 @@ impl ShipHardpointModule {
             (HardpointModule::Cannon, HardpointMounting::Gimballed, HardpointClass::Large) => ModuleRating::C,
             (HardpointModule::Cannon, HardpointMounting::Turreted, HardpointClass::Large) => ModuleRating::D,
             (HardpointModule::Cannon, _, HardpointClass::Huge) => ModuleRating::B,
+
+            // Concord cannon
+            (HardpointModule::ConcordCannon, _, _) => ModuleRating::D,
 
             // Experimental
             (HardpointModule::RemoteReleaseFlakLauncher, _, HardpointClass::Medium) => ModuleRating::B,
@@ -325,6 +328,9 @@ impl ShipHardpointModule {
             (HardpointModule::SeismicCharge, HardpointMounting::Fixed, HardpointClass::Medium) => ModuleRating::B,
             (HardpointModule::SeismicCharge, HardpointMounting::Turreted, HardpointClass::Medium) => ModuleRating::B,
             (HardpointModule::SubSurfaceExtractionMissile, _, _) => ModuleRating::B,
+
+            // Mining volley repeater
+            (HardpointModule::MiningVolleyRepeater, _, _) => ModuleRating::C,
 
             // Missiles
             (HardpointModule::MissileRack, _, HardpointClass::Small) => ModuleRating::B,
@@ -516,6 +522,24 @@ mod tests {
                     mounting: HardpointMounting::Fixed,
                     class: HardpointClass::Large,
                     rating: ModuleRating::B,
+                },
+            ),
+            (
+                "Hpt_Railgun_Fixed_Medium",
+                ShipHardpointModule {
+                    module: HardpointModule::RailGun,
+                    mounting: HardpointMounting::Fixed,
+                    class: HardpointClass::Medium,
+                    rating: ModuleRating::B,
+                },
+            ),
+            (
+                "Hpt_ManifestScanNeutraliser",
+                ShipHardpointModule {
+                    module: HardpointModule::ManifestScanNeutraliser,
+                    mounting: HardpointMounting::Turreted,
+                    class: HardpointClass::Tiny,
+                    rating: ModuleRating::E,
                 },
             ),
         ];

@@ -128,6 +128,12 @@ impl FromStr for ShipInternalModule {
             free = true;
         }
 
+        // TODO possibly integrate into regex
+        if module_string.ends_with("_Free") {
+            module_string = module_string.replace("_Free", "");
+            free = true;
+        }
+
         let module = module_string
             .parse()
             .map_err(ShipInternalModuleError::FailedToParseModule)?;
@@ -348,6 +354,18 @@ mod tests {
                 },
             ),
             (
+                "Explorer_NX_Armour_Grade1_Default",
+                ShipInternalModule {
+                    module: InternalModule::Armor(ArmorModule {
+                        ship: ShipType::CaspianExplorer,
+                        rating: ArmorRating::LightweightAlloy,
+                    }),
+                    class: 1,
+                    rating: ModuleRating::C,
+                    free: false,
+                },
+            ),
+            (
                 "$federation_corvette_armour_grade1_name;",
                 ShipInternalModule {
                     module: InternalModule::Armor(ArmorModule {
@@ -358,6 +376,15 @@ mod tests {
                     rating: ModuleRating::C,
                     free: false,
                 },
+            ),
+            (
+                "Int_FighterBayMk2_Size5_Class1_Free",
+                ShipInternalModule {
+                    module: InternalModule::MkIIVesselHangar,
+                    class: 5,
+                    rating: ModuleRating::D,
+                    free: true,
+                }
             ),
         ];
 

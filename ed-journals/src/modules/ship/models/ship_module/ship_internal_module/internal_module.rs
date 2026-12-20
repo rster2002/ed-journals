@@ -97,7 +97,7 @@ pub enum InternalModule {
     CargoRack,
 
     #[serde(rename = "largecargorack")]
-    LargeCargoRackMkII,
+    MkIICargoRack,
 
     #[serde(rename = "corrosionproofcargorack")]
     AntiCorrosionCargoRack,
@@ -168,7 +168,7 @@ pub enum InternalModule {
     #[serde(rename = "passengercabin")]
     PassengerCabin,
 
-    #[serde(rename = "kkii_passengercabin")]
+    #[serde(rename = "mkii_passengercabin")]
     MkIIPassengerCabin,
 
     #[serde(rename = "fueltank")]
@@ -211,7 +211,7 @@ impl FromStr for InternalModule {
     type Err = serde_json::Error;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        serde_json::from_value(Value::String(s.to_ascii_lowercase()))
+        serde_json::from_value(Value::String(dbg!(s.to_ascii_lowercase())))
     }
 }
 
@@ -289,6 +289,7 @@ impl InternalModule {
             (InternalModule::MkIILargePlanetaryVehicleHangar, _, _) => ModuleRating::F,
             (InternalModule::PlanetApproachSuite, _, _) => ModuleRating::I,
             (InternalModule::AntiCorrosionCargoRack, _, Some(ModuleRating::D)) => ModuleRating::F,
+            (InternalModule::MkIICargoRack, _, _) => ModuleRating::D,
             (InternalModule::FighterHangar, _, _) => ModuleRating::D,
             (InternalModule::MkIIVesselHangar, _, _) => ModuleRating::D,
             (InternalModule::GuardianFSDBooster, _, _) => ModuleRating::H,
@@ -299,6 +300,8 @@ impl InternalModule {
             (InternalModule::StandardDockingComputer, _, _) => ModuleRating::E,
             (InternalModule::BasicDiscoveryScanner, _, _) => ModuleRating::E,
             (InternalModule::HatchBreakerLimpetController, _, None) => ModuleRating::I,
+            (InternalModule::MkIIPassengerCabin, _, Some(ModuleRating::E)) => ModuleRating::D,
+            (InternalModule::MkIIPassengerCabin, _, Some(ModuleRating::D)) => ModuleRating::C,
             (_, _, _) => return None,
         })
     }
@@ -315,7 +318,7 @@ impl Display for InternalModule {
                 InternalModule::AntiCorrosionCargoRack => "Anti-Corrosion Cargo Rack",
                 InternalModule::BiWeaveShieldGenerator => "Bi-Weave Shield Generator",
                 InternalModule::CargoRack => "Cargo Rack",
-                InternalModule::LargeCargoRackMkII => "Mk II Large Cargo Rack",
+                InternalModule::MkIICargoRack => "Mk II Cargo Rack",
                 InternalModule::CollectorLimpetController => "Collector Limpet Controller",
                 InternalModule::DetailedSurfaceScanner => "Detailed Surface Scanner",
                 InternalModule::FSDInterdictor => "FSD Interdictor",

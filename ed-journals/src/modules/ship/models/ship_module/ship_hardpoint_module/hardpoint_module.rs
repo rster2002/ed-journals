@@ -38,6 +38,9 @@ pub enum HardpointModule {
     #[serde(rename = "cannon")]
     Cannon,
 
+    #[serde(rename = "cannon_burst")]
+    ConcordCannon,
+
     #[serde(rename = "multicannon")]
     MultiCannon,
 
@@ -189,6 +192,15 @@ pub enum HardpointModule {
     #[serde(rename = "mkiiplasmashockautocannon")]
     MkIIPlasmaShockAccelerator,
 
+    #[serde(rename = "manifestscanneutraliser")]
+    ManifestScanNeutraliser,
+
+    #[serde(rename = "scanjammer")]
+    ScannerScrambler,
+
+    #[serde(rename = "fsddestabiliserminelauncher")]
+    FSDDestabiliserMineLauncher,
+
     #[cfg(feature = "allow-unknown")]
     #[cfg_attr(docsrs, doc(cfg(feature = "allow-unknown")))]
     #[serde(untagged)]
@@ -246,6 +258,7 @@ impl HardpointModule {
                 | HardpointModule::AdvancedPlasmaAccelerator
                 | HardpointModule::PulseDisruptorLaser
                 | HardpointModule::ImperialHammerRailGun
+                | HardpointModule::ConcordCannon
         )
     }
 
@@ -300,6 +313,7 @@ impl Display for HardpointModule {
                 HardpointModule::FragmentCannon => "Fragment Cannon",
                 HardpointModule::PacifierFragCannon => "Pacifier Frag-Cannon",
                 HardpointModule::Cannon => "Cannon",
+                HardpointModule::ConcordCannon => "Concord Cannon",
                 HardpointModule::AdvancedMultiCannon => "Advanced Multi-Cannon",
                 HardpointModule::EnforcerCannon => "Enforcer Cannon",
                 HardpointModule::RocketPropelledFSDDisruptor => "Rocket Propelled FSD Disruptor",
@@ -325,6 +339,9 @@ impl Display for HardpointModule {
                 HardpointModule::XenoScanner => "Xeno Scanner",
                 HardpointModule::AdvancedMissileRack => "Advanced Missile Rack",
                 HardpointModule::MkIIPlasmaShockAccelerator => "Mk II Plasma Shock Accelerator",
+                HardpointModule::ManifestScanNeutraliser => "Manifest Scan Neutraliser",
+                HardpointModule::ScannerScrambler => "Scanner Scrambler",
+                HardpointModule::FSDDestabiliserMineLauncher => "FSD Destabiliser Mine Launcher",
 
                 #[cfg(feature = "allow-unknown")]
                 HardpointModule::Unknown(unknown) => return write!(f, "Unknown: {unknown}"),

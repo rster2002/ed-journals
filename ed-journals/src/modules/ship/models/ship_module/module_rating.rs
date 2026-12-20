@@ -37,19 +37,19 @@ impl TryFrom<u8> for ModuleRating {
     type Error = ModuleRatingError;
 
     fn try_from(value: u8) -> Result<Self, Self::Error> {
-        match value {
-            5 => Ok(ModuleRating::A),
-            4 => Ok(ModuleRating::B),
-            3 => Ok(ModuleRating::C),
-            2 => Ok(ModuleRating::D),
-            1 => Ok(ModuleRating::E),
+        Ok(match value {
+            5 => ModuleRating::A,
+            4 => ModuleRating::B,
+            3 => ModuleRating::C,
+            2 => ModuleRating::D,
+            1 => ModuleRating::E,
 
             #[cfg(feature = "allow-unknown")]
-            _ => Ok(ModuleRating::Unknown),
+            _ => ModuleRating::Unknown,
 
             #[cfg(not(feature = "allow-unknown"))]
-            _ => Err(ModuleRatingError::UnknownModuleRating(value)),
-        }
+            _ => return Err(ModuleRatingError::UnknownModuleRating(value)),
+        })
     }
 }
 
@@ -57,23 +57,23 @@ impl FromStr for ModuleRating {
     type Err = ModuleRatingError;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "A" | "a" => Ok(ModuleRating::A),
-            "B" | "b" => Ok(ModuleRating::B),
-            "C" | "c" => Ok(ModuleRating::C),
-            "D" | "d" => Ok(ModuleRating::D),
-            "E" | "e" => Ok(ModuleRating::E),
-            "F" | "f" => Ok(ModuleRating::F),
-            "G" | "g" => Ok(ModuleRating::G),
-            "H" | "h" => Ok(ModuleRating::H),
-            "I" | "i" => Ok(ModuleRating::I),
+        Ok(match s {
+            "A" | "a" => ModuleRating::A,
+            "B" | "b" => ModuleRating::B,
+            "C" | "c" => ModuleRating::C,
+            "D" | "d" => ModuleRating::D,
+            "E" | "e" => ModuleRating::E,
+            "F" | "f" => ModuleRating::F,
+            "G" | "g" => ModuleRating::G,
+            "H" | "h" => ModuleRating::H,
+            "I" | "i" => ModuleRating::I,
 
             #[cfg(feature = "allow-unknown")]
-            _ => Ok(ModuleRating::Unknown),
+            _ => ModuleRating::Unknown,
 
             #[cfg(not(feature = "allow-unknown"))]
-            _ => Err(ModuleRatingError::UnknownModuleRatingString(s.to_string())),
-        }
+            _ => return Err(ModuleRatingError::UnknownModuleRatingString(s.to_string())),
+        })
     }
 }
 

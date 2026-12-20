@@ -1003,7 +1003,7 @@
 128833998,Hpt_Guardian_PlasmaLauncher_Fixed_Medium,hardpoint,Guardian Plasma Charger,Fixed,,,2,B,ELITE_HORIZONS_V_GUARDIAN_PLASMA_FIXED_MEDIUM
 128833999,Hpt_Guardian_PlasmaLauncher_Turret_Medium,hardpoint,Guardian Plasma Charger,Turreted,,,2,E,ELITE_HORIZONS_V_GUARDIAN_PLASMA_TURRET_MEDIUM
 128834000,Hpt_Guardian_ShardCannon_Fixed_Medium,hardpoint,Guardian Shard Cannon,Fixed,,,2,A,ELITE_HORIZONS_V_GUARDIAN_SHARD_FIXED_MEDIUM
-128834001,Hpt_Guardian_ShardCannon_Turret_Medium,hardpoint,Guardian Shard Cannon,Turreted,,,2,D,ELITE_HORIZONS_V_GUARDIAN_SHARD_TURRET_MEDIUM
+128834001,Hpt_Guardian_ShardCannon_Turret_Medium,hardpoint,Guardian Shard Cannon,Turreted,,,2,A,ELITE_HORIZONS_V_GUARDIAN_SHARD_TURRET_MEDIUM
 128834002,Hpt_PlasmaShockCannon_Fixed_Medium,hardpoint,Shock Cannon,Fixed,,,2,D,ELITE_HORIZONS_V_PLASMASHOCK_FIXED_MEDIUM
 128834003,Hpt_PlasmaShockCannon_Gimbal_Medium,hardpoint,Shock Cannon,Gimballed,,,2,D,ELITE_HORIZONS_V_PLASMASHOCK_GIMBAL_MEDIUM
 128834004,Hpt_PlasmaShockCannon_Turret_Medium,hardpoint,Shock Cannon,Turreted,,,2,E,ELITE_HORIZONS_V_PLASMASHOCK_TURRET_MEDIUM
@@ -1176,7 +1176,7 @@
 129039246,SmallCombat01_NX_Armour_Mirrored,standard,Mirrored Surface Composite,,,Kestrel Mk II,1,A,ELITE_V_SMALL_COMBAT_01
 129039247,SmallCombat01_NX_Armour_Reactive,standard,Reactive Surface Composite,,,Kestrel Mk II,1,A,ELITE_V_SMALL_COMBAT_01
 129040538,Hpt_MkIIPlasmaShockAutocannon_Fixed_Large,hardpoint,Mk II Plasma Shock Accelerator,Fixed,,,3,B,
-129041074,Int_MkIIAgileBoost_Engine_Size5_Class5,standard,Mk II Agile Boost Thrusters,mount,,,5,A,
+129041074,Int_MkIIAgileBoost_Engine_Size5_Class5,standard,Mk II Agile Boost Thrusters,,,,5,A,
 129041444,MediumTransport01_Armour_Grade1,standard,Lightweight Alloy,,,Lynx Highliner,1,C,ELITE_V_MEDIUM_TRANSPORT_01
 129041445,MediumTransport01_Armour_Grade2,standard,Reinforced Alloy,,,Lynx Highliner,1,B,ELITE_V_MEDIUM_TRANSPORT_01
 129041446,MediumTransport01_Armour_Grade3,standard,Military Grade Composite,,,Lynx Highliner,1,A,ELITE_V_MEDIUM_TRANSPORT_01
@@ -1191,7 +1191,7 @@
 129043776,Int_MkII_PassengerCabin_Size5_Class2,internal,MkII Business Class Passenger Cabin,,,,5,C,
 129043777,Int_MkII_PassengerCabin_Size6_Class1,internal,MkII Economy Class Passenger Cabin,,,,6,D,
 129043778,Int_MkII_PassengerCabin_Size6_Class2,internal,MkII Business Class Passenger Cabin,,,,6,C,
-129044375,Hpt_Railgun_Fixed_Medium,mercgear,Enduring Feedback Rail Gun,,,,2,B,
+129044375,Hpt_Railgun_Fixed_Medium,mercgear,Enduring Feedback Rail Gun,Fixed,,,2,B,
 129044376,Int_PowerDistributor_Size5_Class5,mercgear,Balanced Power Distributor,,,,5,A,
 129044377,Int_ModuleReinforcement_Size5_Class2,mercgear,Heavy Duty Module Reinforcement Package,,,,5,D,
 129045428,Hpt_Mining_AbrBlstr_Fixed_Small,mercgear,Far-Reaching Abrasion Blaster,Fixed,,,1,D,
