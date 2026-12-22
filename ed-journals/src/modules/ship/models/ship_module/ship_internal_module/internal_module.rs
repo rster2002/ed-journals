@@ -214,7 +214,7 @@ impl FromStr for InternalModule {
     type Err = serde_json::Error;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        serde_json::from_value(Value::String(dbg!(s.to_ascii_lowercase())))
+        serde_json::from_value(Value::String(s.to_ascii_lowercase()))
     }
 }
 
