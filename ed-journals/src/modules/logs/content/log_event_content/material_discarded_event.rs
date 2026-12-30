@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::modules::materials::{Material, MaterialCategory};
+use crate::modules::materials::{Material, MaterialType};
 
 /// Fired when the player discards a material.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
@@ -12,7 +12,7 @@ pub struct MaterialDiscarded {
     pub name: Material,
 
     /// The category the material belongs to.
-    pub category: MaterialCategory,
+    pub category: MaterialType,
 
     /// The amount of the given material discarded.
     pub count: u16,

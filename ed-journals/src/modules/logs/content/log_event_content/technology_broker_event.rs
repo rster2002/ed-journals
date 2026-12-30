@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::modules::materials::{Material, MaterialCategory};
+use crate::modules::materials::{Material, MaterialType};
 use crate::modules::ship::ShipModule;
 use crate::modules::trading::Commodity;
 
@@ -61,5 +61,5 @@ pub struct TechnologyBrokerEventMaterial {
     #[serde(rename = "Name_Localised")]
     pub name_localized: Option<String>,
     pub count: u16,
-    pub category: MaterialCategory,
+    pub category: MaterialType,
 }

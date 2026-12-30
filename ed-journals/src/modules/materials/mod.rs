@@ -1,7 +1,7 @@
 pub use models::material::Material;
 pub use models::material::MaterialError;
-pub use models::material_category::MaterialCategory;
+pub use models::material_type::MaterialType;
 pub use models::material_grade::MaterialGrade;
-pub use models::material_group::MaterialGroup;
+pub use models::material_category::MaterialCategory;
 
 mod models;

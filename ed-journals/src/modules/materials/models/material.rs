@@ -5,8 +5,8 @@ use serde::Serialize;
 use thiserror::Error;
 
 use crate::from_str_deserialize_impl;
-use crate::materials::MaterialGrade;
-use crate::modules::materials::MaterialCategory;
+use crate::materials::{MaterialCategory, MaterialGrade};
+use crate::modules::materials::MaterialType;
 
 #[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[cfg_attr(not(feature = "allow-unknown"), non_exhaustive)]
@@ -170,15 +170,15 @@ pub enum Material {
 
 impl Material {
     pub fn is_raw(&self) -> bool {
-        matches!(self.into(), MaterialCategory::Raw)
+        matches!(self.into(), MaterialType::Raw)
     }
 
     pub fn is_manufactured(&self) -> bool {
-        matches!(self.into(), MaterialCategory::Manufactured)
+        matches!(self.into(), MaterialType::Manufactured)
     }
 
     pub fn is_encoded(&self) -> bool {
-        matches!(self.into(), MaterialCategory::Encoded)
+        matches!(self.into(), MaterialType::Encoded)
     }
 
     pub fn id(&self) -> u64 {
@@ -337,7 +337,13 @@ impl Material {
         }
     }
 
+    /// The grade of the material.
     pub fn grade(&self) -> MaterialGrade {
+        self.into()
+    }
+
+    /// The category of the material.
+    pub fn material_type(&self) -> MaterialType {
         self.into()
     }
 }
@@ -678,6 +684,172 @@ impl Display for Material {
                 Material::Unknown(unknown) => return write!(f, "Unknown material: {unknown}"),
             }
         )
+    }
+}
+
+impl From<&MaterialCategory> for &[Material] {
+    fn from(value: &MaterialCategory) -> Self {
+        match value {
+            // Raw
+            MaterialCategory::RawMaterials1 => &[
+                Material::Carbon,
+                Material::Vanadium,
+                Material::Niobium,
+                Material::Yttrium,
+            ],
+            MaterialCategory::RawMaterials2 => &[
+                Material::Phosphorus,
+                Material::Chromium,
+                Material::Molybdenum,
+                Material::Technetium,
+            ],
+            MaterialCategory::RawMaterials3 => &[
+                Material::Sulphur,
+                Material::Manganese,
+                Material::Cadmium,
+                Material::Ruthenium,
+            ],
+            MaterialCategory::RawMaterials4 => &[
+                Material::Iron,
+                Material::Zinc,
+                Material::Tin,
+                Material::Selenium,
+            ],
+            MaterialCategory::RawMaterials5 => &[
+                Material::Nickel,
+                Material::Germanium,
+                Material::Tungsten,
+                Material::Tellurium,
+            ],
+            MaterialCategory::RawMaterials6 => &[
+                Material::Rhenium,
+                Material::Arsenic,
+                Material::Mercury,
+                Material::Polonium,
+            ],
+            MaterialCategory::RawMaterials7 => &[
+                Material::Lead,
+                Material::Zirconium,
+                Material::Boron,
+                Material::Antimony,
+            ],
+
+            // Manufactured
+            MaterialCategory::Chemical => &[
+                Material::ChemicalStorageUnits,
+                Material::ChemicalProcessors,
+                Material::ChemicalDistillery,
+                Material::ChemicalManipulators,
+                Material::PharmaceuticalIsolators,
+            ],
+            MaterialCategory::Thermic => &[
+                Material::TemperedAlloys,
+                Material::HeatResistantCeramics,
+                Material::PrecipitatedAlloys,
+                Material::ThermicAlloys,
+                Material::MilitaryGradeAlloys,
+            ],
+            MaterialCategory::Heat => &[
+                Material::HeatConductionWiring,
+                Material::HeatDispersionPlate,
+                Material::HeatExchangers,
+                Material::HeatVanes,
+                Material::ProtoHeatRadiators,
+            ],
+            MaterialCategory::Conductive => &[
+                Material::BasicConductors,
+                Material::ConductiveComponents,
+                Material::ConductiveCeramics,
+                Material::ConductivePolymers,
+                Material::BiotechConductors,
+            ],
+            MaterialCategory::MechanicalComponents => &[
+                Material::MechanicalScrap,
+                Material::MechanicalEquipment,
+                Material::MechanicalComponents,
+                Material::ConfigurableComponents,
+                Material::ImprovisedComponents,
+            ],
+            MaterialCategory::Capacitors => &[
+                Material::GridResistors,
+                Material::HybridCapacitors,
+                Material::ElectrochemicalArrays,
+                Material::PolymerCapacitors,
+                Material::MilitarySupercapacitors,
+            ],
+            MaterialCategory::Shielding => &[
+                Material::WornShieldEmitters,
+                Material::ShieldEmitters,
+                Material::ShieldingSensors,
+                Material::CompoundShielding,
+                Material::ImperialShielding,
+            ],
+            MaterialCategory::Composite => &[
+                Material::CompactComposites,
+                Material::FilamentComposites,
+                Material::HighDensityComposites,
+                Material::ProprietaryComposites,
+                Material::CoreDynamicsComposites,
+            ],
+            MaterialCategory::Crystal => &[
+                Material::CrystalShards,
+                Material::FlawedFocusCrystals,
+                Material::FocusCrystals,
+                Material::RefinedFocusCrystals,
+                Material::ExquisiteFocusCrystals,
+            ],
+            MaterialCategory::Alloys => &[
+                Material::SalvagedAlloys,
+                Material::GalvanisingAlloys,
+                Material::PhaseAlloys,
+                Material::ProtoLightAlloys,
+                Material::ProtoRadiolicAlloys,
+            ],
+
+            // Encoded
+            MaterialCategory::EmissionData => &[
+                Material::ExceptionScrambledEmissionData,
+                Material::IrregularEmissionData,
+                Material::UnexpectedEmissionData,
+                Material::DecodedEmissionData,
+                Material::AbnormalCompactEmissionData,
+            ],
+            MaterialCategory::WakeScans => &[
+                Material::AtypicalDisruptedWakeEchoes,
+                Material::AnomalousFSDTelemetry,
+                Material::StrangeWakeSolutions,
+                Material::EccentricHyperspaceTrajectories,
+                Material::DataminedWakeExceptions,
+            ],
+            MaterialCategory::ShieldData => &[
+                Material::DistortedShieldCycleRecordings,
+                Material::InconsistentShieldSoakAnalysis,
+                Material::UntypicalShieldScans,
+                Material::AberrantShieldPatternAnalysis,
+                Material::PeculiarShieldFrequencyData,
+            ],
+            MaterialCategory::EncryptionFiles => &[
+                Material::UnusualEncryptedFiles,
+                Material::TaggedEncryptionCodes,
+                Material::OpenSymmetricKeys,
+                Material::AtypicalEncryptionArchives,
+                Material::AdaptiveEncryptorsCapture,
+            ],
+            MaterialCategory::DataArchives => &[
+                Material::AnomalousBulkScanData,
+                Material::UnidentifiedScanArchives,
+                Material::ClassifiedScanDatabanks,
+                Material::DivergentScanData,
+                Material::ClassifiedScanFragment,
+            ],
+            MaterialCategory::EncodedFirmware => &[
+                Material::SpecializedLegacyFirmware,
+                Material::ModifiedConsumerFirmware,
+                Material::CrackedIndustrialFirmware,
+                Material::SecurityFirmwarePatch,
+                Material::ModifiedEmbeddedFirmware,
+            ],
+        }
     }
 }
 

@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::modules::materials::MaterialCategory;
+use crate::modules::materials::MaterialType;
 use crate::modules::mixed::models::mixed_material::MixedMaterial;
 use crate::modules::odyssey::ItemCategory;
 
@@ -9,7 +9,7 @@ use crate::modules::odyssey::ItemCategory;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[serde(untagged)]
 pub enum MixedMaterialCategory {
-    ShipMaterial(MaterialCategory),
+    ShipMaterial(MaterialType),
     OdysseyMaterial(ItemCategory),
 }
 

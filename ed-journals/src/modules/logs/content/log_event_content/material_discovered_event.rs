@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::modules::materials::{Material, MaterialCategory};
+use crate::modules::materials::{Material, MaterialType};
 
 /// Fired when the player collects a specific material for the first time.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
@@ -12,7 +12,7 @@ pub struct MaterialDiscoveredEvent {
     pub name: Material,
 
     /// The category the material belongs to.
-    pub category: MaterialCategory,
+    pub category: MaterialType,
 
     /// The number assigned to the discovery.
     pub discovery_number: u16,

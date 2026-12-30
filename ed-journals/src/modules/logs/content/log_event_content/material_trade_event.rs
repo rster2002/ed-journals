@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::modules::materials::{Material, MaterialCategory};
+use crate::modules::materials::{Material, MaterialType};
 
 /// Fired when the player trades engineering materials at a material trader.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
@@ -13,7 +13,7 @@ pub struct MaterialTradeEvent {
     pub market_id: u64,
 
     /// The kind of material trader where the transaction has taken place.
-    pub trader_type: MaterialCategory,
+    pub trader_type: MaterialType,
 
     /// The materials that were paid.
     pub paid: MaterialTradeEventExchange,
@@ -34,7 +34,7 @@ pub struct MaterialTradeEventExchange {
     pub material_localized: Option<String>,
 
     /// The category the exchanged material is a part off.
-    pub category: MaterialCategory,
+    pub category: MaterialType,
 
     /// The number of the given material that was either paid or received during the exchange.
     pub quantity: u16,

@@ -1,6 +1,6 @@
 //! Fired when the player collects an engineering material.
 
-use crate::materials::{Material, MaterialCategory};
+use crate::materials::{Material, MaterialType};
 use serde::{Deserialize, Serialize};
 
 /// Fired when the player collects an engineering material.
@@ -11,7 +11,7 @@ pub struct MaterialCollectedEvent {
     pub name: Material,
 
     /// The category the material belongs to.
-    pub category: MaterialCategory,
+    pub category: MaterialType,
 
     /// The amount of the given material collected.
     pub count: u16,
