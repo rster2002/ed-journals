@@ -16,6 +16,9 @@ pub struct SystemState {
     /// Information about the system.
     pub location_info: Option<LocationInfo>,
 
+    /// The number of bodies that are present in the system from the discovery scan ("honk")
+    pub discovery_bodies: Option<u8>,
+
     /// Entries for state for planets in the system.
     pub planet_state: HashMap<u8, PlanetState>,
 

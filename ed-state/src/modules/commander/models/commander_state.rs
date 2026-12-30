@@ -20,6 +20,9 @@ pub struct CommanderState {
     pub last_exploration_sell: Option<DateTime<Utc>>,
     pub last_exobiology_sell: Option<DateTime<Utc>>,
 
+    /// Material state
+    pub materials: MaterialsState,
+
     /// Systems that the player has visited.
     pub systems: HashMap<u64, SystemState>,
 
