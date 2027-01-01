@@ -1,6 +1,7 @@
 use num_rational::Ratio;
 use serde::Serialize;
 use std::fmt::{Display, Formatter};
+use std::ops::Mul;
 use std::str::FromStr;
 use thiserror::Error;
 
