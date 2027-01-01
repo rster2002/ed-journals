@@ -196,9 +196,9 @@ impl From<&Material> for MaterialType {
     }
 }
 
-impl From<&MaterialCategory> for MaterialType {
+impl From<&MaterialCategory> for Option<MaterialType> {
     fn from(value: &MaterialCategory) -> Self {
-        match value {
+        Some(match value {
             MaterialCategory::RawMaterials1
             | MaterialCategory::RawMaterials2
             | MaterialCategory::RawMaterials3
@@ -224,7 +224,9 @@ impl From<&MaterialCategory> for MaterialType {
             | MaterialCategory::EncryptionFiles
             | MaterialCategory::DataArchives
             | MaterialCategory::EncodedFirmware => MaterialType::Encoded,
-        }
+
+            MaterialCategory::Unknown => return None,
+        })
     }
 }
 

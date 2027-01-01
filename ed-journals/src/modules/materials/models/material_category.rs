@@ -1,9 +1,9 @@
 use std::fmt::{Display, Formatter};
 
-use serde::Serialize;
-use strum::EnumIter;
 use crate::materials::MaterialType;
 use crate::modules::materials::Material;
+use serde::Serialize;
+use strum::EnumIter;
 
 // TODO decide what to do with EnumIter
 #[derive(Debug, EnumIter, Clone, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -36,15 +36,160 @@ pub enum MaterialCategory {
     EncryptionFiles,
     DataArchives,
     EncodedFirmware,
+
+    // Used by Guardian and Thargoid data.
+    Unknown,
 }
 
 impl MaterialCategory {
+    /// Slice of materials in this category.
     pub fn materials(&self) -> &[Material] {
         self.into()
     }
 
-    pub fn material_type(&self) -> MaterialType {
+    /// The type of material this category represents.
+    pub fn material_type(&self) -> Option<MaterialType> {
         self.into()
+    }
+
+    /// Whether materials can be trader within this caregory.
+    pub fn is_tradable(&self) -> bool {
+        self.material_type().is_some()
+    }
+}
+
+impl From<&Material> for MaterialCategory {
+    fn from(value: &Material) -> Self {
+        match value {
+            Material::Carbon | Material::Vanadium | Material::Niobium | Material::Yttrium => {
+                MaterialCategory::RawMaterials1
+            }
+
+            Material::Phosphorus
+            | Material::Chromium
+            | Material::Molybdenum
+            | Material::Technetium => MaterialCategory::RawMaterials2,
+
+            Material::Sulphur | Material::Manganese | Material::Cadmium | Material::Ruthenium => {
+                MaterialCategory::RawMaterials3
+            }
+
+            Material::Iron | Material::Zinc | Material::Tin | Material::Selenium => {
+                MaterialCategory::RawMaterials4
+            }
+
+            Material::Nickel | Material::Germanium | Material::Tungsten | Material::Tellurium => {
+                MaterialCategory::RawMaterials5
+            }
+
+            Material::Rhenium | Material::Arsenic | Material::Mercury | Material::Polonium => {
+                MaterialCategory::RawMaterials6
+            }
+
+            Material::Lead | Material::Zirconium | Material::Boron | Material::Antimony => {
+                MaterialCategory::RawMaterials7
+            }
+
+            // Manufactured
+            Material::ChemicalStorageUnits
+            | Material::ChemicalProcessors
+            | Material::ChemicalDistillery
+            | Material::ChemicalManipulators
+            | Material::PharmaceuticalIsolators => MaterialCategory::Chemical,
+
+            Material::TemperedAlloys
+            | Material::HeatResistantCeramics
+            | Material::PrecipitatedAlloys
+            | Material::ThermicAlloys
+            | Material::MilitaryGradeAlloys => MaterialCategory::Thermic,
+
+            Material::HeatConductionWiring
+            | Material::HeatDispersionPlate
+            | Material::HeatExchangers
+            | Material::HeatVanes
+            | Material::ProtoHeatRadiators => MaterialCategory::Heat,
+
+            Material::BasicConductors
+            | Material::ConductiveComponents
+            | Material::ConductiveCeramics
+            | Material::ConductivePolymers
+            | Material::BiotechConductors => MaterialCategory::Conductive,
+
+            Material::MechanicalScrap
+            | Material::MechanicalEquipment
+            | Material::MechanicalComponents
+            | Material::ConfigurableComponents
+            | Material::ImprovisedComponents => MaterialCategory::MechanicalComponents,
+
+            Material::GridResistors
+            | Material::HybridCapacitors
+            | Material::ElectrochemicalArrays
+            | Material::PolymerCapacitors
+            | Material::MilitarySupercapacitors => MaterialCategory::Capacitors,
+
+            Material::WornShieldEmitters
+            | Material::ShieldEmitters
+            | Material::ShieldingSensors
+            | Material::CompoundShielding
+            | Material::ImperialShielding => MaterialCategory::Shielding,
+
+            Material::CompactComposites
+            | Material::FilamentComposites
+            | Material::HighDensityComposites
+            | Material::ProprietaryComposites
+            | Material::CoreDynamicsComposites => MaterialCategory::Composite,
+
+            Material::CrystalShards
+            | Material::FlawedFocusCrystals
+            | Material::FocusCrystals
+            | Material::RefinedFocusCrystals
+            | Material::ExquisiteFocusCrystals => MaterialCategory::Crystal,
+
+            Material::SalvagedAlloys
+            | Material::GalvanisingAlloys
+            | Material::PhaseAlloys
+            | Material::ProtoLightAlloys
+            | Material::ProtoRadiolicAlloys => MaterialCategory::Alloys,
+
+            // Encoded
+            Material::ExceptionScrambledEmissionData
+            | Material::IrregularEmissionData
+            | Material::UnexpectedEmissionData
+            | Material::DecodedEmissionData
+            | Material::AbnormalCompactEmissionData => MaterialCategory::EmissionData,
+
+            Material::AtypicalDisruptedWakeEchoes
+            | Material::AnomalousFSDTelemetry
+            | Material::StrangeWakeSolutions
+            | Material::EccentricHyperspaceTrajectories
+            | Material::DataminedWakeExceptions => MaterialCategory::WakeScans,
+
+            Material::DistortedShieldCycleRecordings
+            | Material::InconsistentShieldSoakAnalysis
+            | Material::UntypicalShieldScans
+            | Material::AberrantShieldPatternAnalysis
+            | Material::PeculiarShieldFrequencyData => MaterialCategory::ShieldData,
+
+            Material::UnusualEncryptedFiles
+            | Material::TaggedEncryptionCodes
+            | Material::OpenSymmetricKeys
+            | Material::AtypicalEncryptionArchives
+            | Material::AdaptiveEncryptorsCapture => MaterialCategory::EncryptionFiles,
+
+            Material::AnomalousBulkScanData
+            | Material::UnidentifiedScanArchives
+            | Material::ClassifiedScanDatabanks
+            | Material::DivergentScanData
+            | Material::ClassifiedScanFragment => MaterialCategory::DataArchives,
+
+            Material::SpecializedLegacyFirmware
+            | Material::ModifiedConsumerFirmware
+            | Material::CrackedIndustrialFirmware
+            | Material::SecurityFirmwarePatch
+            | Material::ModifiedEmbeddedFirmware => MaterialCategory::EncodedFirmware,
+
+            _ => MaterialCategory::Unknown,
+        }
     }
 }
 
@@ -82,6 +227,8 @@ impl Display for MaterialCategory {
                 MaterialCategory::EncryptionFiles => "Encryption Files",
                 MaterialCategory::DataArchives => "Data Archives",
                 MaterialCategory::EncodedFirmware => "Encoded Firmware",
+
+                MaterialCategory::Unknown => "Unknown",
             }
         )
     }

@@ -1,7 +1,5 @@
 use std::fmt::{Display, Formatter};
 use std::str::FromStr;
-
-use serde::Serialize;
 use thiserror::Error;
 
 use crate::from_str_deserialize_impl;
@@ -340,6 +338,16 @@ impl Material {
     /// The grade of the material.
     pub fn grade(&self) -> MaterialGrade {
         self.into()
+    }
+
+    /// The category of the material.
+    pub fn category(&self) -> MaterialCategory {
+        self.into()
+    }
+
+    /// Whether this material can be trader within its material type.
+    pub fn is_tradable(&self) -> bool {
+        self.category().is_tradable()
     }
 
     /// The category of the material.
@@ -848,6 +856,36 @@ impl From<&MaterialCategory> for &[Material] {
                 Material::CrackedIndustrialFirmware,
                 Material::SecurityFirmwarePatch,
                 Material::ModifiedEmbeddedFirmware,
+            ],
+
+            MaterialCategory::Unknown => &[
+                Material::SensorFragment,
+                Material::ThargoidShipSignature,
+                Material::ThargoidWakeData,
+                Material::PatternAlphaObeliskData,
+                Material::PatternBetaObeliskData,
+                Material::PatternGammaObeliskData,
+                Material::PatternDeltaObeliskData,
+                Material::PatternEpsilonObeliskData,
+                Material::ThargoidMaterialCompositionData,
+                Material::ThargoidResidueData,
+                Material::ThargoidStructuralData,
+                Material::ThargoidCarapace,
+                Material::ThargoidEnergyCell,
+                Material::ThargoidOrganicCircuitry,
+                Material::ThargoidTechnologicalComponents,
+                Material::BioMechanicalConduits,
+                Material::PropulsionElements,
+                Material::WeaponParts,
+                Material::WreckageComponents,
+                Material::ShipFlightData,
+                Material::ShipSystemsData,
+                Material::GuardianPowerCell,
+                Material::GuardianPowerConduit,
+                Material::GuardianTechnologyComponent,
+                Material::GuardianSentinelWeaponParts,
+                Material::GuardianWreckageComponents,
+                Material::ThargoidInterdictionTelemetry,
             ],
         }
     }
