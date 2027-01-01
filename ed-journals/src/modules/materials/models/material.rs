@@ -1,3 +1,5 @@
+use num_rational::Ratio;
+use serde::Serialize;
 use std::fmt::{Display, Formatter};
 use std::str::FromStr;
 use thiserror::Error;
@@ -353,6 +355,45 @@ impl Material {
     /// The category of the material.
     pub fn material_type(&self) -> MaterialType {
         self.into()
+    }
+
+    pub fn trade_ratio(&self, to: &Material) -> Option<Ratio<u16>> {
+        if !self.is_tradable()
+            || !to.is_tradable()
+            || self == to
+            || self.material_type() != to.material_type()
+        {
+            return None;
+        }
+
+        let grade_diff = to.grade().grade_nr() as i32 - self.grade().grade_nr() as i32;
+
+        const ONE: Ratio<u16> = Ratio::new_raw(1, 1);
+        const PENALTY_RATIO: Ratio<u16> = Ratio::new_raw(1, 6);
+        const DOWN_TRADE_RATIO: Ratio<u16> = Ratio::new_raw(3, 1);
+
+        let ratio = ONE
+            .mul(
+                if grade_diff > 0 {
+                    PENALTY_RATIO
+                } else {
+                    DOWN_TRADE_RATIO
+                }
+                .pow(grade_diff.abs()),
+            )
+            .mul(if self.category() != to.category() {
+                PENALTY_RATIO
+            } else {
+                ONE
+            });
+
+        Some(ratio)
+    }
+
+    /// The trade ratio going from self to the given material, or None is they cannot be traded.
+    pub fn trade_to(&self, to: &Material, amount: u16) -> Option<u16> {
+        let ratio = self.trade_ratio(to)?;
+        Some((amount / ratio.denom()) * ratio.numer())
     }
 }
 
@@ -913,5 +954,54 @@ mod tests {
             dbg!(&parsed);
             assert!(parsed.is_ok());
         }
+    }
+
+    #[test]
+    fn trade_test_cases_are_correct() {
+        // Within same category
+        assert_eq!(
+            // Grade 5 -> 1
+            Material::AbnormalCompactEmissionData
+                .trade_to(&Material::ExceptionScrambledEmissionData, 1),
+            Some(81u16)
+        );
+        assert_eq!(
+            Material::IrregularEmissionData.trade_to(&Material::UnexpectedEmissionData, 1),
+            Some(0)
+        );
+        assert_eq!(
+            Material::IrregularEmissionData.trade_to(&Material::UnexpectedEmissionData, 6),
+            Some(1)
+        );
+        assert_eq!(
+            Material::ExceptionScrambledEmissionData.trade_to(&Material::UnexpectedEmissionData, 6),
+            Some(0)
+        );
+        assert_eq!(
+            Material::ExceptionScrambledEmissionData
+                .trade_to(&Material::UnexpectedEmissionData, 36),
+            Some(1)
+        );
+
+        // Same grade across different categories
+        assert_eq!(
+            Material::UnexpectedEmissionData.trade_to(&Material::StrangeWakeSolutions, 1),
+            Some(0)
+        );
+        assert_eq!(
+            Material::UnexpectedEmissionData.trade_to(&Material::StrangeWakeSolutions, 6),
+            Some(1)
+        );
+
+        // Across different categories going down grade
+        assert_eq!(
+            // Grade 5 to grade 3
+            Material::DataminedWakeExceptions.trade_to(&Material::UntypicalShieldScans, 1),
+            Some(0)
+        );
+        assert_eq!(
+            Material::DataminedWakeExceptions.trade_to(&Material::UntypicalShieldScans, 2),
+            Some(3)
+        );
     }
 }
