@@ -262,6 +262,10 @@ impl From<&MaterialType> for &[MaterialCategory] {
                 MaterialCategory::DataArchives,
                 MaterialCategory::EncodedFirmware,
             ],
+
+            #[cfg(feature = "allow-unknown")]
+            #[cfg_attr(docsrs, doc(cfg(feature = "allow-unknown")))]
+            MaterialType::Unknown(_) => &[],
         }
     }
 }
