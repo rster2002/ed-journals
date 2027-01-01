@@ -11,6 +11,7 @@ use ed_journals::logs::touchdown_event::TouchdownEvent;
 use ed_journals::logs::{LogEvent, LogEventContent};
 use ed_journals::status::{PlanetStatus, Status, StatusContents};
 use std::collections::HashMap;
+use crate::material::MaterialState;
 
 #[derive(Debug, Clone, Default)]
 pub struct CommanderState {
@@ -21,7 +22,7 @@ pub struct CommanderState {
     pub last_exobiology_sell: Option<DateTime<Utc>>,
 
     /// Material state
-    pub materials: MaterialsState,
+    pub materials: MaterialState,
 
     /// Systems that the player has visited.
     pub systems: HashMap<u64, SystemState>,
@@ -31,9 +32,6 @@ pub struct CommanderState {
 
     /// Current touchdown event. Is set back to none when the player lifts off or dies.
     pub touchdown: Option<TouchdownEvent>,
-
-    /// Keeps track of the current materials the player has.
-    pub material_state: MaterialsState,
 
     /// The current organic progress.
     pub current_organic_progress: Option<CurrentOrganicProgress>,
