@@ -1,8 +1,8 @@
 use std::fmt::{Display, Formatter};
 
-use serde::{Deserialize, Serialize};
 use crate::materials::MaterialCategory;
 use crate::modules::materials::Material;
+use serde::{Deserialize, Serialize};
 
 /// The type of material, either Raw, Manufactured, or Encoded.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
